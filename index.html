@@ -184,7 +184,7 @@ function kit(){
  if(!data.cans)data.tool='marker'
 }
 function inventory(){kit();data.cans=data.slots.length;if(!data.cans)data.tool='marker';save()}
-let returnBag='street';function openBag(dest='street'){pen=null;kit();drawer=false;backTo=dest;go('bag')}
+let returnBag='street';function openBag(dest='street'){pen=null;lifts.fill(0);poseTime=performance.now();kit();drawer=false;backTo=dest;go('bag')}
 function testBag(){demo();preview=true;data.cans=6;data.hue=1;data.tool='spray';openBag('title')}
 function exitBag(){
  if(backTo==='title'){preview=false;home()}
@@ -202,39 +202,105 @@ function closeCorner(x,y,fn){
  touch(x-36,y-36,72,72,fn)
 }
 const canCenters=[[228,178],[369,178],[508,178],[228,325],[370,325],[510,325]]
-function drawCan(i,x,y,r,active){
- const [sx,sy]=canCenters[i]
- g.save()
- g.translate(x,y-(active?4:0))
- g.beginPath();g.arc(0,0,r,0,Math.PI*2)
- g.shadowColor=active?gold:'#050212';g.shadowBlur=active?12:7;g.shadowOffsetY=active?0:5
- g.fillStyle='#160d22';g.fill();g.shadowBlur=g.shadowOffsetY=0
- if(active){g.lineWidth=7;g.strokeStyle=gold;g.stroke()}
- g.clip()
- g.scale(r/68,r/70);g.drawImage(art[9],-sx,-sy,960,540)
+// One reversible motion per slot, including interrupted selections.
+const lifts=Array(9).fill(0)
+let poseTime=0
+function animateBag(active){
+ const now=performance.now(),dt=Math.min(.09,(now-poseTime)/1000)
+ poseTime=now
+ return lifts.map((v,i)=>{
+  v=lifts[i]=clamp(v+(active===i?dt/.28:-dt/.20),0,1)
+  return v*v*(3-2*v)
+ })
+}
+function raisedHit(test){
+ const inv=g.getTransform().inverse()
+ taps.unshift({inspect:true,hit:(a,b)=>test(inv.a*a+inv.c*b+inv.e,inv.b*a+inv.d*b+inv.f),fn:()=>{}})
+}
+function drawCan(i,x,y,p){
+ const [sx,sy]=canCenters[i],angle=[-.51,-.39,.38][i%3]
+ const r=50+6*p,h=50-22*p,rise=89*p
+ g.save();g.translate(x,y)
+ g.fillStyle='rgba(6,2,14,.74)'
+ g.beginPath();g.ellipse(4+9*p,6,51,49,0,0,7);g.fill()
+ g.rotate(angle)
+ if(p>.45&&data.tool==='spray'&&data.hue===i)
+  raisedHit((a,b)=>Math.pow(a/r,2)+Math.pow((b-clamp(b,-rise,0))/h,2)<1)
+ if(p>0){
+  // Project the curved label in vertical strips around a cylindrical body.
+  const metal=['#21192e','#5c5369','#887e92','#b9acac','#d4c7b4','#fff0d3','#fbecd4','#e9d9c7','#c2b5ae','#998b94','#695f76','#43394f','#261e35']
+  for(let col=0;col<56;col++){
+   let t=(col+.5)/28-1,offset=Math.sqrt(1-t*t)*h
+   let u=-r+col*r/28,top=offset-rise,w=r/28+.45
+   const strip=(a,b,c)=>box(u,top+rise*a,w,rise*(b-a)+.5,c)
+   strip(0,1,metal[Math.floor(col*metal.length/56)])
+   strip(0,.09,'#24172d');strip(.09,.13,'#fff2d6')
+   strip(.19,.28,palette[i]);strip(.28,.76,'#191329')
+   strip(.76,.86,palette[i]);strip(.92,.97,'#55445f');strip(.97,1,'#100d1c')
+   if(col<7||col>45)strip(.14,.92,'#0e061e66')
+   if(col===17||col===18)strip(.12,.92,'#fff7e331')
+  }
+  g.save();g.translate(0,h-rise*.50);g.scale(1,p);g.transform(1,-.07,-.19,1,0,0)
+  g.font='1000 29px sans-serif';g.textAlign='center';g.textBaseline='middle'
+  g.fillStyle=i===4?paper:palette[i];g.fillText('FAT!',1,2)
+  g.fillStyle='#ffefd5';g.fillText('FAT!',0,-1);g.restore()
+ }
+ g.translate(0,-rise);g.scale(r/68,h/70)
+ g.beginPath();g.arc(0,0,68,0,Math.PI*2);g.clip()
+ g.rotate(-angle);g.drawImage(art[9],-sx,-sy,960,540)
  g.restore()
+}
+const pens=[[593,673,98,404],[675,732,102,405],[734,782,114,404]]
+const penShapes=[
+ [594,102,664,101,670,108,669,148,655,152,655,171,663,175,666,396,609,396,606,181,610,175,610,152,595,149],
+ [682,108,722,105,724,163,729,167,727,399,723,403,680,403,677,398,676,168,681,164],
+ [740,119,767,116,771,121,771,397,744,401,741,202]
+]
+function drawMarkers(pose){
+ for(let i=0;i<3;i++){
+  const [l,r,t,b]=pens[i],p=pose[6+i]
+  if(!p)continue
+  box(l,t,r-l,b-t,'#0e0612')
+  box(l+5,t+6,r-l-10,b-t-10,'#07030b')
+ }
+ for(let i=0;i<3;i++){
+  const [l,r,t,b]=pens[i],p=pose[6+i],cx=(l+r)/2
+  if(!p){if(!unlocked(i))box(l,t,r-l,b-t,'#10082199');continue}
+  g.save();g.translate(cx,288);g.rotate([-.29,.175,.35][i]*p)
+  g.scale(1+.1*p,1+.03*p);g.translate(-cx,-288-65*p)
+  if(p>.45&&data.tool==='marker'&&data.nib===i)
+   raisedHit((a,v)=>a>=l&&a<=r&&v>=t&&v<=b)
+  const shape=penShapes[i]
+  g.beginPath()
+  for(let n=0;n<shape.length;n+=2)g.lineTo(shape[n],shape[n+1])
+  g.closePath()
+  g.shadowColor='#080210';g.shadowBlur=10*p;g.shadowOffsetX=8*p;g.shadowOffsetY=6*p
+  g.fillStyle='#0a0412';g.fill();g.shadowBlur=g.shadowOffsetX=g.shadowOffsetY=0
+  g.clip();image(10)
+  // Reconstruct the portion normally behind the elastic from the same barrel.
+  g.drawImage(art[10],l*art[10].width/960,314*art[10].height/540,(r-l)*art[10].width/960,49*art[10].height/540,l,264,r-l,49)
+  g.restore()
+ }
+ if(pose.slice(6).some(Boolean)){
+  g.save();g.beginPath();g.moveTo(596,269);g.lineTo(633,265);g.lineTo(671,270);g.lineTo(706,266);g.lineTo(733,271);g.lineTo(761,267);g.lineTo(781,271);g.lineTo(781,311);g.lineTo(748,308);g.lineTo(731,311);g.lineTo(699,306);g.lineTo(667,308);g.lineTo(636,304);g.lineTo(596,308);g.closePath();g.clip();image(10);g.restore()
+ }
 }
 let bagPress=null
 function bag(){
  image(10)
  const spray=data.tool==='spray'
  closeCorner(921,37,exitBag)
- for(let i of data.slots){
+ const pose=animateBag(spray?data.hue:6+data.nib)
+ for(const i of [...data.slots].sort((a,b)=>pose[a]-pose[b])){
  const x=244+133*(i%3),y=157+107*Math.floor(i/3)
- drawCan(i,x,y,50,spray&&data.hue===i)
- touch(x-50,y-50,50*2,50*2,()=>{
+ drawCan(i,x,y,pose[i])
+ touch(x-50,y-50,100,100,()=>{
  if(data.hue!==i)data.lastHue=data.hue
  data.hue=i;data.tool='spray';msg='';save()})
  }
- const markers=[[593,673,98,404],[675,732,102,405],[734,782,114,404]]
- markers.forEach(([left,right,top,bottom],i)=>{
+ drawMarkers(pose)
+ pens.forEach(([left,right,top,bottom],i)=>{
  const enabled=unlocked(i)
- if(!enabled)box(left,top,right-left,bottom-top,'#10082199')
- else if(!spray&&data.nib===i){
- for(let side of [-1,1])for(let end of [-1,1]){
- const x=side<0?left:right,y=end<0?top:bottom
- box(x,y,-side*13,-end*4,gold);box(x,y,-side*4,-end*13,gold)
- }}
  touch(left,top,right-left,bottom-top,()=>{
  if(!enabled){say('Firma '+(i===1?'1 spot':'3 spot diversi')+' col marker');return}
  data.nib=i;data.tool='marker';msg='';save()})
@@ -273,7 +339,7 @@ image(6);shade(.32);box(0,0,960,48,dark);txt('S O U T H   B R O N X     •     
 g.save();g.translate(482,218);g.rotate(-.08);g.transform(1,0,-.17,1,0,0);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.font='1000 152px Arial,sans-serif'
 for(let [z,c,b] of [[30,dark,14],[19,'#d74634',12],[16,dark,0],[6,paper,0]]){g.strokeStyle=c;g.lineWidth=z;g.strokeText('FAT LIFE',0,b)}
 g.fillStyle=gold;g.fillText('FAT LIFE',0,0);box(-219,83,438,37,dark);txt('F R O M  T O Y  T O  L E G E N D',0,102,18);g.restore()
-btn('PROVA NY FAT',205,333,254,labStart,mint,49,21);btn('PROVA TRATTI',496,333,254,()=>{testBag();data.cap=3;returnBag='title';openPaint('book');bookBack=true},gold,49,21);btn(data.ready?'▶ CONTINUA':'▶ START',42,403,policeEnabled?270:425,start,gold,61,24);if(policeEnabled)btn('PROVA FUGA',344,403,270,demo,mint,61,23);btn("PROVA ZAINO",policeEnabled?646:491,403,policeEnabled?270:425,testBag,paper,61,23);box(0,500,960,40,dark);txt('MOTT HAVEN   /   ALPHA  0.2.1',480,520,17);fullscreen()
+btn('PROVA NY FAT',205,333,254,labStart,mint,49,21);btn('PROVA TRATTI',496,333,254,()=>{testBag();data.cap=3;returnBag='title';openPaint('book');bookBack=true},gold,49,21);btn(data.ready?'▶ CONTINUA':'▶ START',42,403,policeEnabled?270:425,start,gold,61,24);if(policeEnabled)btn('PROVA FUGA',344,403,270,demo,mint,61,23);btn("PROVA ZAINO",policeEnabled?646:491,403,policeEnabled?270:425,testBag,paper,61,23);box(0,500,960,40,dark);txt('MOTT HAVEN   /   ALPHA  0.2.2',480,520,17);fullscreen()
 }
 let rotated=false,landscapePlay=false,displayNote='',noteEnds=0
 const stageEl=document.querySelector('main'),hint=document.querySelector('aside')
@@ -780,8 +846,8 @@ requestAnimationFrame(frame)}
 function point(e){let r=cv.getBoundingClientRect();let u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;return rotated?[960*v,540*(1-u)]:[960*u,540*v]}
 cv.onpointerdown=e=>{
 e.preventDefault();cv.setPointerCapture(e.pointerId);let [a,b]=point(e)
-let button=taps.find(t=>a>=t.x&&a<=t.x+t.w&&b>=t.y&&b<=t.y+t.h)
-if(button){if(mode==='bag'&&!drawer&&!button.hold&&button.y<400&&button.y>60)bagPress={id:e.pointerId,at:time};if(mode==='paint'&&pen!=null)return;if(button.fn===toggleFull||button.fn===start){
+let button=taps.find(t=>t.hit?t.hit(a,b):a>=t.x&&a<=t.x+t.w&&b>=t.y&&b<=t.y+t.h)
+if(button){if(mode==='bag'&&!drawer&&!button.hold&&(button.inspect||button.y<400&&button.y>60))bagPress={id:e.pointerId,at:time};if(mode==='paint'&&pen!=null)return;if(button.fn===toggleFull||button.fn===start){
  releaseAction={id:e.pointerId,fn:button.fn,touch:e.pointerType==='touch'};return}
  if(button.hold)held[e.pointerId]=button.hold;else button.fn();return}
 if(mode==='paint'&&pen==null&&a>=area.x&&a<=area.x+area.w&&b>=area.y&&b<=area.y+area.h){pen=e.pointerId;drawPoint(a,b,true)}
