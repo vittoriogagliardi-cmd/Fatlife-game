@@ -226,8 +226,7 @@ function bag(){
  touch(260,405,294,63,()=>drawer=true)
  btn('CHIUDI',790,470,152,exitBag,gold,57)
  btn('BLACKBOOK',16,470,198,()=>{if(backTo==='book')exitBag();else{returnBag=backTo;openPaint('book');bookBack=true}},mint,57)
- if(backTo!=='book'&&!preview)btn('BIG SAL  $'+data.cash,544,470,216,()=>{locate(0,278);auto=1510;goal=99},paper,57,20)
- if(!spray)btn('RICARICA',236,470,185,refill,paper,57)
+ if(backTo!=='book'&&!preview)btn('BIG SAL  $'+data.cash,394,470,216,()=>{locate(0,278);auto=1510;goal=99},paper,57,20)
  if(preview)txt('PROVA LIBERA',635,500,19)
  if(drawer){
  taps=[];shade(.79);panel(24,128,912,285,dark,gold);txt('CAP BOX   /   TRATTO',242,165,24,gold)
@@ -255,7 +254,7 @@ image(6);shade(.32);box(0,0,960,48,dark);txt('S O U T H   B R O N X     •     
 g.save();g.translate(482,218);g.rotate(-.08);g.transform(1,0,-.17,1,0,0);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.font='1000 152px Arial,sans-serif'
 for(let [z,c,b] of [[30,dark,14],[19,'#d74634',12],[16,dark,0],[6,paper,0]]){g.strokeStyle=c;g.lineWidth=z;g.strokeText('FAT LIFE',0,b)}
 g.fillStyle=gold;g.fillText('FAT LIFE',0,0);box(-219,83,438,37,dark);txt('F R O M  T O Y  T O  L E G E N D',0,102,18);g.restore()
-btn('PROVA NY FAT',205,333,254,labStart,mint,49,21);btn('PROVA TRATTI',496,333,254,()=>{testBag();data.cap=3;returnBag='title';openPaint('book');bookBack=true},gold,49,21);btn(data.ready?'▶ CONTINUA':'▶ START',42,403,policeEnabled?270:425,start,gold,61,24);if(policeEnabled)btn('PROVA FUGA',344,403,270,demo,mint,61,23);btn("PROVA ZAINO",policeEnabled?646:491,403,policeEnabled?270:425,testBag,paper,61,23);box(0,500,960,40,dark);txt('MOTT HAVEN   /   ALPHA  0.1.9',480,520,17);fullscreen()
+btn('PROVA NY FAT',205,333,254,labStart,mint,49,21);btn('PROVA TRATTI',496,333,254,()=>{testBag();data.cap=3;returnBag='title';openPaint('book');bookBack=true},gold,49,21);btn(data.ready?'▶ CONTINUA':'▶ START',42,403,policeEnabled?270:425,start,gold,61,24);if(policeEnabled)btn('PROVA FUGA',344,403,270,demo,mint,61,23);btn("PROVA ZAINO",policeEnabled?646:491,403,policeEnabled?270:425,testBag,paper,61,23);box(0,500,960,40,dark);txt('MOTT HAVEN   /   ALPHA  0.2.0',480,520,17);fullscreen()
 }
 let rotated=false,landscapePlay=false,displayNote='',noteEnds=0
 const stageEl=document.querySelector('main'),hint=document.querySelector('aside')
@@ -614,7 +613,7 @@ let svg=document.createElementNS('http://www.w3.org/2000/svg','path')
 
 function openPaint(type){labSample=false;resetMist();
 kit();practice=type==='book';brush=type
-if(type==='marker'&&level()<4){say('Ricarica gratis nello zaino');return}
+if(type==='marker'&&level()<4){say('Ricarica gratis da Big Sal');return}
 if((type==='piece'&&data.cans<2)||(type==='spray'&&!data.cans)){say('Compra spray da Big Sal, a destra');return}
 go('paint');pen=null;begun=deadline=len=0;duration=type==='piece'?60:type==='marker'?7:10
 if(!practice)data.tool=type==='marker'?'marker':'spray'
@@ -741,7 +740,6 @@ panel(149,32,662,476)
 txt(({bag:'ZAINO',win:'STAGE CLEAR!',pause:'FAT LIFE   /   PAUSA',caught:'BUSTED!',reset:'AZZERARE LA PARTITA?'})[mode],480,83,36,gold)
 if(mode==='bag'){
 txt('DIY   '+Math.floor(data.ink)+'%      SPRAY   '+data.cans+'/6      $'+data.cash,480,148)
-btn('RICARICA DIY GRATIS',236,188,488,refill)
 btn('VAI DA BIG SAL  ▶',236,258,488,()=>{street();locate(0,278);auto=1510;goal=99})
 btn('PROVA SUL BLACKBOOK',236,326,488,()=>openPaint('book'),paper)
 if(msg&&until>time)txt(msg,480,409,18,mint)
