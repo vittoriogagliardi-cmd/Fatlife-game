@@ -30,3 +30,9 @@ Per ogni voce riportare data, stato, modifica, riferimento alla prova, test e li
 - Vittorio ha chiesto di impostare lo sviluppo Ambiente a 2×. [Preview privata con selettore 2× e 3×](https://chatgpt.com/library?file_id=libfile_74128507827081919c9e25553c4b6742&account_id=personal). A 1920 × 1080 il rombo misura 256 × 128 px, writer previsto 216 px. Proiezione e marciapiede di due moduli invariati.
 - Verificate nove viste a entrambi gli zoom in Chromium. Prova di camera statica, senza verifica del cast. Big Sal HD in revisione, altri nove isolati ancora nella versione storica.
 - Prossimo sviluppo Rivera Grocery HD. Master Control deve recepire il 2× prima di aggiornare camera condivisa, NPC, Props e Bible v2.14 che indica ancora 3×. Nessuna modifica alla build.
+
+## 27/12/2026 · Rivera Grocery HD 01 · Da approvare in Master Control
+
+- [Studio privato a 2×](https://chatgpt.com/library?file_id=libfile_1e960dd0933081919f1dfc153a1f8644&account_id=personal). Impronte 10 × 14 e 6 × 8, tenda verde e crema, parete dipinta e panetteria visibile in sezione. Griglia 2:1, marciapiede di due moduli.
+- Chromium touch simulato, cinque viste, griglia e cambio zoom. Da verificare su iPad, con writer, collisioni e ciclo luce. Cassette riservate a Props. Nessun asset attivato.
+- Decisione richiesta sulla facciata. Prossimo isolato Cypress Court HD.
