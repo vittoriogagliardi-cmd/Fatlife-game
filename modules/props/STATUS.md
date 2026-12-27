@@ -34,3 +34,8 @@ Studio privato FatLife_Props01.zip, .html e .png nella chat Props. 36 PNG indivi
 ## 27/12/2026 · Libreria Props 02 · Da approvare
 
 FatLife_Props02.png, .html e .zip nella chat Props. Revisione di stile dei 36 singoli elementi con materiali, patina e grafica di quartiere. Verificati caricamento delle 36 immagini, scheda e archivio. Da confermare la direzione prima di normalizzare proiezione, scala, marchi, maschere e pivot. Nessun posizionamento o modifica alla build.
+
+
+## 27/12/2026 · Libreria Props 03 · Da approvare
+
+Vittorio conferma il livello di dettaglio della revisione 02. FatLife_Props03.png, .html e .zip nella chat Props. 24 nuovi studi P37–P60 per cultura urbana, negozi, servizi, officina, deposito e cortile. Verificati caricamento PNG, scheda e integrità ZIP. Ritoccare numeri P47, verificare scala e appoggi prima dell'integrazione. Posizionamento sospeso. Build invariata.
