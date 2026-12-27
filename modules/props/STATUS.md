@@ -5,3 +5,11 @@
 Ultimo obiettivo noto a Master Control — Idrante rosso variante 02 al bordo del marciapiede con writer a zoom 3×. In attesa del primo resoconto del modulo. Aggiornare in autonomia secondo AGENTS.md.
 
 Per ogni voce riportare data, stato, modifica, riferimento alla prova, test e limiti, blocchi, passo successivo e decisione richiesta.
+
+## 27/12/2026 · Props v0.1 · Da approvare
+
+- Design Bible v2.13. A01, tre finiture confrontate con il writer. Variante 02 usurata al cordolo di Big Sal’s. Preview private nella chat Props, FAT-LIFE_A01.png e BigSal_A01_02_3x.png (1920 × 1080, 3×).
+- [Studio indipendente](studies/a01.mjs) con impronta, pivot, stato statico e collisione proposta. Verificato con `node modules/props/studies/a01.mjs`. Altezza 27 px su 54, base entro il cordolo, asse della quinta soglia libero, ordine davanti/dietro verificato geometricamente con raggio simulato del writer di 0,25 celle.
+- Limiti. Nessuna prova dinamica in ISO 11 (griglia precedente). Restano da verificare occlusione visiva, collisioni NPC e assenza di doppioni con Environment dopo l’autorizzazione. Build e index.js invariati.
+- Decisione per Vittorio in Master Control. Approvare finitura 02, altezza 27 px e posizione proposta (5,55 / 1,65 / 0)?
+- Prossimo sviluppo indipendente. A09 cestino metallico a rete, confronto con il writer e controllo del passaggio sul marciapiede.
