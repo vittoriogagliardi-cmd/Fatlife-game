@@ -49,3 +49,8 @@ FatLife_Props04.png, .html e .zip nella chat Props. 36 studi P61–P96 di piccol
 ## 27/12/2026 · Libreria Props 05 · Da approvare
 
 FatLife_Props05.png, .html e .zip nella chat Props. 36 studi P97–P132 di arredo urbano, segnaletica e infrastrutture. Verificati caricamento PNG, scheda e integrità ZIP. Prima dell’integrazione rivedere grafiche provvisorie, scala, appoggi, accessi e separazione dei volumi. Semafori statici. Nessun posizionamento o modifica alla build.
+
+
+## 27/12/2026 · Scala 48 · Da approvare
+
+FatLife_Scala48.jpg, .html e .zip nella chat Props. Riferimento v2.16 a 192/288 px. 132 proposte dimensionali, 264 PNG verificati e 11 tavole in Chromium. Nessuna seconda riduzione 8/9. Controllare sedute, appoggi e leggibilità degli elementi minuti alla futura prova in mappa. Nessun posizionamento o modifica runtime.
