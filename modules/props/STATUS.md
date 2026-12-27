@@ -13,3 +13,8 @@ Per ogni voce riportare data, stato, modifica, riferimento alla prova, test e li
 - Limiti. Nessuna prova dinamica in ISO 11 (griglia precedente). Restano da verificare occlusione visiva, collisioni NPC e assenza di doppioni con Environment dopo l’autorizzazione. Build e index.js invariati.
 - Decisione per Vittorio in Master Control. Approvare finitura 02, altezza 27 px e posizione proposta (5,55 / 1,65 / 0)?
 - Prossimo sviluppo indipendente. A09 cestino metallico a rete, confronto con il writer e controllo del passaggio sul marciapiede.
+
+
+## 27/12/2026 · Props 02 · Da approvare
+
+Design Bible v2.14. Preview privata BigSal_Arredi.html e BigSal_Arredi.png nella chat Props. Cestino a rete, distributore di giornali e parchimetro statici al cordolo con A01-02. Due NPC in scena. Verificati in Chromium zoom 2× e 3×, pulsante Arredi, distanze dai nuovi ingombri lungo la soglia centrale, corsia Y 0,86 e traiettorie dei due NPC a 30 Hz per 16 s con raggio simulato 0,25. Collisioni runtime da integrare dopo approvazione di aspetto e posizioni in Master Control. Nessun asset o modifica alla build condivisa.
