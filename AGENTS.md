@@ -2,16 +2,16 @@
 
 Repository vittoriogagliardi-cmd/Fatlife-game. La base di sviluppo condivisa è develop. main è riservato alle release autorizzate da Vittorio. Non pubblicare né modificare main durante lo sviluppo dei moduli.
 
-Prima di lavorare leggi la revisione più recente della Design Bible nella cartella Fat Life game della Library (almeno v2.3). Recupera la testa attuale di develop e leggi questo file e i moduli interessati. Se una chat era già aperta, riallinea prima le modifiche locali senza perdere lavoro. Non assumere che le altre chat condividano file temporanei o conversazioni.
+Prima di lavorare leggi la revisione più recente della Design Bible nella cartella Fat Life game della Library (almeno v2.8). Recupera la testa attuale di develop e leggi questo file e i moduli interessati. Se una chat era già aperta, riallinea prima le modifiche locali senza perdere lavoro. Non assumere che le altre chat condividano file temporanei o conversazioni.
 
 | Chat | Percorso | Responsabilità |
 | --- | --- | --- |
-| Ambiente | modules/environment/ | Terreno, strutture, illuminazione |
-| Personaggi | modules/characters/ | Writer, NPC, animazione |
+| Environennt | modules/environment/ | Terreno, strutture, illuminazione |
+| NPC | modules/characters/ | Writer, NPC, animazione |
 | Oggetti e props | modules/props/ | Oggetti del mondo, arredo, occlusioni |
 | Interfaccia | modules/ui/ | HUD, inventario, controlli |
 
-Ogni chat cambia soltanto la propria cartella. Per modifiche trasversali coordinarsi nella chat di integrazione. Non riscrivere iso.html o index.html. Non committare dist. Per salvare un modulo autorizzato usa un commit mirato su develop con verifica della testa attesa, senza force push. Se la testa è avanzata, rileggi, integra e ripeti i test. Se lo stesso file contiene modifiche incompatibili, conserva entrambe le versioni e risolvi prima di scrivere. Una richiesta di sola preview resta locale.
+Ogni chat cambia soltanto la propria cartella. Per modifiche trasversali coordinarsi nella chat di integrazione Master Control. Non riscrivere iso.html o index.html. Non committare dist. Per salvare un modulo autorizzato usa un commit mirato su develop con verifica della testa attesa, senza force push. Se la testa è avanzata, rileggi, integra e ripeti i test. Se lo stesso file contiene modifiche incompatibili, conserva entrambe le versioni e risolvi prima di scrivere. Una richiesta di sola preview resta locale.
 
 ## Build comune
 
