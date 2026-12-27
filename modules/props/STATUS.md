@@ -23,3 +23,9 @@ Design Bible v2.14. Preview privata BigSal_Arredi.html e BigSal_Arredi.png nella
 ## 27/12/2026 · Props 03 · Da approvare
 
 BigSal_Angolo.html e BigSal_Angolo.png nella chat Props. Cassetta postale e telefono statici, chiusino calpestabile. Prova locale con viste Angolo e Vetrina su Test 02. Chromium 2× e 3×, cinque modalità luce, distanze simulate per due NPC e percorso centrale a 30 Hz. In attesa di conferma delle posizioni in Master Control prima di provare collisioni nel runtime. Build invariata.
+
+
+## 27/12/2026 · Libreria Props 01 · In corso
+
+Decisione di Vittorio. Sospendere il posizionamento dei props fino a completamento della libreria e dell'intera mappa con relativi edifici. Le posizioni delle preview precedenti restano prove.
+Studio privato FatLife_Props01.zip, .html e .png nella chat Props. 36 PNG individuali P01–P36, manifest locale senza coordinate mondo. Design Bible 2.15. Verificati decodifica, pivot, filtro per ID, apertura scheda e integrità archivio. Impronte proposte, stati statici. Prossimo passo, revisione del catalogo e confronto con inventario definitivo di Environment. Nessun aggiornamento alla build. Da approvare in Master Control.
