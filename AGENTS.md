@@ -2,11 +2,13 @@
 
 Repository vittoriogagliardi-cmd/Fatlife-game. La base di sviluppo condivisa è develop. main è riservato alle release autorizzate da Vittorio. Non pubblicare né modificare main durante lo sviluppo dei moduli.
 
-Prima di lavorare leggi la revisione più recente della Design Bible nella cartella Fat Life game della Library (almeno v2.9). Recupera la testa attuale di develop e leggi questo file e i moduli interessati. Se una chat era già aperta, riallinea prima le modifiche locali senza perdere lavoro. Non assumere che le altre chat condividano file temporanei o conversazioni.
+Prima di lavorare leggi la revisione più recente della Design Bible nella cartella Fat Life game della Library (almeno v2.10). Recupera la testa attuale di develop e leggi questo file e i moduli interessati. Se una chat era già aperta, riallinea prima le modifiche locali senza perdere lavoro. Non assumere che le altre chat condividano file temporanei o conversazioni.
 
 ## Master Control → Environennt e NPC · 27 dicembre 2026
 
-Vittorio ha scelto la **griglia dimetrica 2:1** del [Test B HD](https://vittoriogagliardi-cmd.github.io/Fatlife-game/hd-b.html?build=c3f172c) per tutti i nuovi lavori. Leggere Design Bible v2.9 o successiva. Tile logica 64 × 32 px, assi ±26,565°. Proiezione relativa u = 32(X−Y), v = 16(X+Y) − 4Z.
+Vittorio ha scelto la **griglia dimetrica 2:1** del [Test B HD](https://vittoriogagliardi-cmd.github.io/Fatlife-game/hd-b.html?build=c3f172c) per tutti i nuovi lavori. Leggere Design Bible v2.10 o successiva. Tile logica 64 × 32 px, assi ±26,565°. Proiezione relativa u = 32(X−Y), v = 16(X+Y) − 4Z.
+
+Zoom di gioco approvato 3×. A 1920 × 1080 il writer occupa 324 px. Marciapiede frontale di due moduli. A Big Sal conservare la facciata a Y = 0 e portare il cordolo a Y = 2. Riallineare quote, oggetti, percorsi e spawn senza comprimere le lastre.
 
 Environennt usa questa proiezione per i nuovi moduli e riproietta le superfici preservando impronte, soglie e pivot. NPC mantiene gli appoggi in coordinate mondo. Il runtime ISO 11 usa ancora 44 × 44. Coordinare con Master Control la migrazione di proiezione, input e rendering prima di attivare i nuovi asset. Nessuna modifica alle release pubblicate.
 
