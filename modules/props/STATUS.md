@@ -44,3 +44,8 @@ Vittorio conferma il livello di dettaglio della revisione 02. FatLife_Props03.pn
 ## 27/12/2026 · Libreria Props 04 · Da approvare
 
 FatLife_Props04.png, .html e .zip nella chat Props. 36 studi P61–P96 di piccoli rifiuti, accumuli e oggetti abbandonati. Verificati caricamento PNG, scheda e integrità ZIP. Scala e leggibilità da verificare a zoom di gioco, collisioni proposte solo per ingombri maggiori. Nessun posizionamento o modifica alla build.
+
+
+## 27/12/2026 · Libreria Props 05 · Da approvare
+
+FatLife_Props05.png, .html e .zip nella chat Props. 36 studi P97–P132 di arredo urbano, segnaletica e infrastrutture. Verificati caricamento PNG, scheda e integrità ZIP. Prima dell’integrazione rivedere grafiche provvisorie, scala, appoggi, accessi e separazione dei volumi. Semafori statici. Nessun posizionamento o modifica alla build.
