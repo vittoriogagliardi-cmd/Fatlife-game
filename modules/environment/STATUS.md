@@ -18,3 +18,9 @@ Per ogni voce riportare data, stato, modifica, riferimento alla prova, test e li
 - Test con verify() in Node su quattro tracciati, 1.096 campioni, conversione inversa a quota nota e ostacoli. Nove viste e toggles in Chromium. Verificata separatamente la build storica condivisa con node build.mjs e test44.py in Chromium.
 - Limiti — nessuna simulazione del cast HD. Da verificare occlusioni in movimento, ingombri definitivi Props e passaggi simultanei. ISO 11 resta 44 × 44. Nessuna modifica a runtime, Bible o main.
 - Prossimo passo — verificare l'incrocio di due pedoni nel vicolo e le soglie di occultamento alla svolta. Master Control coordina la migrazione e decide se adottare questi percorsi.
+
+## 27/12/2026 · HD 07.1 · In corso
+
+- Verificata separatamente la proposta [Props A01-02](../props/studies/a01.mjs) con checkA01() nello studio geometrico HD 07. La preview HD 07 mostra ancora l'ingombro storico.
+- Con idrante locale (5.55, 1.65), raggio 0.20 e pedone 0.28 il segmento diretto dalla partenza alla svolta interseca il prop. Passando prima da (4.5, 1) e poi lungo Y=1 restano 0.17 celle nette nel punto più vicino. I quattro percorsi corretti superano verify(). Nessun cambio a Props o alla build.
+- Per Master Control — se viene approvato A01, usare il passaggio interno e rimuovere l'idrante storico. Prossimo controllo su due pedoni e occlusioni in movimento.

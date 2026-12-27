@@ -37,3 +37,19 @@ export function verify(){
  if(clear(4,-2)||clear(9.32,-4.25)||elevation(2,2)!==-1||elevation(2,1.99)!==0)throw Error('Bounds')
  return {samples,routes:routes.length}
 }
+
+// Alternative from Props A01-02. Replace the historic footprint only for this check.
+export function checkA01(){
+ const old=props[1],initial=routes[0]
+ try{
+  props[1]=['A01-02',5.55,1.65,.20]
+  points.via=[4.5,1];routes[0]=[...initial.slice(0,2),'via',...initial.slice(2)]
+  const results=verify()
+  const margin=(x,y)=>Math.hypot(x-5.55,y-1.65)-.20-.28
+  const t=((5.55-4.5)*6+(1.65-1.5)*(-.5))/36.25
+  const direct=margin(4.5+6*t,1.5-.5*t)
+  const via=margin(5.55,1)
+  if(direct>=0||via<=0)throw Error('A01 clearance changed')
+  return {...results,direct,via,waypoint:[4.5,1]}
+ }finally{props[1]=old;routes[0]=initial;delete points.via}
+}
