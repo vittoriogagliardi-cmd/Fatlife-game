@@ -287,7 +287,7 @@ function drawMarkers(active){
 }
 const sprayBrands=['Happy Color','Belton','Sparvar','','Krylon','Belton']
 let bagPress=null
-function bag(){
+function bag(flat=false){
  
 const bg=art[10],u=bg.width/960,v=bg.height/540
 image(10)
@@ -295,15 +295,15 @@ g.save();g.beginPath();g.moveTo(136,325);g.lineTo(284,285);g.lineTo(309,406);g.l
 g.drawImage(bg,340*u,271*v,180*u,135*v,132,285,182,142);g.restore()
 g.save();g.translate(-40,89);g.beginPath();g.moveTo(140,332);g.lineTo(274,297);g.lineTo(285,305);g.lineTo(302,403);g.lineTo(233,407);g.lineTo(171,397);g.lineTo(154,391);g.closePath();g.clip();image(10);g.restore()
 
- const spray=data.tool==='spray',active=spray?data.hue:data.tool==='marker'?6+data.nib:-1
- closeCorner(921,37,exitBag)
+ const spray=data.tool==='spray',active=flat?-1:spray?data.hue:data.tool==='marker'?6+data.nib:-1
+ if(!flat)closeCorner(921,37,exitBag)
  for(let i of data.slots){
  if(active===i)continue
  let a=161+141*(i%3),b=i<3?108:252
  g.drawImage(render(i,i,true),a,b)
  touch(a,b,136,136,()=>{data.lastHue=data.hue;data.hue=i;data.tool='spray';msg='';save()})
  }
- drawMarkers(active-6)
+ drawMarkers(active-6);if(flat)return
  if(active>=0){
  g.save();g.translate(872,285);g.rotate(-.048)
  if(spray)g.drawImage(render(active,active,false),-69,-211,138,422)
@@ -725,7 +725,103 @@ let svg=document.createElementNS('http://www.w3.org/2000/svg','path')
 // The saved transparent ink uses the same UV domain as the metal curtain.
 const shutterRect={x:519,y:201,w:333,h:220}
 let pilot=false,shutter=false,historyInk=[],shadeMap,priorLight
-function pilotStart(){
+let pouch,grab
+function floatReset(){
+ pouch={x:480,y:6,open:true,caps:false};grab=null
+}
+function makePouch(){
+ g.save();g.resetTransform();bag(true);g.restore();taps=[]
+let pack=canvas(960,540),q=pack.getContext('2d')
+const outline=new Path2D(`M48 502 L41 483 46 461 32 439 33 402 5 350 5 300 1 286 15 261 19 260 Q35 184 65 165 L100 137 118 110 133 102 178 26 Q201 -3 247 5 Q286 10 310 43 L365 46 405 44 405 30 Q425 0 472 0 Q533 0 549 28 L550 46 605 40 643 44 Q689 1 746 3 Q793 0 809 40 L835 105 Q901 184 926 267 L935 268 945 292 937 302 939 345 929 358 926 402 903 459 913 490 889 516 Q849 538 748 538 L190 538 Q76 539 48 502Z
+M443 42 L443 24 Q474 -5 513 23 L513 42 Q481 36 443 42Z
+M735 65 L743 52 760 78 Z
+M56 278 L83 231 82 274 49 324 61 292Z
+M859 243 L887 285 899 330 895 360 858 286Z`)
+q.clip(outline,'evenodd')
+q.drawImage(cv,0,0)
+q.lineWidth=6;q.strokeStyle='#090816';q.stroke(outline)
+q.strokeStyle='#172f30';q.lineWidth=3;q.beginPath();q.moveTo(61,505);q.quadraticCurveTo(100,537,216,530);q.lineTo(750,530);q.quadraticCurveTo(855,536,896,504);q.stroke()
+const mini=canvas(128,84),p=mini.getContext('2d')
+ function r(x,y,w,h,r,col){p.fillStyle=col;p.beginPath();p.roundRect(x,y,w,h,r);p.fill()}
+ r(47,1,34,21,10,'#486445');r(52,5,24,16,6,'#110e21')
+ r(5,24,118,52,16,'#080917');r(8,29,112,39,12,'#405f41')
+ r(14,10,100,72,21,'#060915');r(18,12,92,66,19,'#688258');r(19,15,90,62,18,'#193d32')
+ p.drawImage(art[10],art[10].width*.25,art[10].height*.89,art[10].width*.4,art[10].height*.08,26,21,76,15)
+ r(22,34,84,44,10,'#090e16');r(25,38,78,36,9,'#285039')
+ for(let i=28;i<100;i+=4)r(i,41,2,4,0,'#e1a355')
+ r(31,43,5,11,1,'#ffb438')
+ p.drawImage(pack,710,440,108,78,72,49,26,20)
+ p.fillStyle='#f6debd';p.font='italic 900 18px monospace';p.rotate(-.14);p.fillText('FAT!',39,71)
+ Object.assign(pouch,{pack,mini,outline})
+}
+function floating(){return pilot&&!stamp&&(mode==='pilot'||mode==='paint')}
+function pouchRect(){
+ const w=pouch.open?224:64,h=pouch.open?126:42
+ return {x:clamp(pouch.x-w/2,2,958-w),y:clamp(pouch.y,1,540-h-2),w,h}
+}
+function showPouch(){
+ const {x,y,w,h}=pouchRect()
+ g.save();g.resetTransform();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high'
+ if(!pouch.open){g.drawImage(pouch.mini,x,y,w,h);g.restore();return}
+ g.drawImage(pouch.pack,x,y,w,h)
+ const i=data.hue
+ g.strokeStyle=gold;g.lineWidth=1.6;g.beginPath()
+ if(data.tool==='spray')g.arc(x+(229+i%3*141)*w/960,y+(i<3?176:320)*w/960,16.3,0,Math.PI*2)
+ if(data.tool==='marker'){
+  let [l,r]=pens[data.nib];g.roundRect(x+l*w/960,y+22,(r-l)*w/960,73,4)
+ }
+ g.stroke()
+ if(pouch.caps){
+  for(let i=0;i<5;i++){
+   let l=x+3+i*44
+   panel(l,y+34,42,58,dark,i===data.cap?gold:paper)
+   g.drawImage(tipArt[i],l+2,y+39,38,30);txt(mm[i]+'',l+21,y+81,13,mint)
+  }
+ }
+ g.restore()
+}
+function pouchDown(id,a,b){
+ if(!floating())return false
+ b+=cv.height-540
+ let {x,y,w,h}=pouchRect()
+ if(a<x||a>x+w||b<y||b>y+h)return false
+ if(!grab&&pen==null)grab={id,a,b,x,y,w,h,mode,moved:false}
+ return true
+}
+function movePouch(e){
+ let [a,b]=point(e),t=grab
+ let dx=a-t.a,dy=b+cv.height-540-t.b
+ if(Math.hypot(dx,dy)>5)t.moved=true
+ if(t.moved){
+  pouch.x=clamp(t.x+t.w/2+dx,2+t.w/2,958-t.w/2)
+  pouch.y=clamp(t.y+dy,1,538-t.h)
+ }
+}
+function releasePouch(e){
+ const t=grab;grab=null
+ if(t.moved||e.type!=='pointerup'||!floating()||mode!==t.mode)return
+ if(!pouch.open){pouch.open=true;return}
+ const a=t.a-t.x,b=t.b-t.y
+ if(pouch.caps){
+  if(b>=34&&b<=92){data.cap=clamp(Math.floor((a-3)/44),0,4);data.tool='spray'}
+  pouch.caps=false
+ }else if(b>=21&&b<94&&a>=36&&a<137){
+  const i=clamp(Math.floor((a-36)/33.7),0,2)+(b>=58?3:0)
+  data.tool=data.tool==='spray'&&data.hue===i?'none':'spray';data.hue=i
+ }else if(b>=21&&b<94&&a>=137&&a<190){
+  let i=a<156?0:a<172?1:2
+  data.tool=data.tool==='marker'&&data.nib===i?'none':'marker';data.nib=i
+ }else if(b>=94&&a>=60&&a<144){pouch.caps=true;return}
+ else if(b>=94&&a>=20&&a<60){
+  if(mode==='pilot'){openPaint('book');return}
+  if(practice){go('pilot');return}
+  say('Apri il Blackbook dalla strada');return
+ }else{pouch.open=false;return}
+ msg=''
+ if(mode==='paint'){brushColor=chosen();brush=data.tool;resetMist()}
+}
+
+function pilotStart(){floatReset();
  priorLight=override;override=1;night=false;demo();pilot=true;preview=true
  data.cans=6;data.hue=1;data.tool='spray';kit();locate(0,488)
  cam=204;sel=3;go('pilot')
@@ -737,7 +833,7 @@ function pilotStreet(){
  g.drawImage(cv,4,91,752,423,0,0,960,540)
  touch(393,137,436,291,()=>openPaint('spray'))
  btn('TITOLO',14,12,135,home,paper,46,18)
- btn('ZAINO',800,12,144,()=>openBag('pilot'),mint,46,18)
+
  btn(data.marks.length?'RIDISEGNA':'DISEGNA',691,468,252,()=>openPaint('spray'),gold,56,22)
  if(data.marks.length)btn('AZZERA PROVA',14,470,205,()=>{data.marks=[];marks=[]},red,52,18)
 }
@@ -901,6 +997,13 @@ function shutterControls(){
   touch(x,-44,w,44,fn)
  }
  if(stamp)return photoBar(action)
+ if(pilot){
+  txt('Scegli una foto',30,y,16,gold,'left');touch(8,-44,192,44,pickPhoto)
+  txt('Torna in strada ›',930,y,16,gold,'right');touch(744,-44,208,44,()=>finish('done'))
+  if(historyInk.length)action(208,54,'↶',mint,undoStroke)
+  if(msg&&until>time)txt(msg,480,516,16,paper)
+  return
+ }
  action(0,82,'ESCI',paper,()=>finish('run'))
  box(82,-31,2,18,'#443853')
  action(842,118,pilot?'STRADA ▶':'FATTO ▶',gold,()=>finish('done'))
@@ -1022,11 +1125,12 @@ btn(lab?'STRADA':'DONE',790,469,155,()=>lab?inspect03():finish('done'),gold,58)
 if(brush==='piece'){
 pair.forEach((v,i)=>btn(hues[v],195+i*180,468,164,()=>brushColor=palette[v],brushColor===palette[v]?gold:paper,56,19))
 txt('USA ENTRAMBI',662,496,19)
-}else if(practice){btn('ZAINO',184,469,135,()=>openBag('book'),mint,58);btn('◀',332,469,62,()=>cycleTip(-1),paper,58);btn('▶',714,469,62,()=>cycleTip(1),paper,58);txt(data.tool==='none'?'SCEGLI DALLO ZAINO':data.tool==='marker'?nib[data.nib]+'  '+size[data.nib]+' mm':hues[data.hue]+' / '+tips[data.cap]+'  '+mm[data.cap]+' mm',554,496,16)}
+}else if(practice){if(!pilot)btn('ZAINO',184,469,135,()=>openBag('book'),mint,58);btn('◀',332,469,62,()=>cycleTip(-1),paper,58);btn('▶',714,469,62,()=>cycleTip(1),paper,58);txt(data.tool==='none'?'SCEGLI DALLO ZAINO':data.tool==='marker'?nib[data.nib]+'  '+size[data.nib]+' mm':hues[data.hue]+' / '+tips[data.cap]+'  '+mm[data.cap]+' mm',554,496,16)}
 else label(brush==='marker'?nib[data.nib]+'  '+Math.max(0,Math.floor(level()-usage))+'%':hues[data.hue]+' / '+tips[data.cap],475,430)
 if(msg&&until>time)label(msg,385,490,red)
 }
 function finish(how){
+ if(pilot&&practice){pen=null;go('pilot');return}
  if(shutter&&pilot){pen=null;if(how==='done')storeShutter();historyInk=[];go('pilot');return}
  if(shutter&&how==='run'){pen=null;historyInk=[];street();return}
  if(lab){inspect03();return}
@@ -1082,21 +1186,24 @@ let dt=Math.min(.06,(now-previous)/1000);previous=now;tick(dt);taps=[]
 // The shutter keeps its 960 x 540 coordinate system. The toolbar gets its own rows.
 const topInset=mode==='paint'&&shutter?44:0
 if(cv.height!==540+topInset){cv.height=540+topInset;fitScreen()}
+if(floating()&&!pouch.pack)makePouch()
 g.setTransform(1,0,0,1,0,topInset)
 if(mode==='pilot')pilotStreet();else if(mode==='bag')bag();else if(mode==='inspect')inspectUI();else if(mode==='title')title()
 else if(mode==='street'||mode==='select'){scene();mode==='select'?selectUI():streetUI()}
 else if(mode==='paint')paintUI();else menus();if(!topInset&&now<noteEnds)label(displayNote,118,630)
+if(floating())showPouch()
 requestAnimationFrame(frame)}
 function point(e){let r=cv.getBoundingClientRect();let u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;return [960*(rotated?v:u),cv.height*(rotated?1-u:v)-(cv.height-540)]}
 cv.addEventListener('touchstart',e=>{if(stamp&&e.cancelable)e.preventDefault()},{passive:false})
 cv.onpointerdown=e=>{
 e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch{};let [a,b]=point(e)
+if(pouchDown(e.pointerId,a,b))return
 let button=taps.find(t=>t.hit?t.hit(a,b):a>=t.x&&a<=t.x+t.w&&b>=t.y&&b<=t.y+t.h)
 if(button){if(mode==='bag'&&button.inspect){bagPress={id:e.pointerId,at:time,put:button.fn};return}if(mode==='bag'&&!drawer&&!button.hold&&(button.inspect||button.y<400&&button.y>60))bagPress={id:e.pointerId,at:time};if(mode==='paint'&&pen!=null)return;if(button.fn===pickPhoto||button.fn===toggleFull||button.fn===start){
  releaseAction={id:e.pointerId,fn:button.fn,touch:e.pointerType==='touch'};return}
  if(button.hold)held[e.pointerId]=button.hold;else button.fn();return}
 if(stamp){if(b>=0&&stamp.fingers.size<2)stamp.fingers.set(e.pointerId,[a-area.x,b-area.y]);return}
-if(mode==='paint'&&pen==null&&a>=area.x&&a<=area.x+area.w&&b>=area.y&&b<=area.y+area.h){if(data.tool==='none'){say('Scegli uno strumento nello zaino');return}captureStroke();pen=e.pointerId;drawPoint(a,b,true)}
+if(mode==='paint'&&pen==null&&a>=area.x&&a<=area.x+area.w&&b>=area.y&&b<=area.y+area.h){if(data.tool==='none'){say('Scegli uno strumento nello zaino');if(pilot)pouch.open=true;return}captureStroke();pen=e.pointerId;drawPoint(a,b,true)}
 if(hidden)return;if(mode==='street'||mode==='select'){
 let u=a+cam
 if(!chase){
@@ -1105,10 +1212,10 @@ if(spot>=0){mode==='select'?select(spot):advance(spot);return}
 if(!zone&&Math.abs(u-1510)<104){auto=1510;goal=99;mode='street';return}}
 if(mode==='street'){auto=clamp(u,28,limit()-28);goal=null}}
 }
-cv.onpointermove=e=>{
+cv.onpointermove=e=>{if(grab?.id===e.pointerId){movePouch(e);return}
  if(stamp){const [a,b]=point(e);movePhoto(e.pointerId,a-area.x,b-area.y);return}
  if(mode==='paint'&&e.pointerId===pen){let samples=e.getCoalescedEvents?.();for(let pt of samples?.length?samples:[e])drawPoint(...point(pt),false)}}
-cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{stamp?.fingers.delete(e.pointerId);delete held[e.pointerId];if(bagPress?.id===e.pointerId){const b=bagPress;bagPress=null;if(b.put&&mode==='bag'&&e.type==='pointerup'&&time-b.at<.42)b.put()}if(pen===e.pointerId)pen=null
+cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{if(grab?.id===e.pointerId){releasePouch(e);return}stamp?.fingers.delete(e.pointerId);delete held[e.pointerId];if(bagPress?.id===e.pointerId){const b=bagPress;bagPress=null;if(b.put&&mode==='bag'&&e.type==='pointerup'&&time-b.at<.42)b.put()}if(pen===e.pointerId)pen=null
  if(releaseAction?.id===e.pointerId){
  let a=releaseAction;releaseAction=null
  if(e.type==='pointerup'){a.fn();if(a.fn===start&&a.touch&&!full())expand()}
