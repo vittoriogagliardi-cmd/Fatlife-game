@@ -30,3 +30,9 @@ Vittorio ha approvato la resa dei cinque personaggi del video BigSal_Test02.mp4.
 - Controlli superati con node build.mjs, test44.py e Chromium. La funzione verify(district, fatModules.characters.cast) ha esaminato 4.069 campioni, con 50 identità distinte e passaggi liberi rispetto agli ostacoli e agli altri NPC. Verificata la percorribilità fra le dieci tappe in entrambi i sensi sulla geometria esistente.
 - Limiti e seguito. ISO 11 usa ancora la griglia 44 × 44. La prova HD riguarda soltanto la ferramenta. Dopo la migrazione comune, verificare gli incontri a camera mobile, la precedenza del writer e le occlusioni in tutto il quartiere.
 - Per Master Control resta da valutare la distribuzione proposta prima dell’integrazione. Nessun cambiamento alla build condivisa o a main.
+
+## 27/12/2026 · Statici 01 · Da approvare
+
+- 100 figure statiche S001–S100 in dieci raccolte dedicate a Mott Haven 1985. Serie aggiuntiva indipendente dai 50 NPC mobili. Riferimento Cast 01 e Bible 2.14. [Anteprima](https://chatgpt.com/library?file_id=libfile_d8f4694e81308191ac647200d8c29f29&account_id=personal) · [Catalogo](https://chatgpt.com/library?file_id=libfile_670eb4118aac819194ad812abe34e5e1&account_id=personal) · [PNG e manifest](https://chatgpt.com/library?file_id=libfile_430ead7f7fe48191baed0d0200320205&account_id=personal).
+- Verificati 100 ID distinti, lettura PNG e trasparenza agli angoli, campioni su fondo chiaro, sintassi JS e integrità ZIP. Catalogo da provare su dispositivo. Sagome e dimensioni di disegno richiedono controllo a 3×. Accessori incorporati, tra cui gli sgabelli S021–030 e il tavolo di S082 per S081–082.
+- Master Control: valutare la direzione e la varietà delle pose. Posizionamento sospeso fino al completamento di edifici, mappa e props. Poi verificare appoggi, scala, occlusioni e passaggi. Nessuna modifica a build, Bible o main.
