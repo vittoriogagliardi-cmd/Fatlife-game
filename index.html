@@ -345,7 +345,7 @@ image(6);shade(.32);box(0,0,960,48,dark);txt('S O U T H   B R O N X     •     
 g.save();g.translate(482,218);g.rotate(-.08);g.transform(1,0,-.17,1,0,0);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.font='1000 152px Arial,sans-serif'
 for(let [z,c,b] of [[30,dark,14],[19,'#d74634',12],[16,dark,0],[6,paper,0]]){g.strokeStyle=c;g.lineWidth=z;g.strokeText('FAT LIFE',0,b)}
 g.fillStyle=gold;g.fillText('FAT LIFE',0,0);box(-219,83,438,37,dark);txt('F R O M  T O Y  T O  L E G E N D',0,102,18);g.restore()
-btn('PROVA SERRANDA',42,333,298,pilotStart,gold,49,21);btn('PROVA NY FAT',356,333,267,labStart,mint,49,21);btn('PROVA TRATTI',639,333,277,()=>{testBag();data.cap=3;returnBag='title';openPaint('book');bookBack=true},gold,49,21);btn(data.ready?'▶ CONTINUA':'▶ START',42,403,policeEnabled?270:425,start,gold,61,24);if(policeEnabled)btn('PROVA FUGA',344,403,270,demo,mint,61,23);btn("PROVA ZAINO",policeEnabled?646:491,403,policeEnabled?270:425,testBag,paper,61,23);box(0,500,960,40,dark);txt('MOTT HAVEN   /   ALPHA  0.2.6',480,520,17);fullscreen()
+btn('PROVA SERRANDA',42,333,298,pilotStart,gold,49,21);btn('PROVA NY FAT',356,333,267,labStart,mint,49,21);btn('PROVA TRATTI',639,333,277,()=>{testBag();data.cap=3;returnBag='title';openPaint('book');bookBack=true},gold,49,21);btn(data.ready?'▶ CONTINUA':'▶ START',42,403,policeEnabled?270:425,start,gold,61,24);if(policeEnabled)btn('PROVA FUGA',344,403,270,demo,mint,61,23);btn("PROVA ZAINO",policeEnabled?646:491,403,policeEnabled?270:425,testBag,paper,61,23);box(0,500,960,40,dark);txt('MOTT HAVEN   /   ALPHA  0.2.7',480,520,17);fullscreen()
 }
 let rotated=false,landscapePlay=false,displayNote='',noteEnds=0
 const stageEl=document.querySelector('main'),hint=document.querySelector('aside')
@@ -355,8 +355,8 @@ function fitScreen(){
  const width=w-pad('Left')-pad('Right'),height=h-pad('Top')-pad('Bottom')
  const portrait=height>width
  rotated=portrait&&landscapePlay
- const scale=Math.min((rotated?height:width)/960,(rotated?width:height)/540)
- Object.assign(stageEl.style,{width:960*scale+'px',height:540*scale+'px',left:(pad('Left')+width/2+(v?.offsetLeft||0))+'px',top:(pad('Top')+height/2+(v?.offsetTop||0))+'px',transform:'translate(-50%,-50%) rotate('+(rotated?90:0)+'deg)'})
+ const scale=Math.min((rotated?height:width)/960,(rotated?width:height)/cv.height)
+ Object.assign(stageEl.style,{width:960*scale+'px',height:cv.height*scale+'px',left:(pad('Left')+width/2+(v?.offsetLeft||0))+'px',top:(pad('Top')+height/2+(v?.offsetTop||0))+'px',transform:'translate(-50%,-50%) rotate('+(rotated?90:0)+'deg)'})
  hint.hidden=!portrait||landscapePlay
 }
 function refit(){fitScreen();requestAnimationFrame(fitScreen);setTimeout(fitScreen,260)}
@@ -786,20 +786,42 @@ function storeShutter(){
  const cached=load(src);marks.push(cached)
  historyInk=[];pen=null
 }
-function pilotControls(){
- btn('ESCI',12,473,108,()=>finish('run'),paper,54,18)
- btn('ANNULLA',129,473,125,undoStroke,historyInk.length?paper:'#9890a8',54,18)
- palette.forEach((c,i)=>{
- let x=265+i*59
- panel(x,475,49,49,c,data.tool==='spray'&&data.hue===i?gold:dark)
- if(data.tool==='spray'&&data.hue===i)txt('✓',x+24,500,24)
- touch(x-3,470,56,59,()=>{data.tool='spray';data.hue=i;brushColor=c;brush='spray';resetMist()})
- })
- btn('ZAINO',622,473,127,()=>openBag('shutter'),mint,54,18)
- btn('STRADA',760,473,187,()=>finish('done'),gold,54,21)
- if(until>time&&msg)label(msg,12,445,red)
+function shutterControls(){
+ const y=-22
+ box(0,-44,960,44,'#100c1e')
+ function action(x,w,caption,color,fn){
+  txt(caption,x+w/2,y,16,color)
+  touch(x,-44,w,44,fn)
+ }
+ action(0,82,'ESCI',paper,()=>finish('run'))
+ box(82,-31,2,18,'#443853')
+ action(842,118,pilot?'STRADA ▶':'FATTO ▶',gold,()=>finish('done'))
+ const status=until>time&&msg
+ if(pilot){
+  action(86,110,'ANNULLA',historyInk.length?paper:'#877e93',undoStroke)
+  action(740,100,'ZAINO',mint,()=>openBag('shutter'))
+  box(840,-31,2,18,'#443853')
+ }
+ if(status){txt(msg,480,y,16,red);return}
+ function swatch(x,c,on,fn){
+  box(x-12,y-12,24,24,on?paper:'#5f5568')
+  box(x-11,y-11,22,22,dark)
+  box(x-10,y-10,20,20,c)
+  if(on)box(x-9,y+15,18,3,gold)
+  touch(x-24,-44,48,44,fn)
+ }
+ if(pilot){
+  palette.forEach((c,i)=>swatch(355+i*50,c,data.tool==='spray'&&data.hue===i,()=>{
+   data.tool='spray';data.hue=i;brushColor=c;brush='spray';resetMist()
+  }))
+ }else if(brush==='piece'){
+  pair.forEach((v,i)=>swatch(355+i*50,palette[v],brushColor===palette[v],()=>brushColor=palette[v]))
+  txt('USA ENTRAMBI',535,y,15,paper)
+ }else{
+  box(324,y-9,18,18,paper);box(325,y-8,16,16,brushColor)
+  txt(brush==='marker'?nib[data.nib]+'  /  '+Math.max(0,Math.floor(level()-usage))+'%':hues[data.hue]+'  /  '+tips[data.cap],490,y,16,paper)
+ }
 }
-
 function openPaint(type){labSample=false;resetMist();
 kit();practice=type==='book';shutter=!practice&&zone===0&&sel===3;brush=type
 if(!pilot&&type==='marker'&&level()<4){say('Ricarica gratis da Big Sal');return}
@@ -875,7 +897,7 @@ let {x:a,y:b,w,h}=area
 if(!shutter){for(let r of [[0,0,960,b],[0,b,a,h],[a+w,b,a,h],[0,b+h,960,540-b-h]])box(...r,'#110e23ad')
 g.strokeStyle=gold;g.lineWidth=2;g.strokeRect(a-2,b-2,w+4,h+4)}
 g.globalAlpha=.98;g.drawImage(ink03(),a,b);g.globalAlpha=1
-if(pilot&&shutter)return pilotControls();
+if(shutter)return shutterControls();
 if(lab){btn('TITOLO',14,12,140,labExit,paper,53);btn('FAT!',809,12,136,sample03,mint,53);btn(compareOld?'016 → NUOVO':'NUOVO → 016',350,12,260,()=>{compareOld=!compareOld;sample03()},mint,53,19);label(labSample?(compareOld?'016':'018')+' • Il primo tratto sostituisce FAT!':(compareOld?'016':'018')+' / METALLO • PROVA LIBERA',15,498,gold)}else if(practice)label(data.tool==='spray'?['SKINNY  /  DETTAGLI','ORIGINAL  /  GETTO SPORCO','NEW YORK  /  TONDO','FAT ROSA  /  MORBIDO','ASTRO  /  COPRENTE'][data.cap]:['DIY MOP  /  SPUGNA','PENTEL N60  /  SCALPELLO','SHARPIE  /  TONDO'][data.nib],14,560)
 else if(policeEnabled){
 let left=begun?Math.max(0,(deadline-performance.now())/1000):duration
@@ -948,11 +970,15 @@ btn(mode==='reset'?'ANNULLA':'▶ CONTINUA',281,434,398,street)}
 function refill(){kit();setLevel(100);save();say('Marker ricaricato')}
 function frame(now){
 let dt=Math.min(.06,(now-previous)/1000);previous=now;tick(dt);taps=[]
+// The shutter keeps its 960 x 540 coordinate system. The toolbar gets its own rows.
+const topInset=mode==='paint'&&shutter?44:0
+if(cv.height!==540+topInset){cv.height=540+topInset;fitScreen()}
+g.setTransform(1,0,0,1,0,topInset)
 if(mode==='pilot')pilotStreet();else if(mode==='bag')bag();else if(mode==='inspect')inspectUI();else if(mode==='title')title()
 else if(mode==='street'||mode==='select'){scene();mode==='select'?selectUI():streetUI()}
-else if(mode==='paint')paintUI();else menus();if(now<noteEnds)label(displayNote,118,630)
+else if(mode==='paint')paintUI();else menus();if(!topInset&&now<noteEnds)label(displayNote,118,630)
 requestAnimationFrame(frame)}
-function point(e){let r=cv.getBoundingClientRect();let u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;return rotated?[960*v,540*(1-u)]:[960*u,540*v]}
+function point(e){let r=cv.getBoundingClientRect();let u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;return [960*(rotated?v:u),cv.height*(rotated?1-u:v)-(cv.height-540)]}
 cv.onpointerdown=e=>{
 e.preventDefault();cv.setPointerCapture(e.pointerId);let [a,b]=point(e)
 let button=taps.find(t=>t.hit?t.hit(a,b):a>=t.x&&a<=t.x+t.w&&b>=t.y&&b<=t.y+t.h)
