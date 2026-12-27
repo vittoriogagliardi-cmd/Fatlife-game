@@ -9,6 +9,23 @@ function insert(anchor,code){
  html=html.replace(anchor,()=>code)
 }
 const names=['environment','props','characters','ui']
+import {bake} from './core/kit03.mjs'
+function section(start,end,code=''){
+ const a=html.indexOf(start),b=html.indexOf(end,a+1)
+ if(a<0||b<=a)throw Error('Missing ISO section '+start)
+ html=html.slice(0,a)+code+'\n'+html.slice(b)
+}
+const runtime=read('core/world.js').replace('FAT_LIGHTS',()=>JSON.stringify([0,1,2,3].map(bake)))
+section('function pilotStreet(){','let pointer85=null')
+section('const gridW=850','function sprite85',runtime)
+section('grid85=new Uint8Array(gridW','tiles85=[];for(let slot')
+section('function steer85(','function shutterBoard(')
+insert('Math.atan2(2*v,u)*4','Math.atan2(v,u)*4')
+insert('tiles85[index],height=34','tiles85[index],height=54')
+insert('g.imageSmoothingEnabled=true;g.drawImage(art[p.row',`g.filter='brightness('+day44.brightness+')'
+ g.imageSmoothingEnabled=true;g.drawImage(art[p.row`)
+insert('walk85(1002,746,\'paint\')',"walk85(...grid44.project(5.5,.57),'shop')")
+insert('Mott Haven 1985 • ISO 08','Mott Haven 1985 • Big Sal 44')
 const units=names.map(n=>{
  const src=read('modules/'+n+'/index.js')
  if(/<\/script/i.test(src))throw Error(n+' contains an HTML closing script')
@@ -21,15 +38,10 @@ function fatDraw(name,phase){
  const fn=fatModules[name][phase]
  if(!fn)return
  g.save()
- try{return fn.call(fatModules[name],{ctx:g,mode,seconds:time,dt:clock85,hero:{...hero85},camera:{...view85,scale:scale85,overview:overview85},width:cv.width,height:cv.height})}
+ try{return fn.call(fatModules[name],{ctx:g,grid:grid44,light:{...day44},mode,seconds:time,dt:clock85,hero:{...hero85},camera:{...view85,scale:scale85,overview:overview85},width:cv.width,height:cv.height})}
  finally{g.restore()}
 }
 `)
-const ground='g.save();g.transform(1,.007,0,1,0,0);g.drawImage(art[0],0,0)'
-insert(ground,"if(fatDraw('environment','world')!==true){"+ground)
-insert('g.restore()\n  if(route85.length){',"g.restore()}\n fatDraw('props','world')\n if(route85.length){")
-const hero='sprite85(h,h.moving||route85.length>0)'
-insert(hero,"if(fatDraw('characters','world')!==true)"+hero+"\n fatDraw('props','foreground')")
 insert('requestAnimationFrame(frame)}',"fatDraw('ui','screen')\nrequestAnimationFrame(frame)}")
 new Script(html.split('<script>')[1].split('</script>')[0])
 mkdirSync('dist',{recursive:true})

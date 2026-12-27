@@ -2,7 +2,7 @@
 
 Repository vittoriogagliardi-cmd/Fatlife-game. La base di sviluppo condivisa è develop. main è riservato alle release autorizzate da Vittorio. Non pubblicare né modificare main durante lo sviluppo dei moduli.
 
-Prima di lavorare leggi la revisione più recente della Design Bible nella cartella Fat Life game della Library (almeno v2.2). Recupera la testa attuale di develop e leggi questo file e i moduli interessati. Se una chat era già aperta, riallinea prima le modifiche locali senza perdere lavoro. Non assumere che le altre chat condividano file temporanei o conversazioni.
+Prima di lavorare leggi la revisione più recente della Design Bible nella cartella Fat Life game della Library (almeno v2.3). Recupera la testa attuale di develop e leggi questo file e i moduli interessati. Se una chat era già aperta, riallinea prima le modifiche locali senza perdere lavoro. Non assumere che le altre chat condividano file temporanei o conversazioni.
 
 | Chat | Percorso | Responsabilità |
 | --- | --- | --- |
@@ -19,4 +19,6 @@ Dalla radice esegui node build.mjs con Node 18 o superiore. Apri dist/index.html
 
 Ogni index.js contiene una singola espressione oggetto JavaScript senza import. Il generatore incorpora soltanto questi quattro file. Per asset esterni e nuove API concordare prima il caricamento comune. frame espone ctx Canvas2D, mode, seconds, dt, hero e camera in copia, width e height. Lo stato grafico è isolato per chiamata. In modalità pilot l'ordine è environment.world, props.world, characters.world, props.foreground. ui.screen viene chiamato dopo l'HUD in ogni modalità. Solo il valore true da environment.world o characters.world sostituisce rispettivamente il fondale con graffiti o il writer originali. I metodi iniziali sono vuoti.
 
-Il runtime ISO 08 usa ancora la proiezione 2:1. Preparare i nuovi asset secondo la Bible 44 × 44. Conversione delle coordinate, occlusioni condivise, input e migrazione della navigazione competono all'integrazione prima di attivare i nuovi ambienti. La presenza di una preview in Library non la rende parte del gioco.
+Il modulo pilota di develop usa core/world.js e core/kit03.mjs. Le coordinate hero.X, hero.Y sono in celle, hero.Z in quote, hero.x e hero.y in pixel proiettati. Usare frame.grid.project(X,Y,Z) e frame.grid.inverse(x,y) per il tratto di Big Sal. frame.light espone from, to, mix, brightness, label. Restituire true da environment.world sostituisce Big Sal. Il modulo ambiente deve concordare con integrazione i confini percorribili prima di attivare nuovi isolati.
+
+Per il test eseguire node build.mjs e poi python test44.py con Playwright e Chromium installati. CHROMIUM permette di indicare un eseguibile alternativo. La versione pilota comprende solo Big Sal e il tratto di strada adiacente. Lo spot graffiti della vecchia mappa resta in iso.html e non è attivo nel pilota.
