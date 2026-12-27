@@ -18,3 +18,8 @@ Per ogni voce riportare data, stato, modifica, riferimento alla prova, test e li
 ## 27/12/2026 · Props 02 · Da approvare
 
 Design Bible v2.14. Preview privata BigSal_Arredi.html e BigSal_Arredi.png nella chat Props. Cestino a rete, distributore di giornali e parchimetro statici al cordolo con A01-02. Due NPC in scena. Verificati in Chromium zoom 2× e 3×, pulsante Arredi, distanze dai nuovi ingombri lungo la soglia centrale, corsia Y 0,86 e traiettorie dei due NPC a 30 Hz per 16 s con raggio simulato 0,25. Collisioni runtime da integrare dopo approvazione di aspetto e posizioni in Master Control. Nessun asset o modifica alla build condivisa.
+
+
+## 27/12/2026 · Props 03 · Da approvare
+
+BigSal_Angolo.html e BigSal_Angolo.png nella chat Props. Cassetta postale e telefono statici, chiusino calpestabile. Prova locale con viste Angolo e Vetrina su Test 02. Chromium 2× e 3×, cinque modalità luce, distanze simulate per due NPC e percorso centrale a 30 Hz. In attesa di conferma delle posizioni in Master Control prima di provare collisioni nel runtime. Build invariata.
