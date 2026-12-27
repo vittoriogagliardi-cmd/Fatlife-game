@@ -5,3 +5,16 @@
 Ultimo obiettivo noto a Master Control — Cortile posteriore e vicolo laterale di Big Sal a zoom 3×. In attesa del primo resoconto del modulo. Aggiornare in autonomia secondo AGENTS.md.
 
 Per ogni voce riportare data, stato, modifica, riferimento alla prova, test e limiti, blocchi, passo successivo e decisione richiesta.
+
+## 27/12/2026 · HD 06 · Da approvare
+
+- Cortile di servizio, serranda, accesso pedonale, vicolo con drenaggio e recinzione. [Studio HD 06 privato](https://chatgpt.com/library?file_id=libfile_f79311c74bd4819193e16985228bdcd6&account_id=personal). Nove viste verificate in Chromium.
+- Decisione in Master Control — convalidare l'impianto del cortile e del vicolo prima di integrarli.
+
+## 27/12/2026 · HD 07 · In corso
+
+- [Studio interattivo privato](https://chatgpt.com/library?file_id=libfile_7dd1474a5acc8191a4691c3136b3d59b&account_id=personal) e [vista vicolo](https://chatgpt.com/library?file_id=libfile_3c8ed06f040c8191b84b0754190994b6&account_id=personal). Fondale ripulito dai bidoni, oggetti HD opzionali, griglia, ingombri e percorsi separati. Props conserva la titolarità degli sprite. Idrante HD di riferimento, variante 02 ancora da verificare.
+- [Studio geometrico isolato](studies/big-sal-hd07.mjs) senza import nella build. Origine locale HD al bordo sinistro della facciata, X mondo storico = X locale + 1. Soglia locale (4.5, 0.48), cordolo Y=2, strada Z=-1. 64 × 32, 3×, 1920 × 1080. Ingombri e raggio 0.28 provvisori.
+- Test con verify() in Node su quattro tracciati, 1.096 campioni, conversione inversa a quota nota e ostacoli. Nove viste e toggles in Chromium. Verificata separatamente la build storica condivisa con node build.mjs e test44.py in Chromium.
+- Limiti — nessuna simulazione del cast HD. Da verificare occlusioni in movimento, ingombri definitivi Props e passaggi simultanei. ISO 11 resta 44 × 44. Nessuna modifica a runtime, Bible o main.
+- Prossimo passo — verificare l'incrocio di due pedoni nel vicolo e le soglie di occultamento alla svolta. Master Control coordina la migrazione e decide se adottare questi percorsi.
