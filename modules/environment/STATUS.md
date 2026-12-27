@@ -36,3 +36,9 @@ Per ogni voce riportare data, stato, modifica, riferimento alla prova, test e li
 - [Studio privato a 2×](https://chatgpt.com/library?file_id=libfile_1e960dd0933081919f1dfc153a1f8644&account_id=personal). Impronte 10 × 14 e 6 × 8, tenda verde e crema, parete dipinta e panetteria visibile in sezione. Griglia 2:1, marciapiede di due moduli.
 - Chromium touch simulato, cinque viste, griglia e cambio zoom. Da verificare su iPad, con writer, collisioni e ciclo luce. Cassette riservate a Props. Nessun asset attivato.
 - Decisione richiesta sulla facciata. Prossimo isolato Cypress Court HD.
+
+## 27/12/2026 · Rivera HD 02 · Da approvare in Master Control
+
+- Regola confermata da Vittorio nella [Design Bible v2.15](https://chatgpt.com/library?file_id=libfile_f29a7e67f7a48191b6e6ee7957dbf1ab&account_id=personal). Tutti gli ambienti e gli arredi vanno costruiti in volume nella griglia 2:1. Esclusa la facciata frontale completa applicata come texture. HD 01 resta riferimento per il disegno dei singoli elementi.
+- [Studio privato HD 02](https://chatgpt.com/library?file_id=libfile_f36435eb34488191929c6aeae0352da8&account_id=personal). Rivera con ingresso arretrato, vetrine a più piani, tenda inclinata, insegna a cassonetto, pianerottoli e gradini. Comando Volumi per isolare la costruzione dalle grafiche del negozio.
+- Provate cinque viste, selettore di zoom e griglia in Chromium con touch simulato. Restano panetteria, test con writer e NPC, ombre dinamiche, collisioni e iPad reale. Nessuna modifica al runtime. Verificare la resa con Vittorio prima di integrare. Applicare la regola a Cypress Court e alle revisioni di Big Sal.
