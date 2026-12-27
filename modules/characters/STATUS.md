@@ -14,3 +14,7 @@ Per ogni voce riportare data, stato, modifica, riferimento alla prova, test e li
 - Test superati: node build.mjs, margini delle 72 celle, compensazione matematica dell’appoggio su otto assi, distanza dal writer superiore a 0,85 celle sul percorso campione. test44.py non avviato oltre il lancio del browser per assenza di Chromium. Restano da verificare camera mobile, ostacoli, occlusioni e cambio direzione in gioco. Il runtime usa ancora 44 × 44.
 - Decisione richiesta a Vittorio in Master Control: valutare silhouette, finitura rispetto al writer e cadenza a otto pose. Nessuna integrazione prima dell’approvazione e della migrazione condivisa 64 × 32.
 - Prossimo sviluppo indipendente: verificare gli appoggi nelle svolte e predisporre il controllo dei frame per il resto del cast.
+
+### 27/12/2026 · NPC 0.1.1 · In corso
+
+Controllo indipendente su modules/characters/index.js con Canvas in Node. Tutte le 2.000 celle del cast tecnico esistente (50 × 8 × 5) hanno pixel visibili. Build ripetuta con successo. Il controllo rileva frame vuoti, la continuità del passo resta da verificare. Riferimenti, limiti, prossime prove e richiesta di approvazione invariati rispetto alla 0.1.
