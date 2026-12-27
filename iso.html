@@ -1,5 +1,5 @@
 <!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>FAT LIFE • Mott Haven 1985 • ISO 06</title>
+<title>FAT LIFE • Mott Haven 1985 • ISO 07</title>
 <style>*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#100c1e;color:#ffe4ad;font:700 14px monospace;text-align:center}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}main{position:fixed;transform-origin:center}canvas{width:100%;height:100%;display:block;cursor:pointer}aside{position:fixed;top:76%;left:5%;width:90%;pointer-events:none;line-height:1.6}</style>
 <main><canvas width="960" height="540" id="screen1"></canvas></main><aside hidden>Premi START e ruota il telefono<br>con il bordo superiore a sinistra.</aside>
 <script>
@@ -759,13 +759,16 @@ function showPouch(){
  g.save();g.resetTransform();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high'
  if(!pouch.open){g.drawImage(pouch.mini,x,y,w,h);g.restore();return}
  g.drawImage(radio.open?pouch.empty:pouch.pack,x,y,w,h)
- const i=data.hue
- g.strokeStyle=gold;g.lineWidth=1.6;g.beginPath()
- if(data.tool==='spray')g.arc(x+([350,542,735][i%3])*w/1688,y+(i<3?299:493)*h/932,16.1,0,Math.PI*2)
- if(data.tool==='marker'){
-  let l=[402,447,490][data.nib],r=[444,487,521][data.nib];g.roundRect(x+l*w/800,y+31,(r-l)*w/800,69,4)
+ g.save();g.translate(x,y);g.scale(w/1688,h/932)
+ if(data.tool==='spray'){
+  const i=data.hue
+  g.fillStyle='#160c1d';g.beginPath();g.arc([350,542,735][i%3],i<3?299:493,102,0,Math.PI*2);g.fill()
+ }else if(data.tool==='marker'){
+  const i=data.nib,l=[842,938,1014][i],rw=[95,76,78][i]
+  g.fillStyle='#150c1a';g.fillRect(l,189,rw,442)
+  g.drawImage(pouch.pack,l,293,rw,55,l,293,rw,55)
  }
- g.stroke()
+ g.restore()
  if(pouch.caps){
   for(let i=0;i<5;i++){
    let l=x+3+i*51
@@ -942,6 +945,23 @@ function drawRadio(){
  let s=radio.notice;box(174,cv.height-34,612,28,'#100c1eeb');txt(s,480,cv.height-20,14,paper)
  }
  g.restore()
+}
+function besideTool(){
+ if(data.tool!=='spray'&&data.tool!=='marker')return
+ const r=pouchRect(),d=radioLayout(),spray=data.tool==='spray'
+ const left=radio.open?Math.min(r.x,d.x):r.x,right=radio.open?Math.max(r.x+r.w,d.x+d.w):r.x+r.w
+ const w=60,h=154
+ let x=left>=w+10?left-w-8:right+8
+ if(right+w+10<=960&&radio.open&&radio.side<0)x=right+8
+ const y=clamp(r.y+(r.h-h)/2,4,cv.height-h-4)
+ g.save();g.resetTransform();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high'
+ if(spray)g.drawImage(render(data.hue,data.hue,false),x+6,y+3,48,147)
+ else markerSprite(data.nib,x+30,y+77,134,[33,23,18][data.nib])
+ g.restore()
+ radio.clicks.unshift({x,y,w,h,fn:()=>{
+  data.tool='none';msg=''
+  if(mode==='paint'){brush='none';resetMist()}
+ }})
 }
 function radioDown(id,a,b){
  if(!floating())return false
@@ -1511,7 +1531,7 @@ g.setTransform(1,0,0,1,0,topInset)
 if(mode==='pilot')pilotStreet();else if(mode==='bag')bag();else if(mode==='inspect')inspectUI();else if(mode==='title')title()
 else if(mode==='street'||mode==='select'){scene();mode==='select'?selectUI():streetUI()}
 else if(mode==='paint')paintUI();else menus();if(!topInset&&now<noteEnds)label(displayNote,118,630)
-if(floating()){showPouch();drawRadio()}
+if(floating()){showPouch();drawRadio();besideTool()}
 requestAnimationFrame(frame)}
 function point(e){let r=cv.getBoundingClientRect();let u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;return [960*(rotated?v:u),cv.height*(rotated?1-u:v)-(cv.height-540)]}
 cv.addEventListener('touchstart',e=>{if(stamp&&e.cancelable)e.preventDefault()},{passive:false})
