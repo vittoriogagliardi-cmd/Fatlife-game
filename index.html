@@ -814,29 +814,44 @@ photoInput.onchange=async()=>{
   const src=canvas(w,h),p=src.getContext('2d')
   p.imageSmoothingQuality='high'
   p.drawImage(img,0,0,w,h)
-  const cut=canvas(w,h),pixels=p.getImageData(0,0,w,h),d=pixels.data
-  for(let i=0;i<d.length;i+=4)d[i+3]*=clamp((248-Math.min(d[i],d[i+1],d[i+2]))/44,0,1)
-  cut.getContext('2d').putImageData(pixels,0,0)
   pen=null;resetMist();until=0
-  stamp={src,cut,x:area.w/2,y:area.h/2,zoom:8,remove:false,drag:null}
-  positionPhoto()
+  stamp={src,cut:canvas(w,h),x:area.w/2,y:area.h/2,zoom:0.8,angle:0,white:0,fingers:new Map()}
+  positionPhoto();refit()
  }catch(err){if(active())say('Usa un PNG, JPG o WebP leggibile')}
  finally{URL.revokeObjectURL(url);photoInput.value=''}
 }
+function changeWhite(){
+ const s=stamp
+ s.white=(s.white+1)%4
+ if(s.white){
+  const {src,cut,white}=s
+  const pixels=src.getContext('2d').getImageData(0,0,src.width,src.height),d=pixels.data
+  const threshold=[0,237,212,180][white]
+  for(let i=0;i<d.length;i+=4){
+   const low=Math.min(d[i],d[i+1],d[i+2])
+   const a=clamp((threshold-low)/48,0,1)
+   if(a>0&&a<1)for(let k=i;k<i+3;k++)d[k]=255-(255-d[k])/a
+   d[i+3]*=a
+  }
+  cut.getContext('2d').putImageData(pixels,0,0)
+ }
+ dirty03=true
+}
 function positionPhoto(){
  const s=stamp
- s.w=Math.max(1,Math.round(s.src.width*s.zoom/10))
- s.h=Math.max(1,Math.round(s.src.height*s.zoom/10))
- s.x=clamp(s.x,s.w/2,area.w-s.w/2)
- s.y=clamp(s.y,s.h/2,area.h-s.h/2)
+ s.zoom=clamp(s.zoom,.05,3)
+ s.angle=(s.angle%360+540)%360-180
+ s.x=clamp(s.x,0,area.w)
+ s.y=clamp(s.y,0,area.h)
  dirty03=true
 }
 function drawPhoto(q){
  const s=stamp
  q.save()
+ q.translate(s.x,s.y);q.rotate(s.angle*Math.PI/180);q.scale(s.zoom,s.zoom)
  q.imageSmoothingEnabled=true
  q.imageSmoothingQuality='high'
- q.drawImage(s.remove?s.cut:s.src,Math.round(s.x-s.w/2),Math.round(s.y-s.h/2),s.w,s.h)
+ q.drawImage(s.white?s.cut:s.src,-s.src.width/2,-s.src.height/2)
  q.restore()
 }
 function endPhoto(apply){
@@ -844,15 +859,40 @@ function endPhoto(apply){
  stamp=null;dirty03=true
 }
 function photoBar(action){
- action(0,118,'ANNULLA',paper,()=>endPhoto(false))
- txt('TRASCINA',208,-22,15,paper)
- action(300,68,'−',gold,()=>{stamp.zoom=Math.max(1,stamp.zoom-1);positionPhoto()})
- txt(stamp.zoom*10+'%',411,-22,16,paper)
- action(454,68,'+',gold,()=>{stamp.zoom=Math.min(10,stamp.zoom+1);positionPhoto()})
- action(544,246,stamp.remove?'RIPRISTINA BIANCO':'TOGLI BIANCO',mint,()=>{stamp.remove=!stamp.remove;dirty03=true})
- action(804,156,'APPLICA ▶',gold,()=>endPhoto(true))
+ const s=stamp
+ function key(x,w,text,color,fn){
+  box(x+2,-42,w-4,40,'#2b223d')
+  action(x,w,text,color,fn)
+ }
+ key(0,106,'ANNULLA',paper,()=>endPhoto(false))
+ key(110,66,'−',gold,()=>{s.zoom-=.1;positionPhoto()})
+ txt(Math.round(s.zoom*100)+'%',216,-22,16,paper)
+ key(256,66,'+',gold,()=>{s.zoom+=.1;positionPhoto()})
+ key(336,74,'−15°',gold,()=>{s.angle-=15;positionPhoto()})
+ txt(Math.round(s.angle)+'°',447,-22,16,paper)
+ key(484,74,'+15°',gold,()=>{s.angle+=15;positionPhoto()})
+ key(570,242,['TOGLI BIANCO','BIANCO 1/3','BIANCO 2/3','BIANCO 3/3'][s.white],s.white?gold:mint,changeWhite)
+ key(820,140,'APPLICA ▶',gold,()=>endPhoto(true))
 }
-
+function movePhoto(id,x,y){
+ const s=stamp,f=s.fingers
+ if(!f.has(id))return
+ const [a,b]=f.get(id)
+ if(f.size===1){s.x+=x-a;s.y+=y-b}
+ else{
+  const [u,v]=[...f.entries()].find(([k])=>k!==id)[1]
+  const before=Math.hypot(a-u,b-v),after=Math.hypot(x-u,y-v)
+  if(Math.min(before,after)>6){
+   const delta=Math.atan2(y-v,x-u)-Math.atan2(b-v,a-u)
+   const z=clamp(s.zoom*after/before,.05,3),ratio=z/s.zoom
+   const dx=s.x-u,dy=s.y-v
+   s.x=u+ratio*(dx*Math.cos(delta)-dy*Math.sin(delta))
+   s.y=v+ratio*(dx*Math.sin(delta)+dy*Math.cos(delta))
+   s.angle+=delta*180/Math.PI;s.zoom=z
+  }
+ }
+ f.set(id,[x,y]);positionPhoto()
+}
 function shutterControls(){
  const y=-22
  box(0,-44,960,44,'#100c1e')
@@ -1048,13 +1088,14 @@ else if(mode==='street'||mode==='select'){scene();mode==='select'?selectUI():str
 else if(mode==='paint')paintUI();else menus();if(!topInset&&now<noteEnds)label(displayNote,118,630)
 requestAnimationFrame(frame)}
 function point(e){let r=cv.getBoundingClientRect();let u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;return [960*(rotated?v:u),cv.height*(rotated?1-u:v)-(cv.height-540)]}
+cv.addEventListener('touchstart',e=>{if(stamp&&e.cancelable)e.preventDefault()},{passive:false})
 cv.onpointerdown=e=>{
-e.preventDefault();cv.setPointerCapture(e.pointerId);let [a,b]=point(e)
+e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch{};let [a,b]=point(e)
 let button=taps.find(t=>t.hit?t.hit(a,b):a>=t.x&&a<=t.x+t.w&&b>=t.y&&b<=t.y+t.h)
 if(button){if(mode==='bag'&&button.inspect){bagPress={id:e.pointerId,at:time,put:button.fn};return}if(mode==='bag'&&!drawer&&!button.hold&&(button.inspect||button.y<400&&button.y>60))bagPress={id:e.pointerId,at:time};if(mode==='paint'&&pen!=null)return;if(button.fn===pickPhoto||button.fn===toggleFull||button.fn===start){
  releaseAction={id:e.pointerId,fn:button.fn,touch:e.pointerType==='touch'};return}
  if(button.hold)held[e.pointerId]=button.hold;else button.fn();return}
-if(stamp){if(!stamp.drag&&b>=0)stamp.drag={id:e.pointerId,x:a-stamp.x,y:b-stamp.y};return}
+if(stamp){if(b>=0&&stamp.fingers.size<2)stamp.fingers.set(e.pointerId,[a-area.x,b-area.y]);return}
 if(mode==='paint'&&pen==null&&a>=area.x&&a<=area.x+area.w&&b>=area.y&&b<=area.y+area.h){if(data.tool==='none'){say('Scegli uno strumento nello zaino');return}captureStroke();pen=e.pointerId;drawPoint(a,b,true)}
 if(hidden)return;if(mode==='street'||mode==='select'){
 let u=a+cam
@@ -1065,12 +1106,9 @@ if(!zone&&Math.abs(u-1510)<104){auto=1510;goal=99;mode='street';return}}
 if(mode==='street'){auto=clamp(u,28,limit()-28);goal=null}}
 }
 cv.onpointermove=e=>{
- if(stamp?.drag?.id===e.pointerId){
-  const [a,b]=point(e)
-  stamp.x=a-stamp.drag.x;stamp.y=b-stamp.drag.y;positionPhoto();return
- }
+ if(stamp){const [a,b]=point(e);movePhoto(e.pointerId,a-area.x,b-area.y);return}
  if(mode==='paint'&&e.pointerId===pen){let samples=e.getCoalescedEvents?.();for(let pt of samples?.length?samples:[e])drawPoint(...point(pt),false)}}
-cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{if(stamp?.drag?.id===e.pointerId)stamp.drag=null;delete held[e.pointerId];if(bagPress?.id===e.pointerId){const b=bagPress;bagPress=null;if(b.put&&mode==='bag'&&e.type==='pointerup'&&time-b.at<.42)b.put()}if(pen===e.pointerId)pen=null
+cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{stamp?.fingers.delete(e.pointerId);delete held[e.pointerId];if(bagPress?.id===e.pointerId){const b=bagPress;bagPress=null;if(b.put&&mode==='bag'&&e.type==='pointerup'&&time-b.at<.42)b.put()}if(pen===e.pointerId)pen=null
  if(releaseAction?.id===e.pointerId){
  let a=releaseAction;releaseAction=null
  if(e.type==='pointerup'){a.fn();if(a.fn===start&&a.touch&&!full())expand()}
