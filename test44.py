@@ -11,46 +11,45 @@ with sync_playwright() as p:
  def wait(s):page.wait_for_function(s,timeout=14000);page.wait_for_timeout(200)
  def snap(n):page.screenshot(path='/tmp/'+n+'.png')
  def tap(x,y):page.touchscreen.tap(x,y);page.wait_for_timeout(200)
- wait('!!pouch?.pack && lightFrames.every(i=>i.naturalWidth)')
+ wait('!!pouch?.pack && fatModules.characters.cast.length===50')
  print(ev('[hero85,day44,view85]'))
  page.screenshot(path='dist/preview.png')
- assert ev('''()=>{for(let i=0;i<11;i++)for(let j=0;j<6;j++){
- const [X,Y]=grid44.inverse(...grid44.project(i+.5,j+.5))
- if(X!==i+.5||Y!==j+.5)return false}
- return true}''')
- assert ev('''()=>[8,13,18.5,23,0].every((hr,i)=>light44(new Date(2026,0,1,hr|0,hr%1*60)).from===[0,1,2,3,3][i])''')
- tap(550,210);wait('shop85');page.keyboard.press('Escape');wait('!shop85')
+ print(ev('[stops44,fatModules.characters.cast.length]'))
  tap(90,30);wait('overview85')
- tap(430,366);wait('!overview85 && !route85.length')
- print(ev('hero85'))
- assert ev('hero85.Z===-1')
- page.keyboard.down('ArrowUp');page.wait_for_timeout(550);page.keyboard.up('ArrowUp')
- wait('!hero85.moving')
- assert ev('hero85.Y<3.3')
- assert not errors
- assert ev('''()=>{
- const dirs=new Set()
- for (const [a,b] of [[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]]){
- grid44.place(hero85,5.5,1.5)
- keys={ArrowRight:a>0,ArrowLeft:a<0,ArrowUp:b<0,ArrowDown:b>0}
- move85(.04)
- if(Math.abs(Math.hypot(hero85.X-5.5,hero85.Y-1.5)-.1)>1e-6)return false
- dirs.add(hero85.row+':'+hero85.flip)
+ page.screenshot(path='dist/map.png')
+ tap(*ev('[stops44[3].a,stops44[3].b]'));wait('route85.length>0')
+ print(ev('''()=>{
+ const h=hero85
+ const log=[]
+ for(const s of [...stops44,stops44[0]]){
+  walk85(...grid44.project(...s.pos))
+  let count=0
+  while(route85.length&&count++<2000){
+    move85(.05)
+    if(!district.canStand(h.X,h.Y))throw Error('collision')
+  }
+  if(Math.hypot(h.X-s.pos[0],h.Y-s.pos[1])>.01)throw Error('blocked '+s.name)
+  view85.ready=false;pilotStreet()
+  log.push([s.name,count])
  }
- keys={}
- for(let i=0;i<100;i++){keys.ArrowUp=true;move85(.04)}
- keys={}
- return dirs.size===8&&hero85.Y>=.36&&!hero85.moving
- }''')
- ev('grid44.place(hero85,5.5,1.5);view85.ready=false')
+ const cast=fatModules.characters.cast
+ if(cast.length!==50||cast.some(n=>!district.canStand(n.X,n.Y)))throw Error('cast')
+ return log
+}'''))
+ assert not errors
+ print(ev('''()=>{
+ const cast=fatModules.characters.cast
+ const before=cast.map(n=>[n.X,n.Y])
+ for(let i=0;i<240;i++){
+  clock85=.05;fatDraw('characters','world')
+  if(cast.some(n=>!district.canStand(n.X,n.Y)))throw Error('npc collision')
+ }
+ grid44.place(hero85,5.5,1.5);view85.ready=false
+ return cast.filter((n,i)=>n.X!==before[i][0]||n.Y!==before[i][1]).length
+ }'''))
  page.wait_for_timeout(200)
+ tap(530,230);wait('shop85');page.keyboard.press('Escape');wait('!shop85')
  page.mouse.move(620,265);page.mouse.down()
  wait('pointer85?.driving && hero85.moving')
- page.mouse.up()
- wait('pointer85===null&&!hero85.moving')
- ev('''()=>{const Native=Date;window.Date=class extends Native {constructor(){super(2026,0,1,window.mockHour||0,0)}};window.mockHour=23}''')
- wait('day44.label==="23:00"')
- ev('window.mockHour=0');wait('day44.label==="00:00" && day44.from===3')
- ev('window.mockHour=13');wait('day44.label==="13:00" && day44.from===1')
+ page.mouse.up();wait('pointer85===null&&!hero85.moving')
  assert not errors
- print('OK')

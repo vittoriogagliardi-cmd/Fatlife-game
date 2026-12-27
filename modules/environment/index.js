@@ -108,7 +108,7 @@ function paint(frame,o,index,x,y,w,h){
   im=document.createElement('canvas');im.width=w;im.height=h
   g=im.getContext('2d');ox=155-x;oy=296-y;seed=182+index*193
   render(o)
-  if(cache.size>=200)cache.delete(cache.keys().next().value)
+  if(cache.size>=36)cache.delete(cache.keys().next().value)
   cache.set(o,im)
  }
  const c=frame.ctx
