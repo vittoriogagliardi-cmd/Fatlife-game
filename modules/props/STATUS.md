@@ -29,3 +29,8 @@ BigSal_Angolo.html e BigSal_Angolo.png nella chat Props. Cassetta postale e tele
 
 Decisione di Vittorio. Sospendere il posizionamento dei props fino a completamento della libreria e dell'intera mappa con relativi edifici. Le posizioni delle preview precedenti restano prove.
 Studio privato FatLife_Props01.zip, .html e .png nella chat Props. 36 PNG individuali P01–P36, manifest locale senza coordinate mondo. Design Bible 2.15. Verificati decodifica, pivot, filtro per ID, apertura scheda e integrità archivio. Impronte proposte, stati statici. Prossimo passo, revisione del catalogo e confronto con inventario definitivo di Environment. Nessun aggiornamento alla build. Da approvare in Master Control.
+
+
+## 27/12/2026 · Libreria Props 02 · Da approvare
+
+FatLife_Props02.png, .html e .zip nella chat Props. Revisione di stile dei 36 singoli elementi con materiali, patina e grafica di quartiere. Verificati caricamento delle 36 immagini, scheda e archivio. Da confermare la direzione prima di normalizzare proiezione, scala, marchi, maschere e pivot. Nessun posizionamento o modifica alla build.
