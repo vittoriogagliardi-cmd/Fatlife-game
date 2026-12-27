@@ -55,3 +55,8 @@ Per ogni voce riportare data, stato, modifica, riferimento alla prova, test e li
 - Build main 0ef3dac. Sound Avenue a 3× ha bordo inferiore a 254 px e writer nominale 324 px. Rivera ha bordo a 386 px. Ridurre solo il cast lascerebbe il problema alle tende rosse.
 - [Confronto](https://chatgpt.com/library?file_id=libfile_0b094460e0c88191833c32a4dc8e018a&account_id=personal) e [prova privata](https://chatgpt.com/library?file_id=libfile_7b525fda08e0819193c6543c301392ba&account_id=personal). Proposta per Master Control e NPC, scala visiva comune 48/54 attorno ai piedi, ombre incluse. A Sound Avenue bordo 180 invece di 127 nelle coordinate interne, insegna riposizionata. Impronte e navigazione invariate.
 - Chromium, 50 NPC caricati, dieci tappe valide a 2× e 3×. Confronto a 3× nelle stesse posizioni davanti a dischi, ferramenta e alimentari. Da verificare su iPad e in movimento. Prova separata, nessuna modifica a Pages o alle misure approvate.
+
+## 27/12/2026 · Scala 48 · Approvato
+
+- Vittorio ha approvato la scala e autorizzato la pubblicazione. [Design Bible v2.16](https://chatgpt.com/library?file_id=libfile_6118ae2d8064819199bb6151d83299a8&account_id=personal) · writer 48 px logici, 192 px a 2× e 288 px a 3×. Fattore unico 8/9 per cast e ombre della scala precedente. Bordo tende Sound Avenue a 60 px logici.
+- [Play 05 Scala 48](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play05-scale.html?build=cc99396) · main cc99396, file autonomo. Originale invariato. Controllate le dieci tappe a entrambi gli zoom e la presenza di pixel opachi nei 24 frame writer in Chromium. Verificare su iPad lag e scomparsa dello sprite. Master Control e NPC devono mantenere la nuova scala nei prossimi assemblaggi.
