@@ -653,6 +653,7 @@ function prepare03(){
 function ink03(){
  if(shutter){
  if(dirty03){const q=print03.getContext('2d');q.clearRect(0,0,area.w,area.h);q.drawImage(layer,0,0)
+ if(stamp)drawPhoto(q)
  q.globalCompositeOperation='source-atop';q.drawImage(shadeMap,0,0);q.globalCompositeOperation='source-over';dirty03=false}
  return print03
  }
@@ -786,6 +787,72 @@ function storeShutter(){
  const cached=load(src);marks.push(cached)
  historyInk=[];pen=null
 }
+const photoInput=document.createElement('input')
+photoInput.type='file'
+photoInput.accept='image/png,image/jpeg,image/webp'
+photoInput.hidden=true
+document.body.append(photoInput)
+let stamp=null,photoTarget
+function pickPhoto(){
+ photoTarget=layer
+ photoInput.value=''
+ photoInput.click()
+}
+photoInput.onchange=async()=>{
+ const file=photoInput.files[0],target=photoTarget
+ if(!file)return
+ const active=()=>pilot&&mode==='paint'&&shutter&&target===layer
+ const url=URL.createObjectURL(file)
+ try{
+  if(!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error()
+  const img=new Image()
+  img.src=url
+  await img.decode()
+  if(!active())return
+  const scale=Math.min(area.w/img.naturalWidth,area.h/img.naturalHeight)
+  const w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale))
+  const src=canvas(w,h),p=src.getContext('2d')
+  p.imageSmoothingQuality='high'
+  p.drawImage(img,0,0,w,h)
+  const cut=canvas(w,h),pixels=p.getImageData(0,0,w,h),d=pixels.data
+  for(let i=0;i<d.length;i+=4)d[i+3]*=clamp((248-Math.min(d[i],d[i+1],d[i+2]))/44,0,1)
+  cut.getContext('2d').putImageData(pixels,0,0)
+  pen=null;resetMist();until=0
+  stamp={src,cut,x:area.w/2,y:area.h/2,zoom:8,remove:false,drag:null}
+  positionPhoto()
+ }catch(err){if(active())say('Usa un PNG, JPG o WebP leggibile')}
+ finally{URL.revokeObjectURL(url);photoInput.value=''}
+}
+function positionPhoto(){
+ const s=stamp
+ s.w=Math.max(1,Math.round(s.src.width*s.zoom/10))
+ s.h=Math.max(1,Math.round(s.src.height*s.zoom/10))
+ s.x=clamp(s.x,s.w/2,area.w-s.w/2)
+ s.y=clamp(s.y,s.h/2,area.h-s.h/2)
+ dirty03=true
+}
+function drawPhoto(q){
+ const s=stamp
+ q.save()
+ q.imageSmoothingEnabled=true
+ q.imageSmoothingQuality='high'
+ q.drawImage(s.remove?s.cut:s.src,Math.round(s.x-s.w/2),Math.round(s.y-s.h/2),s.w,s.h)
+ q.restore()
+}
+function endPhoto(apply){
+ if(apply){captureStroke();drawPhoto(ctx)}
+ stamp=null;dirty03=true
+}
+function photoBar(action){
+ action(0,118,'ANNULLA',paper,()=>endPhoto(false))
+ txt('TRASCINA',208,-22,15,paper)
+ action(300,68,'−',gold,()=>{stamp.zoom=Math.max(1,stamp.zoom-1);positionPhoto()})
+ txt(stamp.zoom*10+'%',411,-22,16,paper)
+ action(454,68,'+',gold,()=>{stamp.zoom=Math.min(10,stamp.zoom+1);positionPhoto()})
+ action(544,246,stamp.remove?'RIPRISTINA BIANCO':'TOGLI BIANCO',mint,()=>{stamp.remove=!stamp.remove;dirty03=true})
+ action(804,156,'APPLICA ▶',gold,()=>endPhoto(true))
+}
+
 function shutterControls(){
  const y=-22
  box(0,-44,960,44,'#100c1e')
@@ -793,12 +860,14 @@ function shutterControls(){
   txt(caption,x+w/2,y,16,color)
   touch(x,-44,w,44,fn)
  }
+ if(stamp)return photoBar(action)
  action(0,82,'ESCI',paper,()=>finish('run'))
  box(82,-31,2,18,'#443853')
  action(842,118,pilot?'STRADA ▶':'FATTO ▶',gold,()=>finish('done'))
  const status=until>time&&msg
  if(pilot){
   action(86,110,'ANNULLA',historyInk.length?paper:'#877e93',undoStroke)
+  action(199,125,'IMPORTA',gold,pickPhoto)
   action(740,100,'ZAINO',mint,()=>openBag('shutter'))
   box(840,-31,2,18,'#443853')
  }
@@ -982,9 +1051,10 @@ function point(e){let r=cv.getBoundingClientRect();let u=(e.clientX-r.left)/r.wi
 cv.onpointerdown=e=>{
 e.preventDefault();cv.setPointerCapture(e.pointerId);let [a,b]=point(e)
 let button=taps.find(t=>t.hit?t.hit(a,b):a>=t.x&&a<=t.x+t.w&&b>=t.y&&b<=t.y+t.h)
-if(button){if(mode==='bag'&&button.inspect){bagPress={id:e.pointerId,at:time,put:button.fn};return}if(mode==='bag'&&!drawer&&!button.hold&&(button.inspect||button.y<400&&button.y>60))bagPress={id:e.pointerId,at:time};if(mode==='paint'&&pen!=null)return;if(button.fn===toggleFull||button.fn===start){
+if(button){if(mode==='bag'&&button.inspect){bagPress={id:e.pointerId,at:time,put:button.fn};return}if(mode==='bag'&&!drawer&&!button.hold&&(button.inspect||button.y<400&&button.y>60))bagPress={id:e.pointerId,at:time};if(mode==='paint'&&pen!=null)return;if(button.fn===pickPhoto||button.fn===toggleFull||button.fn===start){
  releaseAction={id:e.pointerId,fn:button.fn,touch:e.pointerType==='touch'};return}
  if(button.hold)held[e.pointerId]=button.hold;else button.fn();return}
+if(stamp){if(!stamp.drag&&b>=0)stamp.drag={id:e.pointerId,x:a-stamp.x,y:b-stamp.y};return}
 if(mode==='paint'&&pen==null&&a>=area.x&&a<=area.x+area.w&&b>=area.y&&b<=area.y+area.h){if(data.tool==='none'){say('Scegli uno strumento nello zaino');return}captureStroke();pen=e.pointerId;drawPoint(a,b,true)}
 if(hidden)return;if(mode==='street'||mode==='select'){
 let u=a+cam
@@ -994,13 +1064,19 @@ if(spot>=0){mode==='select'?select(spot):advance(spot);return}
 if(!zone&&Math.abs(u-1510)<104){auto=1510;goal=99;mode='street';return}}
 if(mode==='street'){auto=clamp(u,28,limit()-28);goal=null}}
 }
-cv.onpointermove=e=>{if(mode==='paint'&&e.pointerId===pen){let samples=e.getCoalescedEvents?.();for(let pt of samples?.length?samples:[e])drawPoint(...point(pt),false)}}
-cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{delete held[e.pointerId];if(bagPress?.id===e.pointerId){const b=bagPress;bagPress=null;if(b.put&&mode==='bag'&&e.type==='pointerup'&&time-b.at<.42)b.put()}if(pen===e.pointerId)pen=null
+cv.onpointermove=e=>{
+ if(stamp?.drag?.id===e.pointerId){
+  const [a,b]=point(e)
+  stamp.x=a-stamp.drag.x;stamp.y=b-stamp.drag.y;positionPhoto();return
+ }
+ if(mode==='paint'&&e.pointerId===pen){let samples=e.getCoalescedEvents?.();for(let pt of samples?.length?samples:[e])drawPoint(...point(pt),false)}}
+cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{if(stamp?.drag?.id===e.pointerId)stamp.drag=null;delete held[e.pointerId];if(bagPress?.id===e.pointerId){const b=bagPress;bagPress=null;if(b.put&&mode==='bag'&&e.type==='pointerup'&&time-b.at<.42)b.put()}if(pen===e.pointerId)pen=null
  if(releaseAction?.id===e.pointerId){
  let a=releaseAction;releaseAction=null
  if(e.type==='pointerup'){a.fn();if(a.fn===start&&a.touch&&!full())expand()}
  }}
 window.onkeydown=e=>{
+if(stamp){if(e.key==='Escape')endPhoto(false);else if(e.key==='Enter')endPhoto(true);return}
 if(e.repeat)return;let k=e.key;keys[k]=true
 if(pilot&&mode==='pilot'){if(k==='Escape')home();else if(k==='Enter')openPaint('spray');return}
 if(k.startsWith('Arrow')||k===' ')e.preventDefault()
