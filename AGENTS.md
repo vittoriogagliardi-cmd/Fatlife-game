@@ -2,15 +2,25 @@
 
 Repository vittoriogagliardi-cmd/Fatlife-game. La base di sviluppo condivisa è develop. main è riservato alle release autorizzate da Vittorio. Non pubblicare né modificare main durante lo sviluppo dei moduli.
 
-Prima di lavorare leggi la revisione più recente della Design Bible nella cartella Fat Life game della Library (almeno v2.13). Recupera la testa attuale di develop e leggi questo file e i moduli interessati. Se una chat era già aperta, riallinea prima le modifiche locali senza perdere lavoro. Non assumere che le altre chat condividano file temporanei o conversazioni.
+All’inizio di ogni sessione, anche nelle chat già aperte, leggi la revisione più recente della Design Bible nella cartella `Fat Life game` della Library. Il riferimento minimo è `FAT-LIFE_Design-Bible_v2.17.md` del 28 dicembre 2026. Se alle fonti è allegata una versione precedente, applica l’ultima revisione approvata. Recupera la testa attuale di `develop`, rileggi questo file e i moduli interessati. Riallinea le modifiche locali senza perdere lavoro. Le chat non condividono automaticamente file temporanei o conversazioni.
 
-## Master Control → Environennt, NPC e Props · 27 dicembre 2026
+## Regole comuni a tutte le chat · Design Bible v2.17
 
-Vittorio ha scelto la **griglia dimetrica 2:1** del [Test B HD](https://vittoriogagliardi-cmd.github.io/Fatlife-game/hd-b.html?build=c3f172c) per tutti i nuovi lavori. Leggere Design Bible v2.13 o successiva. Tile logica 64 × 32 px, assi ±26,565°. Proiezione relativa u = 32(X−Y), v = 16(X+Y) − 4Z.
+**Stato della build · 28 dicembre 2026.** Vittorio ha approvato le regole di design. Attendere il suo via libera prima di integrare lo zoom, generare una nuova build o pubblicarla. La Play 05D rimane il riferimento per la trasparenza.
 
-Zoom di gioco approvato 3×. A 1920 × 1080 il writer occupa 324 px. Marciapiede frontale di due moduli. A Big Sal conservare la facciata a Y = 0 e portare il cordolo a Y = 2. Riallineare quote, oggetti, percorsi e spawn senza comprimere le lastre.
+- **Camera e interfaccia (§ 2.1).** Dalla prossima build, unica vista di gioco con **zoom fisso a 2×** dall’avvio, anche dopo una pausa o un cambio di isolato. Eliminare la modalità 3×, il selettore e ogni comando che modifica lo zoom di gioco. Conservare lo scorrimento della camera e la scala indipendente dell’interfaccia.
+- **Personaggi e props (§ 4).** Il writer è alto 48 px logici. Con viewport 960 × 540 e uscita 1920 × 1080, a 2× il writer è alto 192 px e la cella misura 256 × 128 px. Usare il writer come riferimento per NPC, arredi ed edifici. Applicare il fattore 48/54 una sola volta ai personaggi della vecchia scala, ombre comprese. Conservare gli appoggi ai piedi, le differenze di statura e le collisioni.
+- **Trasparenza locale (§ 2.2).** Conservare la maschera ellittica della [Play 05D](https://github.com/vittoriogagliardi-cmd/Fatlife-game/blob/1d78cddaadafd20e357f3635f6df4f6855fac99a/play05d.html#L2310-L2420). Segue il writer e rivela lo sfondo solo dove l’edificio lo copre. Il resto della facciata resta opaco. Preservare il writer, la sua ombra e l’interfaccia. Entrambi gli assi della maschera sono già all’85% delle dimensioni di riferimento. Conservare la trasparenza variabile dal centro al bordo, la retinatura e i tempi di apertura e chiusura.
+
+### Ambienti e proiezione
+
+Usare la **griglia dimetrica 2:1** del [Test B HD](https://vittoriogagliardi-cmd.github.io/Fatlife-game/hd-b.html?build=c3f172c) per tutti i nuovi lavori. Tile logica 64 × 32 px, assi ±26,565°. Proiezione relativa u = 32(X−Y), v = 16(X+Y) − 4Z.
+
+Marciapiede frontale di due moduli. A Big Sal conservare la facciata a Y = 0 e portare il cordolo a Y = 2. Riallineare quote, oggetti, percorsi e spawn senza comprimere le lastre. A Sound Avenue il bordo inferiore delle tende di barbiere, dischi e pizzeria è a 60 px logici dal marciapiede, pari a 240 px nell’uscita 1920 × 1080 a 2×. A Rivera conservare le quote esistenti.
 
 Environennt usa questa proiezione per i nuovi moduli e riproietta le superfici preservando impronte, soglie e pivot. NPC mantiene gli appoggi in coordinate mondo. Il runtime ISO 11 usa ancora 44 × 44. Coordinare con Master Control la migrazione di proiezione, input e rendering prima di attivare i nuovi asset. Nessuna modifica alle release pubblicate.
+
+### Responsabilità dei moduli
 
 | Chat | Percorso | Responsabilità |
 | --- | --- | --- |
@@ -32,6 +42,8 @@ Indicare cosa è cambiato, link o riferimento alla prova, verifiche e limiti, ev
 Master Control raccoglie i resoconti per Vittorio. Proseguire con le attività indipendenti mentre si attende una decisione. Attendere l’approvazione esplicita in Master Control prima di consolidare le proposte o integrarle nella build condivisa. La pubblicazione su main richiede una richiesta specifica.
 
 ## Build comune
+
+**Verifiche dopo il via libera (§ 6).** Controllare a 2× l’avvio, la ripresa, i dieci isolati in entrambi i sensi e il passaggio sotto le tende. Verificare che nessun comando cambi lo zoom. Confrontare il passaggio dietro Big Sal’s con la Play 05D a 2×. La maschera deve seguire il writer senza sfarfallare, la facciata deve tornare opaca in uscita e la tenda deve restare intatta quando si passa davanti alla vetrina.
 
 Dalla radice esegui node build.mjs con Node 18 o superiore. Apri dist/index.html in un browser, verifica avvio, mappa e modulo coinvolto. Le quattro cartelle sono incluse in una sola pagina. Consegna hash del commit, test e limiti. Se non hai accesso al repository segnalalo senza dichiarare sincronizzazione.
 
