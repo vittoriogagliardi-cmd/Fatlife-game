@@ -69,3 +69,11 @@ Vittorio ha autorizzato la [prova separata](https://vittoriogagliardi-cmd.github
 - Dieci livelli HD in play06/ con relativi ridotti. Big Sal’s V4, Rivera e Luis V3, Cypress Court V1 con due ali e corte, Willow V1, Rosa’s V2, Clothing V2 provvisorio, Leon’s V1 e Sound City V1.1 in prova. Gli altri sedici livelli, compresa la pizzeria, rimangono quelli della 05D. Nessun nuovo NPC o prop.
 - Chromium con touch simulato. Controllati i dieci punti della mappa nei due sensi, il calcolo dei 90 percorsi tra destinazioni diverse, il vicolo di Big Sal’s, la trasparenza e il rientro a 2×. Su Pages verificati l’avvio davanti alla ferramenta, la mappa e il passaggio a Sound Avenue.
 - Verificare su iPad fluidità, proporzioni, caricamento HD e ripresa. Prossimo asset previsto, Nino’s Pizza dallo style frame 01. La build di prova resta separata dalla base comune.
+
+## 29/12/2026 · Freight Yard V1 approvato · Play 07 da verificare su iPad
+
+Vittorio ha approvato lo style frame 01 e la V1 completa del Freight Yard. Design Bible v2.37. Ha richiesto la [Play 07 separata](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play07.html?build=2971599) per la verifica complessiva. [Commit 2971599](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/29715996524eecc864469c3a4347c529237d849d). Play 06 e 05D rimangono disponibili.
+
+- Otto nuovi livelli HD con i rispettivi ridotti per Nino’s Pizza V1, Ramos Auto V1.1 con il cartellone, Public School V1 e Freight Yard V1 con banchina e sopraelevata. Riutilizzati dieci livelli di Play 06 e otto della 05D. Invariati mappa D2 a quattro moduli, marciapiedi da due, camera a 2×, 18:30, trasparenza locale e 50 NPC.
+- Verificati in Chromium con touch simulato i dieci punti nei due sensi, il calcolo dei 90 percorsi tra coppie distinte, il caricamento dei 26 livelli HD, la ripresa, il vicolo e la trasparenza dietro Big Sal’s. Verificati su Pages avvio, mappa e passaggio allo scalo.
+- In attesa del riscontro di Vittorio su iPad per proporzioni, fluidità, cambi di dettaglio e occlusioni in movimento. Restano provvisori Clothing V2 e Sound City V1.1. Nessuna nuova interazione sugli spot. Nessuna integrazione nella base comune.
