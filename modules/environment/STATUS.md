@@ -60,3 +60,12 @@ Per ogni voce riportare data, stato, modifica, riferimento alla prova, test e li
 
 - Vittorio ha approvato la scala e autorizzato la pubblicazione. [Design Bible v2.16](https://chatgpt.com/library?file_id=libfile_6118ae2d8064819199bb6151d83299a8&account_id=personal) · writer 48 px logici, 192 px a 2× e 288 px a 3×. Fattore unico 8/9 per cast e ombre della scala precedente. Bordo tende Sound Avenue a 60 px logici.
 - [Play 05 Scala 48](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play05-scale.html?build=cc99396) · main cc99396, file autonomo. Originale invariato. Controllate le dieci tappe a entrambi gli zoom e la presenza di pixel opachi nei 24 frame writer in Chromium. Verificare su iPad lag e scomparsa dello sprite. Master Control e NPC devono mantenere la nuova scala nei prossimi assemblaggi.
+
+## 29/12/2026 · Play 06 · Da approvare su iPad
+
+Vittorio ha autorizzato la [prova separata](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play06.html?build=6d0560e) su Pages. [Commit 6d0560e](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/6d0560ee43ab6cceef4993db678d1df38c571820). 05D e D2-U rimangono invariate. Design Bible v2.32.
+
+- D2, strade da 4 moduli, marciapiedi da 2, zoom 2×, luce fissa alle 18:30. Piazzale ampliato di 2 moduli a est di Ramos per allineare il margine del quartiere con la scuola.
+- Dieci livelli HD in play06/ con relativi ridotti. Big Sal’s V4, Rivera e Luis V3, Cypress Court V1 con due ali e corte, Willow V1, Rosa’s V2, Clothing V2 provvisorio, Leon’s V1 e Sound City V1.1 in prova. Gli altri sedici livelli, compresa la pizzeria, rimangono quelli della 05D. Nessun nuovo NPC o prop.
+- Chromium con touch simulato. Controllati i dieci punti della mappa nei due sensi, il calcolo dei 90 percorsi tra destinazioni diverse, il vicolo di Big Sal’s, la trasparenza e il rientro a 2×. Su Pages verificati l’avvio davanti alla ferramenta, la mappa e il passaggio a Sound Avenue.
+- Verificare su iPad fluidità, proporzioni, caricamento HD e ripresa. Prossimo asset previsto, Nino’s Pizza dallo style frame 01. La build di prova resta separata dalla base comune.
