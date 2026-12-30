@@ -1,32 +1,45 @@
-// Play 05D uses relative URLs for the HD facades. Keep these next to the HTML.
-// The original 44 × 44 assembler lives in build-iso.mjs.
+// Play 08. Keep the same relative URLs as the approved Pages build.
+// The historical ISO assembler stays in build-iso.mjs.
 import { copyFileSync, mkdirSync, readFileSync, statSync } from 'node:fs'
 
-const source = new URL('./play05d.html', import.meta.url)
+const source = new URL('./play08.html', import.meta.url)
 const output = new URL('./dist/', import.meta.url)
 const html = readFileSync(source, 'utf8')
-const manifest = html.match(/^const wallData=(\[.*\]);?$/m)
-if (!manifest) throw new Error('Play 05D: wallData assente')
-
-const tags = JSON.parse(manifest[1]).map(layer => layer.tag)
-if (!tags.length || new Set(tags).size !== tags.length) {
-  throw new Error('Play 05D: elenco facciate vuoto o duplicato')
+const scripts = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(m => m[1])
+const required = ['art0', 'art1', 'art2', 'walls', 'bases'].map(name => 'play08/' + name + '.js')
+if (scripts.length !== required.length || !required.every(path => scripts.includes(path))) {
+  throw new Error('Play 08: controllare i cinque script in play08.html')
 }
 
-// Validate every dependency before writing to dist.
-const paths = tags.map(tag => {
-  if (typeof tag !== 'string' || !/^v\d+--?\d+$/.test(tag)) {
-    throw new Error('Play 05D: identificatore facciata non valido')
+// Read the JSON data without executing the browser script.
+const walls = readFileSync(new URL('play08/walls.js', source), 'utf8')
+const match = walls.match(/^\s*const\s+fl08Walls\s*=\s*(\[[\s\S]*\])\s*;?\s*$/)
+if (!match) throw new Error('Play 08: fl08Walls assente')
+const layers = JSON.parse(match[1])
+if (!Array.isArray(layers) || layers.length !== 26 || new Set(layers.map(l => l.tag)).size !== layers.length) {
+  throw new Error('Play 08: attesi 26 livelli HD distinti')
+}
+
+// Match loadFacade in play08.html. Cypress Court includes the valid tag v2--1.
+const images = layers.map(({ tag, phase, rd }) => {
+  const folder = phase === 8 ? 'play08' : phase === 7 ? 'play07' : rd ? 'play06' : null
+  if (!folder || (phase != null && ![6, 7, 8].includes(phase)) ||
+      typeof tag !== 'string' || !/^v\d+--?\d+$/.test(tag)) {
+    throw new Error('Play 08: livello HD non valido ' + tag)
   }
-  const path = 'play05b/' + tag + '.webp'
-  const stat = statSync(new URL(path, source))
-  if (!stat.isFile() || !stat.size) throw new Error('Facciata non valida: ' + path)
-  return path
+  return folder + '/' + tag + '.webp'
 })
 
-mkdirSync(new URL('play05b/', output), { recursive: true })
+// Validate the full dependency set before changing an existing dist.
+const paths = [...scripts, ...images]
 for (const path of paths) {
-  copyFileSync(new URL(path, source), new URL(path, output))
+  const stat = statSync(new URL(path, source))
+  if (!stat.isFile() || !stat.size) throw new Error('Play 08: risorsa non valida ' + path)
+}
+for (const path of paths) {
+  const target = new URL(path, output)
+  mkdirSync(new URL('.', target), { recursive: true })
+  copyFileSync(new URL(path, source), target)
 }
 copyFileSync(source, new URL('index.html', output))
-console.log('Play 05D · dist/index.html ·', paths.length, 'facciate HD')
+console.log('Play 08 · dist/index.html ·', scripts.length, 'script ·', images.length, 'livelli HD')

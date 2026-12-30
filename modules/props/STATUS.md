@@ -54,3 +54,11 @@ FatLife_Props05.png, .html e .zip nella chat Props. 36 studi P97–P132 di arred
 ## 27/12/2026 · Scala 48 · Da approvare
 
 FatLife_Scala48.jpg, .html e .zip nella chat Props. Riferimento v2.16 a 192/288 px. 132 proposte dimensionali, 264 PNG verificati e 11 tavole in Chromium. Nessuna seconda riduzione 8/9. Controllare sedute, appoggi e leggibilità degli elementi minuti alla futura prova in mappa. Nessun posizionamento o modifica runtime.
+
+## 30/12/2026 · Master Control · Play 08 come base comune · Approvato
+
+Vittorio ha approvato la [Play 08](../../play08.html) come base di sviluppo su `develop`. Alla ripresa leggere [AGENTS.md](../../AGENTS.md) e la Design Bible v2.50 o la revisione successiva approvata. Verificare con `node build.mjs` a 2×. Il [riferimento pubblicato e8ffd56](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=e8ffd56) resta invariato. Le singole proposte mantengono il proprio stato.
+
+- I 132 studi Scala 48 (P01–P132) restano da valutare. Per la scala usare il writer di 48 px logici, pari a 192 px su uscita 1920 × 1080 a 2×. Evitare una seconda riduzione.
+- I test dei percorsi sono relativi alla mappa attuale. Prima del posizionamento definitivo attendere il completamento di edifici e mappa. Ricontrollare appoggi, sedute, collisioni, profondità e varchi sulle coordinate della 08.
+- Concordare con Environment quali oggetti rimuovere dai fondali per evitare duplicazioni. Il posizionamento degli NPC statici segue quello dei props.

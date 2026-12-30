@@ -94,3 +94,11 @@ Vittorio ha approvato la modalità di trasparenza della [Play 08](https://vittor
 - Nei passaggi coperti conservare l’impronta dell’edificio e il bordo del basamento. Lasciare visibili il writer, il percorso circostante, gli ingressi e le pareti per gli spot. Ripristinare la facciata all’uscita. Conservare la maschera locale della 05D per le occlusioni residue.
 - Per i prossimi edifici controllare l’ingresso e il ritorno in entrambi i sensi. Riferimenti di confronto in MAPPA → VICOLI E CORTILI, in particolare Rosa’s, Sound Avenue e Cypress Court.
 - L’approvazione riguarda la visibilità. Restano invariati gli stati dei singoli asset, la build condivisa e la prova pubblicata.
+
+## 30/12/2026 · Master Control · Play 08 come base comune · Approvato
+
+Vittorio ha approvato la [Play 08](../../play08.html) come base di sviluppo su `develop`. Alla ripresa leggere [AGENTS.md](../../AGENTS.md) e la Design Bible v2.50 o la revisione successiva approvata. Verificare con `node build.mjs` a 2×. Il [riferimento pubblicato e8ffd56](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=e8ffd56) resta invariato. Le singole proposte mantengono il proprio stato.
+
+- La 08 contiene 26 livelli HD, nove aggiornati rispetto alla 07. Conservare D2 Organic, la griglia 64 × 32, le strade da quattro moduli, i marciapiedi da due e la luce delle 18:30. Adottare la sezione dinamica nei passaggi coperti e la maschera locale nelle occlusioni residue.
+- Nei test touch simulati su Chromium gli otto tour si completano in entrambi i sensi. A Sound Avenue scendono due volumi, a Cypress Court il fronte rimane integro. Verificare su iPad i cambi di dettaglio e la leggibilità delle soglie.
+- Clothing V2 con Tony’s rimane provvisoria e Sound City V1.1 in prova. Restano da valutare Handball & Hoops e gli esterni di Willow separatamente dal padiglione approvato.

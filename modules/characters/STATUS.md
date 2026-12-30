@@ -36,3 +36,11 @@ Vittorio ha approvato la resa dei cinque personaggi del video BigSal_Test02.mp4.
 - 100 figure statiche S001–S100 in dieci raccolte dedicate a Mott Haven 1985. Serie aggiuntiva indipendente dai 50 NPC mobili. Riferimento Cast 01 e Bible 2.14. [Anteprima](https://chatgpt.com/library?file_id=libfile_d8f4694e81308191ac647200d8c29f29&account_id=personal) · [Catalogo](https://chatgpt.com/library?file_id=libfile_670eb4118aac819194ad812abe34e5e1&account_id=personal) · [PNG e manifest](https://chatgpt.com/library?file_id=libfile_430ead7f7fe48191baed0d0200320205&account_id=personal).
 - Verificati 100 ID distinti, lettura PNG e trasparenza agli angoli, campioni su fondo chiaro, sintassi JS e integrità ZIP. Catalogo da provare su dispositivo. Sagome e dimensioni di disegno richiedono controllo a 3×. Accessori incorporati, tra cui gli sgabelli S021–030 e il tavolo di S082 per S081–082.
 - Master Control: valutare la direzione e la varietà delle pose. Posizionamento sospeso fino al completamento di edifici, mappa e props. Poi verificare appoggi, scala, occlusioni e passaggi. Nessuna modifica a build, Bible o main.
+
+## 30/12/2026 · Master Control · Play 08 come base comune · Approvato
+
+Vittorio ha approvato la [Play 08](../../play08.html) come base di sviluppo su `develop`. Alla ripresa leggere [AGENTS.md](../../AGENTS.md) e la Design Bible v2.50 o la revisione successiva approvata. Verificare con `node build.mjs` a 2×. Il [riferimento pubblicato e8ffd56](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=e8ffd56) resta invariato. Le singole proposte mantengono il proprio stato.
+
+- La 08 contiene 50 NPC, di cui 39 in zona e 11 su percorso. Otto usano ancora la resa semplificata in `drawPerson`. Conservare il riferimento Cast 01 e la resa approvata dei cinque personaggi del Test 02.
+- Controllati i 90 collegamenti tra settori per il writer. Restano da verificare le otto direzioni, gli appoggi, le ombre e le attività dei singoli NPC nella 08, con il writer di 48 px logici a 2×.
+- I 100 statici S001–S100 restano una raccolta distinta in valutazione. Posizionarli dopo edifici, mappa e props.
