@@ -112,3 +112,11 @@ Vittorio ha scelto la luce di Big Sal’s per tutti i dieci settori. In `streetL
 In WebKit, con la camera ferma e i livelli di personaggi e interfaccia nascosti, il fondale è rimasto identico nei due sensi ai confini Big Sal’s–Ramos, Cypress–Rivera e Willow–Rosa’s. Con il gioco completo verificati i dieci settori nei due sensi, gli otto tour con ritorno e la ripresa. Su iPad fisico resta da controllare la fluidità durante lo scorrimento.
 
 Base [b0acfb8](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/b0acfb87718e87b4ba39b42037d6497b27ec46ba) su `develop` · integrazione [efbb3b9](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/efbb3b93172125fdea718836c13a326df308f136) · [Play 08.1](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=78d01d9) su Pages · pubblicazione [78d01d9](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/78d01d9f9a9404b22a7e8b1056fdde0b563cd126).
+
+## 30/12/2026 · Master Control · Panchine e giochi del parco · Da approvare
+
+Base [2ed501b](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/2ed501b5a14daf8187b78b873b5d370b1902d4fb) · [Play 08.3 su `develop`](../../play08.html) · integrazione [0af5734](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/0af5734644ca98ed67d1c3ce86f6066eb197d479). La 08.2 resta pubblica. La prova privata apre Cypress Court dopo PRESS START.
+
+- A Cypress Court l’ostacolo era presente, ma il gioco disegnava il writer sopra la seduta anche con i piedi dietro lo schienale. In `play08.html`, `fixture` e `paintActor` usano l’impronta al suolo e la sagoma dell’arredo per nascondere la parte coperta di writer e NPC. Applicato alle due panchine di Cypress, a quelle di Willow e Public School, alle aiuole e ai giochi di Willow. Invariati livelli HD, sezione dinamica degli edifici e luce delle 18:30.
+- In WebKit provati i 16 approcci alle quattro panchine, simulando sia il tocco sia la pressione continua. Verificata a 2× la resa davanti e dietro le sedute. Restano da valutare la fluidità e il contatto su iPad fisico.
+- Vittorio, verifica se al passaggio rasente la seduta le gambe restano coperte dietro lo schienale e tornano visibili davanti e alle estremità.

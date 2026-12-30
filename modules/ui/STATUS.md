@@ -33,3 +33,10 @@ Vittorio ha chiesto di inserire la splash definitiva nella prossima build. L’a
 - In MAPPA → VISTE le dieci scene NPC si aggiungono alle 23 viste esistenti. Si può scegliere VAI SUBITO o A PIEDI. [Esempio N03](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?zona=N03&build=025dd05).
 - Verificati in WebKit il formato 4:3, la permanenza del titolo oltre 12 secondi, l’avvio singolo con due clic simulati, la ripresa, le 33 viste, il borsone, il negozio e il salvataggio sulla serranda. L’assemblatore controlla la sequenza di avvio prima di preparare i 43 file.
 - Prossimo controllo su Safari iPad con rotazione, passaggio di scheda e primo tocco. Nessuna nuova scelta grafica richiesta sulla Motion 02.
+
+## 30/12/2026 · Master Control · Avvio della prova e prossimo studio · In corso
+
+Base [2ed501b](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/2ed501b5a14daf8187b78b873b5d370b1902d4fb) · [Play 08.3 su `develop`](../../play08.html) · integrazione [0af5734](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/0af5734644ca98ed67d1c3ce86f6066eb197d479). La 08.2 resta pubblica. La prova privata apre Cypress Court dopo PRESS START.
+
+- [Assemblatore della splash](uncle-daf/build.mjs) · La pagina separata legge la versione del gioco da `play08.html`. Motion 02 e il tocco su PRESS START restano invariati. Avvio della copia privata e caricamento dei settori di prova verificati in WebKit. Nessuna prova fisica su iPad.
+- Prossimo studio proposto da Vittorio per la chat Interfaccia · Una piccola mappa in basso a destra. Lo stesso angolo ospita NEGOZIO, SERRANDA e DIPINGI. Verificare su iPad i margini dello schermo, la leggibilità a 2× e lo spazio per il dito. La 08.3 mantiene la sola mappa esistente. Nessuna nuova approvazione richiesta per la splash. La posizione della minimappa sarà da valutare dopo una prova grafica.

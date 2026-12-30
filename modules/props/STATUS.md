@@ -97,3 +97,12 @@ Su richiesta di Vittorio la 08.1 integra la V3 come configurazione iniziale. I t
 Verificati in WebKit 90 collegamenti calcolati, 20 tragitti a piedi, 23 viste e otto tour nei due sensi. La pubblicazione è autorizzata. Rimane da valutare su iPad la fluidità nelle zone più dense. Il posizionamento dei 100 NPC statici resta separato.
 
 Base [b0acfb8](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/b0acfb87718e87b4ba39b42037d6497b27ec46ba) su `develop` · integrazione [efbb3b9](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/efbb3b93172125fdea718836c13a326df308f136) · [Play 08.1](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=78d01d9) su Pages · pubblicazione [78d01d9](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/78d01d9f9a9404b22a7e8b1056fdde0b563cd126).
+
+## 30/12/2026 · Master Control · Ingombri, carrello e cassette · Da approvare
+
+Base [2ed501b](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/2ed501b5a14daf8187b78b873b5d370b1902d4fb) · [Play 08.3 su `develop`](../../play08.html) · integrazione [0af5734](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/0af5734644ca98ed67d1c3ce86f6066eb197d479). La 08.2 resta pubblica. La prova privata apre Cypress Court dopo PRESS START.
+
+- In [Props V3](v3/props.js) il carrello P36 lascia vedere il fondo tra i montanti. Riallineati ruote, pala e punti di appoggio di cartoni e cassette. Rimossa l’ombra aggiunta sulle scatole e sulle cassette a terra. Verifica visiva a Big Sal’s e Rivera.
+- [Distribuzione](v3/quartiere.js) · 167 ingombri su 294 elementi. Aggiunti quelli di tre radio, due skateboard e un pallone. I residui piatti restano percorribili. Ora anche lo scorrimento laterale del writer controlla tutto il tratto.
+- WebKit a 2× · 7.280 prove sui 364 ingombri complessivi, 23.585 controlli della griglia, 520 percorsi calcolati senza errori. Il comando ERBACCE mantiene il numero di ostacoli.
+- Vittorio, verifica su iPad se il carrello è pulito e se le basi di scatole e cassette poggiano sul pavimento. Confermare la resa prima di pubblicare.
