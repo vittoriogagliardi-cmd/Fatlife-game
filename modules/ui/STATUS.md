@@ -24,3 +24,12 @@ La 08.1 conserva il percorso `play08.html` e le chiavi dei salvataggi della Play
 Verificati in WebKit i 23 accessi diretti, il comando ERBACCE, il borsone, il negozio e il salvataggio di un segno sulla serranda con ritorno in strada. Da ricontrollare touch e ripresa su iPad fisico.
 
 Base [b0acfb8](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/b0acfb87718e87b4ba39b42037d6497b27ec46ba) su `develop` · integrazione [efbb3b9](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/efbb3b93172125fdea718836c13a326df308f136) · [Play 08.1](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=78d01d9) su Pages · pubblicazione [78d01d9](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/78d01d9f9a9404b22a7e8b1056fdde0b563cd126).
+
+## 30/12/2026 · Master Control · Play 08.2 · Motion 02 e viste NPC · In corso
+
+Vittorio ha chiesto di inserire la splash definitiva nella prossima build. L’asset approvato di [899e7f1](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/899e7f17ae8ca2f53a49c7cf3c5f00c086d9f849) è in [play08.html](../../play08.html) con `dafIntro.loaded(start85)`. Integrazione [3ebde05](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/3ebde0561fc0fee6ce27b0c33110e817c8f91367), pubblicazione [025dd05](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/025dd051263dfe4b74f17223afa7807610511fc1). La pagina di prova della 08.1 resta separata.
+
+- [Play 08.2](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=025dd05) carica il gioco durante la sequenza. Il titolo resta fermo dopo il riflesso. PRESS START è attivo dal fotogramma 63, anche quando lampeggia. Conservati i salvataggi Play 08.
+- In MAPPA → VISTE le dieci scene NPC si aggiungono alle 23 viste esistenti. Si può scegliere VAI SUBITO o A PIEDI. [Esempio N03](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?zona=N03&build=025dd05).
+- Verificati in WebKit il formato 4:3, la permanenza del titolo oltre 12 secondi, l’avvio singolo con due clic simulati, la ripresa, le 33 viste, il borsone, il negozio e il salvataggio sulla serranda. L’assemblatore controlla la sequenza di avvio prima di preparare i 43 file.
+- Prossimo controllo su Safari iPad con rotazione, passaggio di scheda e primo tocco. Nessuna nuova scelta grafica richiesta sulla Motion 02.

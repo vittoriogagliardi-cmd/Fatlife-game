@@ -2,19 +2,19 @@
 
 Repository vittoriogagliardi-cmd/Fatlife-game. La base di sviluppo condivisa è develop. main è riservato alle release autorizzate da Vittorio. Non pubblicare né modificare main durante lo sviluppo dei moduli.
 
-All’inizio di ogni sessione, anche nelle chat già aperte, leggi la revisione più recente della Design Bible nella cartella `Fat Life game` della Library. Al 30 dicembre 2026 il riferimento è `FAT-LIFE_Design-Bible_v2.51.md`. Se alle fonti è allegata una versione precedente, applica l’ultima revisione approvata. Recupera la testa attuale di `develop`, rileggi questo file e le ultime voci dei registri dei moduli interessati. Riallinea le modifiche locali senza perdere lavoro. Le chat non condividono automaticamente file temporanei o conversazioni.
+All’inizio di ogni sessione, anche nelle chat già aperte, leggi la revisione più recente della Design Bible nella cartella `Fat Life game` della Library. Al 30 dicembre 2026 il riferimento è `FAT-LIFE_Design-Bible_v2.52.md`. Se alle fonti è allegata una versione precedente, applica l’ultima revisione approvata. Recupera la testa attuale di `develop`, rileggi questo file e le ultime voci dei registri dei moduli interessati. Riallinea le modifiche locali senza perdere lavoro. Le chat non condividono automaticamente file temporanei o conversazioni.
 
 ## Master Control · 30 dicembre 2026
 
 | Uso | Riferimento | Stato |
 | --- | --- | --- |
-| Base comune aggiornata su richiesta di Vittorio | [Play 08.1](play08.html) su `develop` | Partire da qui per sviluppo, integrazione e prove in tutti i moduli. [build.mjs](build.mjs) genera `dist/index.html`. |
-| Build ufficiale | [Play 08.1](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=78d01d9) · sviluppo [efbb3b9](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/efbb3b93172125fdea718836c13a326df308f136) · pubblicazione [78d01d9](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/78d01d9f9a9404b22a7e8b1056fdde0b563cd126) | I 40 file comprendono la pagina, gli otto script, i 26 livelli HD e le cinque immagini dei props. Conservare l’indirizzo e i salvataggi della 08. |
-| Regole comuni di design | Design Bible v2.51, §§ 2.1–2.3, 2.6, 3.1–3.3, 4–7 | L’approvazione della base mantiene gli stati delle singole proposte. |
+| Base comune aggiornata su richiesta di Vittorio | [Play 08.2](play08.html) su `develop` | Partire da qui per sviluppo, integrazione e prove in tutti i moduli. [build.mjs](build.mjs) genera `dist/index.html`. |
+| Build ufficiale | [Play 08.2](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=025dd05) · sviluppo [3ebde05](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/3ebde0561fc0fee6ce27b0c33110e817c8f91367) · pubblicazione [025dd05](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/025dd051263dfe4b74f17223afa7807610511fc1) | I 43 file comprendono la pagina, nove script, 26 livelli HD, cinque immagini dei props, un atlante dei personaggi e la sequenza di apertura. Conservare indirizzo e salvataggi della 08. |
+| Regole comuni di design | Design Bible v2.52, §§ 2.1–2.3, 2.6, 3.1–3.3, 4–7 | L’approvazione della base mantiene gli stati delle singole proposte. |
 
 La [Play 05D](play05d.html) e le immagini in [play05b/](play05b/) rimangono in archivio per confronto. Le prove 06 e 07 sono storiche. Le cartelle `play06/` e `play07/` contengono risorse ancora necessarie alla 08. La Bible v2.6 in `modules/environment/` è una copia storica.
 
-## Regole comuni a tutte le chat · Design Bible v2.51
+## Regole comuni a tutte le chat · Design Bible v2.52
 
 - **Camera e interfaccia (§ 2.1).** Unica vista di gioco con **zoom fisso a 2×** dall’avvio, anche dopo una pausa o un cambio di settore. Escludere 3× e selettore di zoom dai nuovi lavori. Conservare lo scorrimento della camera e la scala indipendente dell’interfaccia.
 - **Personaggi e props (§ 4).** Il writer è alto 48 px logici. Con viewport 960 × 540 e uscita 1920 × 1080, a 2× il writer è alto 192 px e la cella misura 256 × 128 px. Usare il writer come riferimento per NPC, arredi ed edifici. Applicare il fattore 48/54 una sola volta ai personaggi della vecchia scala, ombre comprese. Conservare gli appoggi ai piedi, le differenze di statura e le collisioni.
@@ -33,9 +33,9 @@ Usare `project` e `screen` per proiezione e camera. Conservare impronte, soglie,
 ### Stato dei moduli al 30 dicembre 2026
 
 - **[Environment](modules/environment/STATUS.md)** · 26 livelli HD nella Play 08, di cui nove aggiornati rispetto alla 07. Per il dettaglio a 2× usare Big Sal’s V4 e i prospetti Rivera e Luis V3. Clothing V2 con Tony’s Shoe Repair ha un’approvazione provvisoria. Sound City V1.1 è in prova. Distinguere il padiglione approvato di Willow dagli esterni di Willow e Handball & Hoops, presenti nella 08 e da valutare separatamente.
-- **[NPC](modules/characters/STATUS.md)** · Cast 01 e resa dei cinque personaggi del Test 02 approvati. Dei 50 NPC della Play 08, 39 restano in zona e 11 hanno un percorso. Sono valori della base adottata. Otto passanti usano ancora gli sprite semplificati di `drawPerson`, tra cui Gloria alla lavanderia. Verificare le otto direzioni, gli appoggi e le attività del cast a 2×. I 100 statici S001–S100 sono una raccolta distinta. Il loro posizionamento segue mappa, edifici e props.
+- **[NPC](modules/characters/STATUS.md)** · Cast 01 e resa dei cinque personaggi del Test 02 approvati. Dei 50 NPC della Play 08, 39 restano in zona e 11 hanno un percorso. Sono valori della base adottata. Otto passanti usano ancora gli sprite semplificati di `drawPerson`, tra cui Gloria alla lavanderia. Verificare le otto direzioni, gli appoggi e le attività del cast a 2×. La 08.2 aggiunge 100 statici S001–S100 nei dieci settori. Partire da [residents.js](modules/characters/static100/residents.js) per le coordinate e le viste N01–N10. L’atlante è già ridimensionato. Verificare che siano liberi i percorsi degli 11 passanti e le soglie. La distribuzione dei gruppi resta da valutare.
 - **[Props](modules/props/STATUS.md)** · 132 studi P01–P132 nella raccolta Scala 48. La configurazione V3 di `modules/props/v3/` è attiva. Inizializzare gli ingombri con `dressing.init()` prima di `prepareStreets()`. Verificare scala, sedute, impronte, sovrapposizioni e passaggi. Evitare una seconda riduzione degli asset già a scala 48.
-- **[Interfaccia](modules/ui/STATUS.md)** · I comandi della Play 08 sono in `play08.html`. La mappa offre dieci destinazioni, otto percorsi guidati e 23 viste. Il comando ERBACCE è in MAPPA → VISTE. Conservare l’accesso al borsone, al Blackbook e alla serranda del cortile di Big Sal’s. Distinguere le superfici riservate ai futuri spot da quelle già interattive. Il Walkman apre le pagine NTS esterne.
+- **[Interfaccia](modules/ui/STATUS.md)** · I comandi della Play 08 sono in `play08.html`. Conservare la [splash Motion 02](modules/ui/uncle-daf/) e l’avvio con un solo tocco su PRESS START. La mappa offre dieci destinazioni, otto percorsi guidati e 33 viste, di cui dieci in MAPPA → VISTE → NPC. Il comando ERBACCE è in MAPPA → VISTE. Conservare l’accesso al borsone, al Blackbook e alla serranda del cortile di Big Sal’s. Distinguere le superfici riservate ai futuri spot da quelle già interattive. Il Walkman apre le pagine NTS esterne.
 
 I riferimenti di prova a 3× nei registri del 27 dicembre descrivono lo storico. Le verifiche correnti si eseguono a 2× secondo la Bible. Le proposte pendenti restano separate dal gioco condiviso.
 
@@ -44,11 +44,11 @@ I riferimenti di prova a 3× nei registri del 27 dicembre descrivono lo storico.
 | Chat | Cartella di lavoro | Riferimenti in `play08.html` |
 | --- | --- | --- |
 | Environment | `modules/environment/` | Terreno, strutture e luce · `blocks`, `sites`, `initWorld`, `wallData`, `loadFacade`, `updateLight`, `sectionTarget`, `updateSection`, `displaySection` |
-| NPC | `modules/characters/` | Writer e cast · `writer`, `roster`, `encounters`, correzioni in `initWorld`, `tickPeople`, `drawPerson` |
+| NPC | `modules/characters/` | Writer e cast · `writer`, `roster`, `encounters`, correzioni in `initWorld`, `tickPeople`, `drawPerson`, `placeResidents`, `drawResident` |
 | Props | `modules/props/` | Ingombri e profondità · `solids`, `valid`, `behind`, `drawMoving` |
-| Interfaccia | `modules/ui/` | Comandi, mappa e HUD · `overlay04`, `showMap`, `buttons`, `try08`, `reverse08` |
+| Interfaccia | `modules/ui/` | Comandi, mappa e HUD · `dafIntro`, `overlay04`, `showMap`, `showViews`, `buttons`, `try08`, `reverse08` |
 
-La logica della Play 08 è in `play08.html`. I dati grafici sono in `play08/`, nei livelli HD e in `modules/props/v3/`. Le cartelle dei moduli conservano i contributi, gli studi e i registri delle chat. I vecchi `modules/*/index.js` vengono caricati solo dal pilota ISO. Nel resoconto indicare il commit di partenza su `develop` e il punto di integrazione. Master Control coordina le modifiche comuni dopo il via libera.
+La logica della Play 08 è in `play08.html`. I dati grafici sono in `play08/`, nei livelli HD e in `modules/props/v3/`, `modules/characters/static100/` e `modules/ui/uncle-daf/`. Le cartelle dei moduli conservano i contributi, gli studi e i registri delle chat. I vecchi `modules/*/index.js` vengono caricati solo dal pilota ISO. Nel resoconto indicare il commit di partenza su `develop` e il punto di integrazione. Master Control coordina le modifiche comuni dopo il via libera.
 
 Props cura tutti gli oggetti di scena e le animazioni degli oggetti selezionati. Per ogni sprite indica funzione, punto di appoggio, ingombro al suolo, eventuale collisione e stati di animazione. Environment concorda il posizionamento e lascia libero il fondale quando il prop viene integrato. NPC tiene conto degli ostacoli condivisi. Master Control verifica che l’oggetto compaia una sola volta, che il writer passi davanti e dietro correttamente e che restino accessibili le soglie.
 
@@ -64,11 +64,11 @@ Master Control raccoglie i resoconti per Vittorio. Proseguire con le attività i
 
 ## Build comune
 
-**Verifiche comuni (§ 6).** Controllare a 2× l’avvio, la ripresa, i dieci settori in entrambi i sensi e il passaggio sotto le tende. Verificare che ora e zoom restino fissi. Confrontare ingresso e ritorno con MAPPA → VICOLI E CORTILI della Play 08. A [Rosa’s](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?tour=rosa&build=78d01d9) controllare porta e muro, a Sound Avenue i due volumi, a Cypress Court il fronte integro, a Freight Yard la maschera residua. A Big Sal’s controllare basamento e cortile, ripristino della facciata, tenda, ingresso e riproiezione sulla serranda.
+**Verifiche comuni (§ 6).** Controllare a 2× l’avvio, la ripresa, i dieci settori in entrambi i sensi e il passaggio sotto le tende. Verificare che ora e zoom restino fissi. Confrontare ingresso e ritorno con MAPPA → VICOLI E CORTILI della Play 08. A [Rosa’s](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?tour=rosa&build=025dd05) controllare porta e muro, a Sound Avenue i due volumi, a Cypress Court il fronte integro, a Freight Yard la maschera residua. In MAPPA → VISTE → NPC verificare VAI SUBITO e A PIEDI, compresi i tavoli di Cypress e Willow. A Big Sal’s controllare basamento e cortile, ripristino della facciata, tenda, ingresso e riproiezione sulla serranda.
 
-**Assemblaggio.** Dalla radice di `develop` eseguire `node build.mjs` con Node 18 o superiore. L’assemblatore verifica la pagina, i cinque script di `play08/`, i tre script e le cinque immagini di `modules/props/v3/` e i 26 livelli HD elencati in `play08/walls.js`. Copia `play08.html` in `dist/index.html` e conserva i percorsi relativi di `loadFacade` per i WebP in `play06/` (9), `play07/` (8) e `play08/` (9).
+**Assemblaggio.** Dalla radice di `develop` eseguire `node build.mjs` con Node 18 o superiore. L’assemblatore verifica la pagina, la sequenza di avvio e il PNG in `modules/ui/uncle-daf/`, i 100 ID, le dieci viste e l’atlante in `modules/characters/static100/`, i cinque script di `play08/`, i tre script e le cinque immagini di `modules/props/v3/` e i 26 livelli HD elencati in `play08/walls.js`. Copia `play08.html` in `dist/index.html` e conserva i percorsi relativi di `loadFacade` per i WebP in `play06/` (9), `play07/` (8) e `play08/` (9).
 
-**Prova locale.** Eseguire `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist` e aprire [la build locale](http://127.0.0.1:8000/). Controllare l’indicazione 08.1 / 2×, le 18:30, la mappa, il caricamento delle facciate e il modulo coinvolto. Consegnare hash del commit, test e limiti. Se non hai accesso al repository segnalalo senza dichiarare sincronizzazione.
+**Prova locale.** Eseguire `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist` e aprire [la build locale](http://127.0.0.1:8000/). Toccare PRESS START. Controllare l’indicazione 08.2 / 2×, le 18:30, la mappa, il caricamento delle facciate e il modulo coinvolto. Consegnare hash del commit, test e limiti. Se non hai accesso al repository segnalalo senza dichiarare sincronizzazione.
 
 ### Archivio ISO
 
