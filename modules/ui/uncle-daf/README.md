@@ -1,6 +1,6 @@
 # Uncle DAF’s Graffiti Simulator · Splash V3 Motion 02
 
-Versione approvata il 30 dicembre 2026 per la prova separata su Play 08.1. Nessuna traccia audio. Il gioco mantiene i propri controlli e salvataggi.
+Versione approvata il 30 dicembre 2026 per la prova separata su Play 08.1 e inserita nella Play 08.2 su richiesta di Vittorio. Nessuna traccia audio. Il gioco mantiene i propri controlli e salvataggi.
 
 ## Asset
 
@@ -14,9 +14,11 @@ Versione approvata il 30 dicembre 2026 per la prova separata su Play 08.1. Nessu
 
 ## Generazione
 
-Dalla radice del progetto con Node 18 o successivo eseguire `node build.mjs` per controllare i file di Play 08.1. Eseguire poi `node modules/ui/uncle-daf/build.mjs` per produrre `play08-uncle-daf.html` nella radice. Servire dalla radice con gli stessi percorsi delle risorse di Play 08.1. Il generatore incorpora l’atlante e la logica della splash nel solo file di prova. Lascia intatti gli ingressi ufficiali.
+Dalla radice del progetto con Node 18 o successivo eseguire `node build.mjs`. La build comune controlla che `play08.html` includa la sequenza di `splash.html` e copia `motion02.png` in `dist/modules/ui/uncle-daf/`.
 
-La pagina avvia il caricamento di Play 08.1 durante la splash. Il primo click, tocco sul pulsante o Invio conferma l’avvio. Il codice attende la preparazione delle risorse prima di chiamare `start85` una sola volta. Per ripetere la sequenza ricaricare la pagina.
+Per una prova separata eseguire `node modules/ui/uncle-daf/build.mjs` e servire `play08-uncle-daf.html` dalla radice con le risorse della build di partenza. Sulla 08.2 il generatore incorpora solo l’atlante nel file di prova. Sulla 08.1 aggiunge anche la sequenza. Non modifica gli ingressi ufficiali.
+
+La pagina carica il gioco durante la splash. Il primo clic, tocco sul pulsante o Invio conferma l’avvio. Il codice attende la preparazione delle risorse prima di chiamare `start85` una sola volta. Per ripetere la sequenza ricaricare la pagina.
 
 ## Verifica su iPad
 

@@ -1,5 +1,5 @@
 <!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>FAT LIFE · PLAY 08.1 · Mott Haven · 2× · 18:30</title>
+<title>FAT LIFE · PLAY 08.2 · Mott Haven · 2× · 18:30</title>
 <style>*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#100c1e;color:#ffe4ad;font:700 14px monospace;text-align:center}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}main{position:fixed;transform-origin:center}canvas{width:100%;height:100%;display:block;cursor:pointer}aside{position:fixed;top:76%;left:5%;width:90%;pointer-events:none;line-height:1.6}
 #screen1{position:relative;z-index:2;-webkit-touch-callout:none}
 #district05{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict;background:#1a1626}
@@ -15,19 +15,125 @@
 #boot{position:fixed;inset:0;display:grid;place-content:center;background:#110f1b;color:#ffdda7;z-index:4;font:italic 950 clamp(50px,10vw,112px)/.93 Arial,sans-serif;letter-spacing:-.08em}
 #boot small{display:block;color:#ff9162;font:700 13px monospace;letter-spacing:.17em;margin-top:18px}
 </style>
-<main><canvas width="960" height="540" id="screen1"></canvas><div id="district05"><div id="buildings05"></div><canvas id="streetHD"></canvas></div></main><div id="boot">FAT LIFE<small>MOTT HAVEN &nbsp; / &nbsp; 1985 &nbsp; / &nbsp; PLAY 08.1 &nbsp; / &nbsp; 2×</small></div><aside hidden>Premi START e ruota il telefono<br>con il bordo superiore a sinistra.</aside>
+<main><canvas width="960" height="540" id="screen1"></canvas><div id="district05"><div id="buildings05"></div><canvas id="streetHD"></canvas></div></main>
+<style>
+#boot{display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:#070210;letter-spacing:normal;font:700 15px monospace;z-index:100}
+#daf-stage{position:relative;background:#0000bd;overflow:hidden}
+#daf-frame{cursor:default;image-rendering:pixelated;image-rendering:crisp-edges}
+#daf-start{position:absolute;left:30%;bottom:0;width:40%;height:9%;min-height:44px;background:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#daf-start:focus-visible{outline:2px solid #fff94b;outline-offset:-3px}
+#daf-status{position:absolute;bottom:0;left:0;right:0;color:#fff94b;background:#0000bd;font-size:clamp(10px,1.35vw,22px);line-height:1.55}
+#daf-retry{position:absolute;inset:30% 10%;background:#070210;color:#fff94b;border:2px solid currentColor;font:inherit;cursor:pointer}
+</style>
+<div id="boot">
+ <div id="daf-stage">
+  <canvas id="daf-frame" role="img" aria-label="Uncle DAF’s Graffiti Simulator" width="320" height="180"></canvas>
+  <button type="button" id="daf-start" aria-label="Press Start · Avvia il gioco" hidden></button>
+  <div id="daf-status" role="status" hidden></div>
+  <button type="button" id="daf-retry" hidden>Caricamento interrotto · Tocca per riprovare</button>
+ </div>
+</div>
+<script>
+const dafIntro=(()=>{
+  const root=document.getElementById('boot'),stage=document.getElementById('daf-stage')
+  const canvas=document.getElementById('daf-frame'),ctx=canvas.getContext('2d',{alpha:false})
+  const button=document.getElementById('daf-start'),retry=document.getElementById('daf-retry'),status=document.getElementById('daf-status')
+  const sheet=new Image(),fps=12
+  let elapsed=0,previousTick=null,drawn=-1,timer,ready=false,accepted=false,failed=false,gameStart=null
+  function fit(){
+    const css=getComputedStyle(root)
+    const w=root.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight)
+    const h=root.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom)
+    const k=Math.min(w/320,h/180)
+    stage.style.width=(320*k)+'px'
+    stage.style.height=(180*k)+'px'
+  }
+  function draw(n){
+    if(n===drawn)return
+    ctx.imageSmoothingEnabled=false
+    ctx.drawImage(sheet,(n%9)*320,Math.floor(n/9)*180,320,180,0,0,320,180)
+    drawn=n
+  }
+  function tick(){
+    if(document.hidden||accepted||failed)return
+    const now=performance.now()
+    if(previousTick!==null)elapsed+=Math.min(elapsed>=6600?1000:150,now-previousTick)
+    previousTick=now
+    const frame=Math.floor(elapsed*fps/1000)
+    // 0..79 contain the complete animation. Only the prompt changes after that.
+    draw(frame<80?frame:((frame-63)%12>=9?80:79))
+    if(frame>=63&&!ready){ready=true;button.hidden=false}
+    const delay=frame<80?1:((frame-63)%12>=9?12:9)-(frame-63)%12
+    timer=setTimeout(tick,Math.max(4,Math.ceil((frame+delay)*1000/fps-elapsed)))
+  }
+  function resume(){
+    clearTimeout(timer);previousTick=null
+    if(!document.hidden&&sheet.naturalWidth&&!failed){
+      drawn=-1
+      if(accepted)draw(80)
+      else tick()
+    }
+  }
+  function cleanup(){
+    clearTimeout(timer)
+    window.removeEventListener('keydown',key,true)
+    window.removeEventListener('resize',fit)
+    window.removeEventListener('pageshow',resume)
+    window.visualViewport?.removeEventListener('resize',fit)
+    document.removeEventListener('visibilitychange',resume)
+    canvas.removeEventListener('contextrestored',resume)
+  }
+  function fail(error){
+    if(failed)return
+    console.error(error);failed=true;clearTimeout(timer)
+    button.hidden=status.hidden=true;retry.hidden=false
+    retry.onclick=()=>location.reload()
+  }
+  function launch(){
+    if(!accepted||!gameStart||failed)return
+    try{gameStart();cleanup();sheet.removeAttribute('src');gameStart=null}
+    catch(error){fail(error)}
+  }
+  function enter(){
+    if(!ready||accepted||failed)return
+    accepted=true;clearTimeout(timer);button.hidden=true
+    draw(80)
+    if(!gameStart){status.textContent='MOTT HAVEN · CARICAMENTO…';status.hidden=false}
+    launch()
+  }
+  function key(e){
+    if(failed)return
+    e.stopImmediatePropagation()
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)enter()}
+  }
+  button.addEventListener('click',enter)
+  window.addEventListener('keydown',key,true)
+  window.addEventListener('resize',fit)
+  window.visualViewport?.addEventListener('resize',fit)
+  window.addEventListener('pageshow',resume)
+  document.addEventListener('visibilitychange',resume)
+  canvas.addEventListener('contextrestored',resume)
+  fit()
+  sheet.onload=resume
+  sheet.onerror=()=>fail(new Error('Motion 02'))
+  sheet.src='modules/ui/uncle-daf/motion02.png'
+  return {loaded(fn){gameStart=fn;launch()},fail}
+})()
+</script>
+<aside hidden>Premi START e ruota il telefono<br>con il bordo superiore a sinistra.</aside>
 <script src="play08/art0.js"></script>
 <script src="play08/art1.js"></script>
 <script src="play08/art2.js"></script>
 <script src="play08/walls.js"></script>
 <script src="play08/bases.js"></script>
+<script src="modules/characters/static100/residents.js"></script>
 <script src="modules/props/v3/quartiere.js"></script>
 <script src="modules/props/v3/margini.js"></script>
 <script src="modules/props/v3/props.js"></script>
 <script>
 
 const policeEnabled=false
-const cv=document.querySelector('canvas'),g=cv.getContext('2d'),music=new Audio()
+const cv=document.querySelector('#screen1'),g=cv.getContext('2d'),music=new Audio()
 music.loop=true;music.volume=.45
 const gold='#ffce31',paper='#ffe8b0',red='#ff644b',dark='#19132d',mint='#80efbb',clamp=(n,a,b)=>Math.max(a,Math.min(n,b))
 function canvas(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c}
@@ -1748,6 +1854,26 @@ const lots=[[-52,-22,22],[-26,-22,26],[4,-22,43],[51,-22,25],[-52,0,22],[-26,0,2
 const shifts={'0-2':[-1,-2],'5-2':[9,0]}
 const stops=[[4.5,1.5],[13.2,1.64],[10.1,-5.24],[9.1,-6.25],[8.65,-4.24],[4.42,1.54],[9,1.38],[7.38,-5.74],[8,-5.5],[4.24,1.4]].map(([x,y],i)=>[sites[i].x+x,sites[i].y+y])
 const solids=[],pieces=[],people=[]
+// Keep the cast and the static poses independent. Only the original 50
+// advance in tickPeople. All 150 share the painter's order and shadows.
+const residents=[],actors=[]
+const residentAtlas=load('modules/characters/static100/residents.webp')
+function placeResidents(){
+ for(const {i,x:ox,y:oy} of sites){
+  for(const [id,lx,ly,u,v,w,h,px,py,radius] of flResidents[i]){
+   const x=ox+lx,y=oy+ly,r=radius/100
+   residents.push({id,x,y,still:{u,v,w,h,px,py}})
+   solids.push([x-r,y-r,x+r,y+r])
+   // The folding tables are already in the same sprite as the player
+   // on the right. Reserve their ground without drawing a second table.
+   if(id==='S082'||id==='S085'){
+    const a=id==='S082'?.34:.27
+    solids.push([x-a-.36,y+a-.36,x-a+.36,y+a+.36])
+   }
+  }
+ }
+ actors.push(...people,...residents)
+}
 let path=[],task='',hd=true,elapsed=0,walkTo='',currentBag=null,started=0,active=false,controls=[],wide=false,quick=true,debugGrid=false
 const lotFor=(x,y)=>sites.reduce((best,a)=>{
  const distance=b=>Math.max(0,Math.abs(x-b.x-9)-9)**2+Math.max(0,Math.abs(y-b.y+7)-7)**2
@@ -1803,7 +1929,9 @@ function initWorld(){
   }
  }
  pieces.sort((a,b)=>a.depth-b.depth)
- const fix={Nell:[[9.85,-9.12]],Kim:[[10.37,-4.25]],Ben:[[3.14,-.64]],Mae:[[5.45,-.66]],Skip:[[8.45,-3.65]],Inez:[[6.3,-5.99]],Ortiz:[[13,-2.14]],Cal:[[9.75,-15.1]],Sam:[[-.9,-6.2]],Denise:[[-1.55,.59],[10.95,.59]]}
+ const fix={Nell:[[9.85,-9.12]],Kim:[[10.37,-4.25]],Ben:[[3.14,-.64]],Mae:[[5.45,-.66]],Skip:[[8.45,-3.65]],Inez:[[6.3,-5.99]],Ortiz:[[13,-2.14]],Cal:[[9.75,-15.1]],Sam:[[-.9,-6.2]],'Big Sal':[[1.74,.43]],
+ // Step around Sal between the display and the rubbish at the curb.
+ Denise:[[-1.55,.59],[.88,.59],[1.24,1.03],[2.25,1.03],[2.66,.59],[10.95,.59]]}
  for(const n of roster){
    const a=sites.find(b=>b.key===n.block)
    const way=(fix[n.name]||encounters[n.block][n.name]).map(([x,y])=>[a.x+x,a.y+y])
@@ -2017,15 +2145,17 @@ function start(){
   o.depthIndex=pieces.indexOf(o)+1
   o.l=a.x;o.r=a.x+a.w;o.t=a.y;o.b=a.y+a.h
  }
- dressing.init();prepareStreets()
+ placeResidents();dressing.init();prepareStreets()
  front()
  if(auraTest&&valid(...auraStart)){
   ;[h.x,h.y]=auraStart;h.dir=0;center();active=true
  }
  started=time
- const tour=new URLSearchParams(location.search).get('tour')
+ const params=new URLSearchParams(location.search),tour=params.get('tour'),zone=params.get('zona')?.toUpperCase()
  const item=trials08.find(v=>v[0]===tour)
+ const personView=residentViews.find(z=>z.id===zone)
  if(item)try08(item)
+ else if(personView)focusProps(personView)
  else if(dressing.requested)focusProps(dressing.requested)
 }
 function writer(){
@@ -2654,7 +2784,7 @@ function drawMoving(visible,inFront,M){
  const list=[h]
  const [hx,hy]=screen(h.x,h.y)
  bounds(hx,hy,24*k,59*k,9*k)
- for(const n of people){
+ for(const n of actors){
    const a=M[0]*96*(n.x-n.y)+M[4],z=M[0]*48*(n.x+n.y)+M[5]
    if(a< -250||a>2170||z< -32||z>1480)continue
    if(visible.some(o=>{
@@ -2672,7 +2802,7 @@ function drawMoving(visible,inFront,M){
    bounds(a,z,45*k,78*k,22*k)
    list.push(n)
  }
- const actor=n=>n===h?writer():drawPerson(n)
+ const actor=n=>n===h?writer():n.still?drawResident(n):drawPerson(n)
  const fence=o=>{g.save();g.transform(...M);renderPiece(o,g);g.restore()}
  if(dressing.mode<0){
   list.sort((a,b)=>a.x+a.y-b.x-b.y).forEach(actor)
@@ -2700,6 +2830,15 @@ function behind(o,x,y){
  if(o.i===7&&o.p===0)d=7
  if(o.i===8&&o.p===0)d=6
  return Math.max(a,b,0)<Math.min(a+o.w,b+d,(o.z+130)/96)
+}
+function drawResident(n){
+ const [x,y]=screen(n.x,n.y),{u,v,w,h:height,px,py}=n.still
+ const k=scale()*3*actorScale
+ // A seated figure can occupy more ground than a standing neighbour.
+ const spread=Math.min(1.55,Math.max(.92,w/96))
+ shadow(x,y,k,spread)
+ if(n.id==='S082'||n.id==='S085')shadow(x-(n.id==='S082'?83:63),y,k,.88)
+ g.drawImage(residentAtlas,u,v,w,height,x-px,y-py,w,height)
 }
 const framesForNPC=new Map()
 function drawPerson(n){
@@ -2847,7 +2986,7 @@ function trialMenu(){
 
  // The V3 prop footprints are installed before building the walkable grid.
  const dressing=createPropTrial({sites,lots,pieces,solids,wall,layer,coverage,W,H})
- let viewMenu=false,edgePage=true
+ let viewMenu=false,edgePage=true,peoplePage=false
  function focusProps(z){
   const site=sites[z.site],x=site.x+z.start[0],y=site.y+z.start[1]
   viewMenu=routeMenu=false
@@ -2861,15 +3000,16 @@ function trialMenu(){
  function showViews(){
   box(0,0,960,540,'#141222')
   txt('VISTE',48,43,27,ivory,'left')
-  tag(170,20,180,44,'STRADE E RETRI',()=>edgePage=true,edgePage?deep:ivory,16,edgePage?accent:'#352b40')
-  tag(357,20,167,44,'FRONTI E CORTI',()=>edgePage=false,!edgePage?deep:ivory,16,!edgePage?accent:'#352b40')
+  tag(170,20,180,44,'STRADE E RETRI',()=>{peoplePage=false;edgePage=true},!peoplePage&&edgePage?deep:ivory,16,!peoplePage&&edgePage?accent:'#352b40')
+  tag(357,20,167,44,'FRONTI E CORTI',()=>{peoplePage=false;edgePage=false},!peoplePage&&!edgePage?deep:ivory,16,!peoplePage&&!edgePage?accent:'#352b40')
+  tag(538,20,145,44,'NPC',()=>{peoplePage=true},peoplePage?deep:ivory,16,peoplePage?accent:'#302638')
   tag(690,20,110,44,'MAPPA',()=>viewMenu=false,ivory,16,'#352b40')
   tag(810,20,106,44,'CHIUDI',mapToggle,ivory,16,'#352b40')
-  txt(edgePage?'12 punti fra strade e vicoli':'11 punti fra facciate e cortili',48,95,16,ivory,'left')
+  txt(peoplePage?'100 persone in 10 zone':edgePage?'12 punti fra strade e vicoli':'11 punti fra facciate e cortili',48,95,16,ivory,'left')
   if(dressing.mode===3)tag(418,76,185,39,dressing.green?'ERBACCE   ON':'ERBACCE   OFF',()=>{dressing.toggleGrass();invalidate()},ivory,15,'#352b40')
   const labels=['VAI SUBITO','A PIEDI']
   labels.forEach((label,i)=>tag(634+i*144,76,138,39,label,()=>quick=!i,quick===!i?deep:ivory,14,quick===!i?accent:'#302638'))
-  const views=edgePage?edgeViews:propZones
+  const views=peoplePage?residentViews:edgePage?edgeViews:propZones
   views.forEach((z,i)=>{
    const x=48+440*(i%2),y=132+65*Math.floor(i/2)
    box(x,y,428,58,'#302638')
@@ -2897,7 +3037,7 @@ function trialMenu(){
    txt('MOTT HAVEN',42,45,30,ivory,'left')
    txt('SOUTH BRONX  /  1985',263,48,15,accent,'left')
    tag(798,20,125,45,'CHIUDI',mapToggle,ivory,16,'#302638')
-   tag(474,20,105,45,'VISTE',()=>{viewMenu=true;edgePage=true},ivory,16,'#352b40')
+   tag(474,20,105,45,'VISTE',()=>{viewMenu=true;edgePage=true;peoplePage=false},ivory,16,'#352b40')
    mapContent()
  }
  function overlay04(){
@@ -2907,7 +3047,7 @@ function trialMenu(){
    hud.beginPath();hud.moveTo(0,3);hud.lineTo(7,0);hud.lineTo(14,3);hud.lineTo(21,0);hud.lineTo(21,16);hud.lineTo(14,19);hud.lineTo(7,16);hud.lineTo(0,19);hud.closePath();hud.moveTo(7,0);hud.lineTo(7,16);hud.moveTo(14,3);hud.lineTo(14,19);hud.stroke();hud.restore()
    const name=currentName()
    tag(131,13,Math.max(143,36+name.length*10),43,name,null,ivory,16)
-   tag(675,13,128,43,'08.1  /  2×',null,ivory,16)
+   tag(675,13,128,43,'08.2  /  2×',null,ivory,16)
    tag(806,13,84,43,'18:30',()=>{},accent,17)
    if(auraTest&&!wide&&!pouch.open&&!radio.open)tag(418,13,154,43,task==='aura'?'FERMA PROVA':'PROVA AURA',testPass,task==='aura'?accent:ivory,16)
    tag(893,13,54,43,'',toggleFull)
@@ -2956,12 +3096,12 @@ function trialMenu(){
    for(const [a,b,w,h,fn] of controls)if(x>=a&&x<=a+w&&y>=b&&y<=b+h){fn();return true}
    return overview85
  }
- return { start,render,move,target,buttons,key,sources:[...sources,...wallImages,...dressing.images],prepareWriter,invalidate,people,stops,jump,center,visit,shutterArt,preparePaint,restoreBag,
-  h,route,screen,action,valid,front,get state(){return {props:dressing.mode,grass:dressing.green,edgePage,objects:dressing.count,propSolids:dressing.obstacles,viewMenu,hd,task,path,overview85,shop85,mode,zoom:review.zoom,wide,draws,ready,useIdle,density,hudDraws,offthread:!!decoder,tiles:terrain.length,selected:selected.map(o=>o.layer.tag),loaded:selected.filter(o=>o.high).length}}}
+ return { start,render,move,target,buttons,key,sources:[...sources,...wallImages,...dressing.images,residentAtlas],prepareWriter,invalidate,people,residents,stops,jump,center,visit,shutterArt,preparePaint,restoreBag,
+  h,route,screen,action,valid,front,get state(){return {props:dressing.mode,grass:dressing.green,edgePage,peoplePage,objects:dressing.count,propSolids:dressing.obstacles,viewMenu,hd,task,path,overview85,shop85,mode,zoom:review.zoom,wide,draws,ready,useIdle,density,hudDraws,offthread:!!decoder,tiles:terrain.length,selected:selected.map(o=>o.layer.tag),loaded:selected.filter(o=>o.high).length}}}
 })(g)
 function pilotStreet(){return scene04.render()}
 function move85(dt){scene04.move(dt)}
 function target85(a,b){scene04.target(a,b)}
 
-Promise.all([scene04.prepareWriter(),...art.filter(Boolean).concat(scene04.sources).map(i=>i.decode())]).then(start85).catch(e=>{console.error(e);document.querySelector('#boot').innerHTML='FAT LIFE<small>Caricamento interrotto · Tocca per riaprire</small>';document.querySelector('#boot').onclick=()=>location.reload()})
+Promise.all([scene04.prepareWriter(),...art.filter(Boolean).concat(scene04.sources).map(i=>i.decode())]).then(()=>dafIntro.loaded(start85)).catch(dafIntro.fail)
 </script></html>
