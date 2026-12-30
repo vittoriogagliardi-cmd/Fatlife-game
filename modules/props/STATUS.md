@@ -87,3 +87,13 @@ Vittorio ha autorizzato la pubblicazione della [prova V3](https://vittoriogaglia
 - Sul sito pubblico sono stati verificati l’avvio davanti a Big Sal’s, le 12 voci di **MAPPA → VISTE → STRADE E RETRI** e lo spostamento alla via laterale di Plumbing.
 - In locale sono stati provati con touch simulato il comando **ERBACCE** e i collegamenti diretti a [Plumbing](https://vittoriogagliardi-cmd.github.io/Fatlife-game/modules/props/v3/prova.html?zona=B&build=667d55d), al [retro di Big Sal’s](https://vittoriogagliardi-cmd.github.io/Fatlife-game/modules/props/v3/prova.html?zona=C&build=667d55d) e al [vicolo della Bakery](https://vittoriogagliardi-cmd.github.io/Fatlife-game/modules/props/v3/prova.html?zona=D&build=667d55d).
 - Restano da valutare la distribuzione e la fluidità su iPad fisico prima di un’eventuale integrazione in Master Control.
+
+## 30/12/2026 · Master Control · Play 08.1
+
+**Props V3 nella build ufficiale · In corso**
+
+Su richiesta di Vittorio la 08.1 integra la V3 come configurazione iniziale. I tre script e i cinque atlanti di `modules/props/v3/` provengono da `667d55d`. La prova separata conserva i confronti V1–V3 e i propri salvataggi. Nel gioco si contano 294 oggetti e gruppi, 161 ingombri, margini su 36 lati e 16 varianti di vegetazione. In MAPPA → VISTE il comando ERBACCE mantiene gli stessi ingombri.
+
+Verificati in WebKit 90 collegamenti calcolati, 20 tragitti a piedi, 23 viste e otto tour nei due sensi. La pubblicazione è autorizzata. Rimane da valutare su iPad la fluidità nelle zone più dense. Il posizionamento dei 100 NPC statici resta separato.
+
+Base [b0acfb8](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/b0acfb87718e87b4ba39b42037d6497b27ec46ba) su `develop` · integrazione [efbb3b9](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/efbb3b93172125fdea718836c13a326df308f136) · [Play 08.1](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=78d01d9) su Pages · pubblicazione [78d01d9](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/78d01d9f9a9404b22a7e8b1056fdde0b563cd126).

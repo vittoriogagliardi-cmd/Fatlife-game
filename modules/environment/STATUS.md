@@ -102,3 +102,13 @@ Vittorio ha approvato la [Play 08](../../play08.html) come base di sviluppo su `
 - La 08 contiene 26 livelli HD, nove aggiornati rispetto alla 07. Conservare D2 Organic, la griglia 64 × 32, le strade da quattro moduli, i marciapiedi da due e la luce delle 18:30. Adottare la sezione dinamica nei passaggi coperti e la maschera locale nelle occlusioni residue.
 - Nei test touch simulati su Chromium gli otto tour si completano in entrambi i sensi. A Sound Avenue scendono due volumi, a Cypress Court il fronte rimane integro. Verificare su iPad i cambi di dettaglio e la leggibilità delle soglie.
 - Clothing V2 con Tony’s rimane provvisoria e Sound City V1.1 in prova. Restano da valutare Handball & Hoops e gli esterni di Willow separatamente dal padiglione approvato.
+
+## 30/12/2026 · Master Control · Play 08.1
+
+**Luce delle 18:30 · Approvato come riferimento**
+
+Vittorio ha scelto la luce di Big Sal’s per tutti i dieci settori. In `streetLight` è stato rimosso il filtro che variava luminosità, contrasto e saturazione dell’intero terreno per 450 ms al cambio di zona. Restano le ombre e le luci locali, le facciate già illuminate e la sezione dinamica.
+
+In WebKit, con la camera ferma e i livelli di personaggi e interfaccia nascosti, il fondale è rimasto identico nei due sensi ai confini Big Sal’s–Ramos, Cypress–Rivera e Willow–Rosa’s. Con il gioco completo verificati i dieci settori nei due sensi, gli otto tour con ritorno e la ripresa. Su iPad fisico resta da controllare la fluidità durante lo scorrimento.
+
+Base [b0acfb8](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/b0acfb87718e87b4ba39b42037d6497b27ec46ba) su `develop` · integrazione [efbb3b9](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/efbb3b93172125fdea718836c13a326df308f136) · [Play 08.1](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=78d01d9) su Pages · pubblicazione [78d01d9](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/78d01d9f9a9404b22a7e8b1056fdde0b563cd126).
