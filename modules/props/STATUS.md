@@ -79,3 +79,11 @@ Vittorio ha apprezzato il look della V2 e ha chiesto accumuli meno regolari sui 
 - Distribuzione a intensità variabile sui 36 lati dei nove isolati, comprese le vie secondarie. Accumuli specifici per mercato, officina e deposito. I residui minuti sono calpestabili. Sedici varianti di vegetazione si inseriscono nei giunti, lungo i cordoli e alla base dei muri. Il confronto aggiunge 12 viste alle 11 precedenti.
 - Verificati in Chromium con touch simulato i 90 collegamenti tra settori, gli otto percorsi nei due sensi, sei accessi, le 23 viste, i tragitti dei 50 personaggi rispetto agli ingombri, il negozio, il borsone e il salvataggio sulla serranda. Verificati anche la versione offline e il confronto da otto inquadrature.
 - Da valutare la distribuzione, la visibilità delle erbacce e la fluidità su iPad fisico prima di un eventuale consolidamento in Master Control.
+
+## 30/12/2026 · Props V3 su GitHub Pages · Da approvare
+
+Vittorio ha autorizzato la pubblicazione della [prova V3](https://vittoriogagliardi-cmd.github.io/Fatlife-game/modules/props/v3/prova.html?build=667d55d) a un indirizzo separato. Il [commit 667d55d](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/667d55df66ea67caa0d7fee5407b9ce4ca08c795) aggiunge su `main` solo i nove file di `modules/props/v3/`. [Pubblicazione completata](https://github.com/vittoriogagliardi-cmd/Fatlife-game/actions/runs/52785981035). La pagina iniziale, la Play 08 e la V2 restano invariate. La prova usa salvataggi separati.
+
+- Sul sito pubblico sono stati verificati l’avvio davanti a Big Sal’s, le 12 voci di **MAPPA → VISTE → STRADE E RETRI** e lo spostamento alla via laterale di Plumbing.
+- In locale sono stati provati con touch simulato il comando **ERBACCE** e i collegamenti diretti a [Plumbing](https://vittoriogagliardi-cmd.github.io/Fatlife-game/modules/props/v3/prova.html?zona=B&build=667d55d), al [retro di Big Sal’s](https://vittoriogagliardi-cmd.github.io/Fatlife-game/modules/props/v3/prova.html?zona=C&build=667d55d) e al [vicolo della Bakery](https://vittoriogagliardi-cmd.github.io/Fatlife-game/modules/props/v3/prova.html?zona=D&build=667d55d).
+- Restano da valutare la distribuzione e la fluidità su iPad fisico prima di un’eventuale integrazione in Master Control.
