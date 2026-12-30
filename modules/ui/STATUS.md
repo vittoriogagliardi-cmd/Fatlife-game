@@ -56,3 +56,11 @@ Vittorio ha scelto Helvetica come font di sistema del gioco. Il modulo applica l
 - [Prova LCD 01](https://fatlife-mott-haven-lcd01.chictoad4098.chatgpt.site) e [14 schermate interattive](https://fatlife-mott-haven-lcd01.chictoad4098.chatgpt.site/ui.html#mappa) su Play 08.3. Accesso privato. La barra di revisione è esterna al gioco. I salvataggi della partita restano separati.
 - Verificati assemblaggio, rendering dei 14 stati e selezione delle schermate in Chrome. Provato il ritorno dalla serranda alla mappa con il pulsante successivo. Su iPad restano da verificare la resa del font e la leggibilità dei comandi.
 - Grafica delle singole schermate da sviluppare con Vittorio. Integrazione della tipografia nella pagina condivisa da coordinare con Master Control. Nessuna modifica alla release 08.2.
+
+## 30/12/2026 · LCD 02 · Da approvare
+
+Vittorio ha chiesto di ridurre al minimo i passaggi dell’interfaccia. [Prova privata LCD 02](https://fatlife-mott-haven-lcd02.chictoad4098.chatgpt.site) su Play 08.3, base cc876d7. Il prototipo resta separato. Per riprodurlo dalla radice eseguire in ordine `node build.mjs`, `node modules/ui/lcd01/build.cjs` e `node modules/ui/lcd02/build.cjs`. Aprire `dist/lcd02.html` dal server locale.
+
+- In strada restano il borsone e la minimappa ridotti. Sulla mappa si tocca il settore per andarci a piedi. Il percorso appare sul display. Viste tecniche, tour e salti immediati rimangono nella LCD 01.
+- La porta di Big Sal’s apre la striscia di colori. Il Walkman cambia cassetta dai tasti e apre NTS esternamente. Blackbook e serranda usano gli stessi comandi di disegno. La pagina del Blackbook rimane in memoria per la sessione. Niente importazione di foto sulla serranda.
+- Verificati in Chrome avvio, mappa e scelta del colore alla porta con ripresa nel borsone. In simulazione controllati i dieci arrivi a piedi, il Blackbook, Annulla e la registrazione del disegno sulla serranda. Su iPad valutare gli ingombri, i comandi e la facilità di scoprire gli accessi. Integrazione in play08.html subordinata al via libera di Master Control.
