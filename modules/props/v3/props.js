@@ -26,9 +26,34 @@ function createPropTrial({sites, lots, pieces, solids, wall, layer, coverage, W,
   '09':['v9-0','v9-1','v9-2'], '10':['v9-1','v9-2']
  }
  let baseline=0,mode=-1,objects=[],floor=[],bodies=[],lastFrame=[]
+ // P36 has pale matte pixels between its rails. Clip the atlas at native
+ // resolution once, retaining the original wheels, straps and loading lip.
+ let truck=null
+ function handTruck(){
+  if(truck)return truck
+  const [key,u,v,w,h]=propFrames.P36.rect
+  truck=layer(w,h)
+  const q=truck.getContext('2d')
+  const outline=new Path2D(
+   'M0 123 L14 115 Q6 92 27 81 L31 28 Q32 17 42 10 L55 1 Q61 0 59 6 L46 15 Q38 22 37 34 L58 41 Q59 23 71 18 L82 10 Q87 10 85 16 L72 24 Q65 28 64 41 L59 98 Q66 91 77 98 Q90 106 78 125 Q69 138 55 129 L37 142 L0 126Z '+
+   'M37 39 L46 42 L43 69 L34 66Z M50 43 L58 46 L55 73 L47 70Z '+
+   'M34 71 L43 75 L41 94 Q39 85 33 84Z M47 76 L54 78 L52 103 L45 100Z '+
+   'M45 106 L52 108 L51 114 L38 110 L39 108 L44 109Z')
+  q.clip(outline,'evenodd')
+  q.drawImage(images[key],u,v,w,h,0,0,w,h)
+  truck.addEventListener('contextrestored',()=>{truck=null})
+  return truck
+ }
  const frameAtlas=(q,rect,x,y)=>{
   const [key,u,v,w,h,l,t]=rect
+  if(rect===propFrames.P36.rect){q.drawImage(handTruck(),x+l,y+t);return}
   q.drawImage(images[key],u,v,w,h,x+l,y+t,w,h)
+ }
+ // Boxes sit on their lower face. A second, displaced ellipse underneath
+ // makes them look airborne. Apply the same rule to the V3 street piles.
+ const unshaded=new Set(['P13','P14','P16','P20','P25','P26','P48','P56','P77','P78'])
+ function addShadow(item){
+  if(!unshaded.has(item.id))makePart(item,null,2,shadowFor(item.id))
  }
  function shadowFor(id){
   if(shadows.has(id))return shadows.get(id)
@@ -39,13 +64,15 @@ function createPropTrial({sites, lots, pieces, solids, wall, layer, coverage, W,
   const node=layer(Math.ceil(l+w+h*.41+10),t+Math.ceil(depth+14))
   const q=node.getContext('2d')
   q.translate(l,t)
-  if(h>30&&id!=='P86'){
+  if(h>30&&id!=='P86'&&id!=='P36'){
    q.save();q.transform(.94,.05,-.39,-.19,0,0)
    frameAtlas(q,def.rect,0,0);q.restore()
    q.globalCompositeOperation='source-in';q.fillStyle='rgba(22,15,32,.235)'
    q.fillRect(-l,-t,node.width,node.height);q.globalCompositeOperation='source-over'
   }
-  for(const [x,y,a,b,alpha] of [[2,0,spread,depth,.51],[-1,1,spread*.67,depth*.6,.63]]){
+  const contacts=id==='P36'?[[-22,-12,12,4,.46],[23,4,14,4,.51],[-13,6,25,8,.35]]:
+    [[2,0,spread,depth,.51],[-1,1,spread*.67,depth*.6,.63]]
+  for(const [x,y,a,b,alpha] of contacts){
    q.save();q.translate(x,y)
    q.rotate(['P09','P35','P53','P51','P17','P59','P40'].includes(id)?-.27:.03)
    q.scale(a,b)
@@ -91,7 +118,7 @@ function createPropTrial({sites, lots, pieces, solids, wall, layer, coverage, W,
     objects.push(item)
     if(solid)wall(site,lx-w/2,ly-d/2,w,d)
     if(def.ground)makePart(item,def.ground,1)
-    if(!tier&&!def.flat)makePart(item,null,2,shadowFor(id))
+    if(!tier&&!def.flat)addShadow(item)
     makePart(item,def.rect,def.flat?0:3)
    }
   }
@@ -110,7 +137,7 @@ function createPropTrial({sites, lots, pieces, solids, wall, layer, coverage, W,
     objects.push(item)
     wall(site,lx-w/2,ly-d/2,w,d)
     if(def.ground)makePart(item,def.ground,1)
-    else makePart(item,null,2,shadowFor(id))
+    else addShadow(item)
     makePart(item,def.rect,3)
    }
    margins.make(objects.filter(o=>o.solid))

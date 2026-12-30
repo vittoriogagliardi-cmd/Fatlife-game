@@ -10,7 +10,9 @@ function replace(re,value){
 const sheet=read('motion02.png','base64')
 if(html.includes('dafIntro.loaded(start85)')){
   // The shared entry already has the intro. Only inline the test's PNG.
-  replace(/<title>.*?<\/title>/,"<title>Uncle DAF’s Graffiti Simulator · Play 08.2</title>")
+  const version=html.match(/<title>.*?PLAY (\d+\.\d+)/)?.[1]
+  if(!version)throw Error('Missing Play version')
+  replace(/<title>.*?<\/title>/,"<title>Uncle DAF’s Graffiti Simulator · Play "+version+"</title>")
   replace(/sheet\.src='modules\/ui\/uncle-daf\/motion02\.png'/, "sheet.src='data:image/png;base64,"+sheet+"'")
 }else{
   // Original Play 08.1 source without a start screen.

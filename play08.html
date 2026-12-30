@@ -1,5 +1,5 @@
 <!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>FAT LIFE · PLAY 08.2 · Mott Haven · 2× · 18:30</title>
+<title>FAT LIFE · PLAY 08.3 · Mott Haven · 2× · 18:30</title>
 <style>*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#100c1e;color:#ffe4ad;font:700 14px monospace;text-align:center}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}main{position:fixed;transform-origin:center}canvas{width:100%;height:100%;display:block;cursor:pointer}aside{position:fixed;top:76%;left:5%;width:90%;pointer-events:none;line-height:1.6}
 #screen1{position:relative;z-index:2;-webkit-touch-callout:none}
 #district05{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict;background:#1a1626}
@@ -1591,16 +1591,16 @@ const centers=[
  [[141,390,643,895],[135,385,637,893],[144,394,649,897],[138,386,640,894],[142,395,646,900]],
  [[193,505,833],[192,508,829],[183,493,817],[188,505,825],[189,498,825]]
 ];
-function npcSprite(id,side,col,x,y,k=4,base=true){
+function npcSprite(g,id,side,col,x,y,k=4,base=true){
  const a=cast[id],[l,t,w,b]=frames[side][id][col],im=sprites[side];
  const walking=side===1||side===2, pass=walking&&col%2, body=(a.height+(id===2?2:0))*k;
  const height=Math.round(body+(walking? (pass?0:-.7)*k:0));
  const s=height/b, left=Math.round(x+(l-centers[side][id][col])*s);
  const foot=Math.round(y+k*(walking?(pass?1.05:1.22):1.24));
- if(base)shadow(x,y,k,id===0?1.14:.95)
+ if(base)shadow(g,x,y,k,id===0?1.14:.95)
  g.drawImage(im,l-2,t-2,w+4,b+4,left-Math.round(2*s),foot-height-Math.round(2*s),Math.round((w+4)*s),Math.round((b+4)*s));
 }
-function shadow(x,y,k,m=1){
+function shadow(g,x,y,k,m=1){
  g.save();g.translate(x,y);
  for(let [a,b,w,v,alpha] of [[-2,-.4,12.4,3.8,.22],[-.3,0,9.3,2.4,.31],[0,0,6.1,1.35,.20]]){
    g.fillStyle='rgba(20,12,34,'+alpha+')';g.beginPath();g.ellipse(a*k,b*k,w*k*m,v*k,-.125,0,Math.PI*2);g.fill()
@@ -1618,7 +1618,7 @@ const encounters = {
   Hardware: {
     'Big Sal': [[1.74,.48]], Frank: [[6.72,1.54]],
     Denise: patrol,
-    Hector: [[11.4,-3.6]], Ana: [[14.8,.53]], Sam: [[-.9,-6.2]]
+    Hector: [[10.32,-3.6]], Ana: [[14.8,.53]], Sam: [[-.9,-6.2]]
   },
   Grocery: {
     Rivera: [[13.4,.58]], Rosa: [[8.33,.53]], Andy: [[6.92,-3.65]],
@@ -1862,7 +1862,7 @@ function placeResidents(){
  for(const {i,x:ox,y:oy} of sites){
   for(const [id,lx,ly,u,v,w,h,px,py,radius] of flResidents[i]){
    const x=ox+lx,y=oy+ly,r=radius/100
-   residents.push({id,x,y,still:{u,v,w,h,px,py}})
+   residents.push({id,x,y,flip:mirroredPoses.has(id),still:{u,v,w,h,px,py}})
    solids.push([x-r,y-r,x+r,y+r])
    // The folding tables are already in the same sprite as the player
    // on the right. Reserve their ground without drawing a second table.
@@ -1889,6 +1889,14 @@ function curb(x,y){
 }
 function project(x,y){return [96*(x-y),48*(x+y)+curb(x,y)]}
 const wall=(a,x,y,w,d)=>solids.push([a.x+x-.255,a.y+y-.255,a.x+x+w+.255,a.y+y+d+.255])
+// These furnishings are already painted into transparent scenery. Keep the
+// unpadded dimensions for depth. Only navigation needs the writer's radius.
+const fixtures=[]
+function fixture(a,x,y,w,d,rise){
+ wall(a,x,y,w,d)
+ const X=a.x+x,Y=a.y+y
+ fixtures.push({site:a.i,X,Y,w,d,rise,u:128*(X-Y),v:64*(X+Y)})
+}
 function piece(a,p,x,y,w,d,z=1,pad=125){
  const X=a.x+x,Y=a.y+y
  pieces.push({i:a.i,p,X,Y,w,d,z,ox:96*(a.x-a.y),oy:48*(a.x+a.y),
@@ -1910,8 +1918,8 @@ function initWorld(){
   if(i===1){wall(a,8,0,4,.21);wall(a,13.7,0,4.3,.21)}
   if(i===2){
    piece(a,-1,7,-8,10,7,390,185)
-   for(let [x,y] of [[14.5,-6.27],[8.51,-2.43]])wall(a,x-.85,y-.85,1.7,1.7)
-   for(let [x,y] of [[10.62,-6.88],[13,-1.77]])wall(a,x,y,1.84,.49)
+   for(let [x,y] of [[14.5,-6.27],[8.51,-2.43]])fixture(a,x-.85,y-.85,1.7,1.7,74)
+   for(let [x,y] of [[10.62,-6.88],[13,-1.77]])fixture(a,x,y,1.84,.49,128)
    wall(a,6,-7.9,.9,2.1);wall(a,2,0,2,.63);wall(a,11,-9,2,.63)
   }
   if(i===3||i===4){
@@ -1919,10 +1927,21 @@ function initWorld(){
    piece(a,0,0,-14,18,14,370,170);piece(a,9,0,0,n,.1,142,24)
    wall(a,0,0,m,.06);wall(a,m+1,0,n-m-1,.06)
    if(i===3){for(let x of [2,16])wall(a,x-.12,-6.6,.24,.22)}
-   else for(let r of [[7.96,-12,5.08,2],[5,-6.62,4.44,1],[11,-6,5,4],[1.1,-3.9,1.72,1.72],[14.56,-12.52,1.72,1.72],[3.32,-1.8,1.87,.5]])wall(a,...r)
+   else {
+    fixture(a,7.96,-12,5.08,2,235)
+    fixture(a,5,-6.62,4.44,1,215)
+    fixture(a,11,-6,5,4,36)
+    fixture(a,1.1,-3.9,1.72,1.72,74)
+    fixture(a,14.56,-12.52,1.72,1.72,74)
+    fixture(a,3.32,-1.8,1.87,.5,128)
+   }
   }
   if(i===7)wall(a,13.3,-6.86,.8,3.8)
-  if(i===8){wall(a,5.97,-8,3.78,1.25);wall(a,14.87,-11.72,1.72,1.72);wall(a,7.18,-1.98,1.85,.49)}
+  if(i===8){
+   wall(a,5.97,-8,3.78,1.25)
+   fixture(a,14.87,-11.72,1.72,1.72,74)
+   fixture(a,7.18,-1.98,1.85,.49,128)
+  }
   if(i===9){
    wall(a,0,-8,10,2.14);piece(a,2,13.9,-17,3.2,20,500,40)
    for(let x of [14.2,16.35])for(let y of [-14,-8,-2])wall(a,x,y,.68,.59)
@@ -1937,7 +1956,8 @@ function initWorld(){
    const way=(fix[n.name]||encounters[n.block][n.name]).map(([x,y])=>[a.x+x,a.y+y])
    if(n.name==='Ana')for(const pt of way){pt[0]-=1;pt[1]-=2}
    const [x,y]=way[0]
-   people.push({...n,x,y,way,idx:0,step:1,cycle:0,walk:false,wait:n.id%5*.44})
+   const flip=way.length===1&&mirroredPoses.has(n.name)
+   people.push({...n,x,y,way,flip,idx:0,step:1,cycle:0,walk:false,wait:n.id%5*.44})
  }
  for(const n of people)if(n.way.length===1)solids.push([n.x-.39,n.y-.39,n.x+.39,n.y+.39])
  initTiles()
@@ -2106,8 +2126,8 @@ function action(name){
    let x=h.x+u*k,y=h.y+v*k
    if(!clear([h.x,h.y],[x,y])){
      if(!manual){path=[];task='';return}
-     if(valid(x,h.y))y=h.y
-     else if(valid(h.x,y))x=h.x
+     if(x!==h.x&&clear([h.x,h.y],[x,h.y]))y=h.y
+     else if(y!==h.y&&clear([h.x,h.y],[h.x,y]))x=h.x
      else return
    }
    const dx=x-h.x,dy=y-h.y,dist=Math.hypot(dx,dy)
@@ -2145,6 +2165,7 @@ function start(){
   o.depthIndex=pieces.indexOf(o)+1
   o.l=a.x;o.r=a.x+a.w;o.t=a.y;o.b=a.y+a.h
  }
+ for(const f of fixtures)f.piece=pieces.find(o=>o.i===f.site&&o.p===(f.site===2?-1:0))
  placeResidents();dressing.init();prepareStreets()
  front()
  if(auraTest&&valid(...auraStart)){
@@ -2158,12 +2179,12 @@ function start(){
  else if(personView)focusProps(personView)
  else if(dressing.requested)focusProps(dressing.requested)
 }
-function writer(){
+function writer(g){
  const [x,y]=screen(h.x,h.y),k=scale()*actorScale
  const index=[1,3,0,3,1,5,2,5][h.dir]*4+(h.walking?[1,2,3,0][Math.floor(h.cycle)%4]:0)
  const [l,t,w,b]=poses[index]
  const width=w*162/b
- shadow(x,y,3*k)
+ shadow(g,x,y,3*k)
  g.save();g.translate(x,y);g.scale((h.dir>=3&&h.dir<=5)?-k:k,k)
  try{
    if(useIdle||!okSprite(writerSheet))throw Error('writer missing')
@@ -2802,7 +2823,7 @@ function drawMoving(visible,inFront,M){
    bounds(a,z,45*k,78*k,22*k)
    list.push(n)
  }
- const actor=n=>n===h?writer():n.still?drawResident(n):drawPerson(n)
+ const actor=n=>paintActor(n,M)
  const fence=o=>{g.save();g.transform(...M);renderPiece(o,g);g.restore()}
  if(dressing.mode<0){
   list.sort((a,b)=>a.x+a.y-b.x-b.y).forEach(actor)
@@ -2831,28 +2852,79 @@ function behind(o,x,y){
  if(o.i===8&&o.p===0)d=6
  return Math.max(a,b,0)<Math.min(a+o.w,b+d,(o.z+130)/96)
 }
-function drawResident(n){
+// A single scratch surface isolates the actor from all previously drawn
+// people and street props. Only use it when the feet are behind a fixture.
+const actorLayer=layer(352,324),actorInk=actorLayer.getContext('2d')
+function paintActor(n,M){
+ const [x,y]=screen(n.x,n.y),left=x-176,top=y-280
+ let masked=false
+ for(const f of fixtures){
+  if(n.x>=f.X+f.w||n.y>=f.Y+f.d)continue
+  const u=f.u+M[4],v=f.v+M[5],a=128*f.w,b=128*f.d
+  if(x+150<u-b||x-150>u+a||y+30<v-f.rise||y-262>v+(a+b)/2)continue
+  const o=f.piece
+  if(!o.el)continue
+  if(!masked){
+   actorInk.setTransform(1,0,0,1,-left,-top)
+   actorInk.clearRect(left,top,actorLayer.width,actorLayer.height)
+   drawActor(actorInk,n)
+   masked=true
+  }
+  // Clip to the projection of just this object. Reuse the current layer's
+  // alpha so the spaces between slats stay open at both resolutions.
+  const q=actorInk
+  q.save()
+  q.beginPath()
+  q.moveTo(u,v-f.rise-4)
+  q.lineTo(u+a+5,v+a/2-f.rise-4)
+  q.lineTo(u+a+5,v+a/2+5)
+  q.lineTo(u+a-b,v+(a+b)/2+5)
+  q.lineTo(u-b-5,v+b/2+5)
+  q.lineTo(u-b-5,v+b/2-f.rise-4)
+  q.closePath();q.clip()
+  q.globalCompositeOperation='destination-out'
+  q.transform(...M)
+  renderPiece(o,q)
+  q.restore()
+ }
+ if(masked)g.drawImage(actorLayer,left,top)
+ else drawActor(g,n)
+}
+function drawActor(g,n){
+ if(n===h)writer(g)
+ else if(n.still)drawResident(g,n)
+ else drawPerson(g,n)
+}
+function drawResident(g,n){
  const [x,y]=screen(n.x,n.y),{u,v,w,h:height,px,py}=n.still
  const k=scale()*3*actorScale
  // A seated figure can occupy more ground than a standing neighbour.
  const spread=Math.min(1.55,Math.max(.92,w/96))
- shadow(x,y,k,spread)
- if(n.id==='S082'||n.id==='S085')shadow(x-(n.id==='S082'?83:63),y,k,.88)
- g.drawImage(residentAtlas,u,v,w,height,x-px,y-py,w,height)
+ shadow(g,x,y,k,spread)
+ if(n.id==='S082'||n.id==='S085')shadow(g,x-(n.id==='S082'?83:63),y,k,.88)
+ if(n.flip){
+   g.save();g.translate(x,y);g.scale(-1,1)
+   g.drawImage(residentAtlas,u,v,w,height,-px,-py,w,height)
+   g.restore()
+ }else g.drawImage(residentAtlas,u,v,w,height,x-px,y-py,w,height)
 }
 const framesForNPC=new Map()
-function drawPerson(n){
+function drawPerson(g,n){
  const [x,y]=screen(n.x,n.y),k=scale()*3*actorScale
  if(n.id===1){
   const t=elapsed%15,p=t<3?0:t<3.6?1:t<5?2:t<5.55?1:t<12?0:t<13?1:0
-  npcSprite(0,p?3:0,p===2?2:0,x,y,k);return
+  npcSprite(g,0,p?3:0,p===2?2:0,x,y,k);return
  }
- if(n.walk&&n.id<=5){npcSprite(n.id-1,n.right?1:2,Math.floor(n.cycle)%4,x,y,k);return}
- shadow(x,y,k)
+ if(n.walk&&n.id<=5){npcSprite(g,n.id-1,n.right?1:2,Math.floor(n.cycle)%4,x,y,k);return}
+ shadow(g,x,y,k)
  if(n.way.length>1&&n.id>5){
   const pose=n.walk?1+Math.floor(n.cycle)%4:0,dir=n.dir??1,key=n.id*40+dir*5+pose
   if(!framesForNPC.has(key))framesForNPC.set(key,sprite(n,dir,pose))
   g.drawImage(framesForNPC.get(key),x-20*k,y-62*k,40*k,64*k)
+ }else if(n.flip){
+   g.save();g.translate(x,y);g.scale(-1,1)
+   resident(g,n.id,0,k,n.h*k)
+   g.restore()
  }else resident(g,n.id,x,y+k,n.h*k)
 }
 function target(a,b){
@@ -3047,7 +3119,7 @@ function trialMenu(){
    hud.beginPath();hud.moveTo(0,3);hud.lineTo(7,0);hud.lineTo(14,3);hud.lineTo(21,0);hud.lineTo(21,16);hud.lineTo(14,19);hud.lineTo(7,16);hud.lineTo(0,19);hud.closePath();hud.moveTo(7,0);hud.lineTo(7,16);hud.moveTo(14,3);hud.lineTo(14,19);hud.stroke();hud.restore()
    const name=currentName()
    tag(131,13,Math.max(143,36+name.length*10),43,name,null,ivory,16)
-   tag(675,13,128,43,'08.2  /  2×',null,ivory,16)
+   tag(675,13,128,43,'08.3  /  2×',null,ivory,16)
    tag(806,13,84,43,'18:30',()=>{},accent,17)
    if(auraTest&&!wide&&!pouch.open&&!radio.open)tag(418,13,154,43,task==='aura'?'FERMA PROVA':'PROVA AURA',testPass,task==='aura'?accent:ivory,16)
    tag(893,13,54,43,'',toggleFull)
