@@ -7,8 +7,11 @@ const output = new URL('./dist/', import.meta.url)
 const html = readFileSync(source, 'utf8')
 const scripts = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(m => m[1])
 const required = ['art0', 'art1', 'art2', 'walls', 'bases'].map(name => 'play08/' + name + '.js')
-if (scripts.length !== required.length || !required.every(path => scripts.includes(path))) {
-  throw new Error('Play 08: controllare i cinque script in play08.html')
+const propRoot = 'modules/props/v3/'
+required.push(...['quartiere.js', 'margini.js', 'props.js'].map(file => propRoot + file))
+const propImages = ['arredi.webp', 'volumi.webp', 'resti.webp', 'suolo.webp', 'erbe.png'].map(file => propRoot + file)
+if (scripts.length !== required.length || !required.every((path, i) => scripts[i] === path)) {
+  throw new Error('Play 08: controllare gli otto script e il loro ordine in play08.html')
 }
 
 // Read the JSON data without executing the browser script.
@@ -31,7 +34,7 @@ const images = layers.map(({ tag, phase, rd }) => {
 })
 
 // Validate the full dependency set before changing an existing dist.
-const paths = [...scripts, ...images]
+const paths = [...scripts, ...images, ...propImages]
 for (const path of paths) {
   const stat = statSync(new URL(path, source))
   if (!stat.isFile() || !stat.size) throw new Error('Play 08: risorsa non valida ' + path)
@@ -42,4 +45,4 @@ for (const path of paths) {
   copyFileSync(new URL(path, source), target)
 }
 copyFileSync(source, new URL('index.html', output))
-console.log('Play 08 · dist/index.html ·', scripts.length, 'script ·', images.length, 'livelli HD')
+console.log('Play 08.1 · dist/index.html ·', scripts.length, 'script ·', images.length, 'livelli HD ·', propImages.length, 'immagini Props V3')
