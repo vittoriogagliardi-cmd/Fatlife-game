@@ -86,3 +86,11 @@ Vittorio ha scelto la sezione dinamica per la [prova separata su iPad](https://v
 - Aggiunti i cinque livelli HD di Keys, Bronx Plumbing Supply, Big Sal’s Loading Yard, Mott Haven Bakery e Rosa’s Boiler Room. Aggiornati anche campo, esterni di Willow e le due reti. In tutto 26 livelli HD, nove nella cartella play08 e diciassette riutilizzati.
 - Da MAPPA scegliere VICOLI E CORTILI per avviare uno degli otto tragitti. [Partenza guidata da Rosa’s](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?tour=rosa&build=e8ffd56). RIENTRA e RIPETI permettono di controllare l’uscita e il nuovo ingresso. A Cypress Court il fronte rimane integro lungo il percorso libero.
 - Verificati in Chromium locale con touch simulato i 26 livelli HD, l’avvio e il ritorno da Rosa’s, le dieci destinazioni in entrambi i sensi, la ripresa, i 90 tragitti fra settori e gli otto percorsi guidati in andata e ritorno. Restano da verificare su iPad la fluidità, il caricamento progressivo e la leggibilità dei cambi di sezione a Sound Avenue e nei passaggi stretti.
+
+## 30 dicembre 2026 · Sezione dinamica della Play 08 · Approvato
+
+Vittorio ha approvato la modalità di trasparenza della [Play 08](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=e8ffd56) come standard per gli ambienti. La decisione sostituisce lo stato «Da approvare» della prova precedente. Riferimento nella Design Bible v2.49, §§ 2.2 e 2.6.
+
+- Nei passaggi coperti conservare l’impronta dell’edificio e il bordo del basamento. Lasciare visibili il writer, il percorso circostante, gli ingressi e le pareti per gli spot. Ripristinare la facciata all’uscita. Conservare la maschera locale della 05D per le occlusioni residue.
+- Per i prossimi edifici controllare l’ingresso e il ritorno in entrambi i sensi. Riferimenti di confronto in MAPPA → VICOLI E CORTILI, in particolare Rosa’s, Sound Avenue e Cypress Court.
+- L’approvazione riguarda la visibilità. Restano invariati gli stati dei singoli asset, la build condivisa e la prova pubblicata.
