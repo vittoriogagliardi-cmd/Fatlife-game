@@ -20,3 +20,9 @@ Aprire [la prova locale](http://127.0.0.1:8000/lcd01.html). Per creare anche una
 ## Percorso di verifica
 
 Toccare PRESS START, poi la scocca. In VICOLI E CORTILI scegliere Big Sal’s. Verificare che il punto resti al centro durante il passaggio fra il negozio e Keys e che l’ingresso nel cortile sia leggibile. Riaprire la mappa e toccare RIENTRA. Controllare anche lo spostamento del borsone, il Walkman, la porta del negozio, la serranda, i salti tra i settori e la ripresa dopo rotazione.
+
+## Revisione dell’interfaccia
+
+Aprire [le schermate locali](http://127.0.0.1:8000/ui.html#mappa) dopo la compilazione. Il selettore apre 14 stati dello stesso gioco. Le frecce cambiano schermata e il pulsante circolare riapre quella scelta. Si può copiare il collegamento con il frammento, per esempio #borsone. Nella prova privata la radice del sito serve lcd01.html. Sul server locale usare direttamente /lcd01.html per giocare alla prova, perché la radice locale conserva la pagina condivisa.
+
+[review.cjs](review.cjs) crea solo la pagina di revisione e usa i comandi della scena. [typography.cjs](../typography.cjs) applica Helvetica alla prova e alla revisione, con sostituzione locale solo dove il carattere manca.

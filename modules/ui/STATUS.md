@@ -48,3 +48,11 @@ Vittorio ha approvato lo style frame della minimappa circolare e ha richiesto la
 - Nella prova, la strada mostra solo i due oggetti. La minimappa segue il writer sul piano 2:1, con punto rosso fisso al centro. La luce resta alle 18:30. La rimozione dell'ora dal display vale per la prova richiesta da Vittorio.
 - Un tocco apre la mappa estesa con destinazioni, viste, tour, schermo intero, negozio e serranda. RIENTRA e RIPETI sono nella mappa durante i tour. Restano le interazioni dirette con la porta e la serranda nel cortile.
 - WebKit con input simulato a 2×, avvio singolo, scorrimento durante il cammino, apertura e chiusura, borsone, viste NPC, dieci settori, andata e ritorno a Big Sal’s, negozio ed editor della serranda con ritorno in strada. Controllato anche il file autonomo. Da valutare su iPad la leggibilità, lo spazio per il dito e la nuova collocazione delle azioni. Attendere il via libera di Master Control prima di integrare.
+
+## 30/12/2026 · Helvetica confermata e revisione delle schermate
+
+Vittorio ha scelto Helvetica come font di sistema del gioco. Il modulo applica la stessa famiglia ai testi del canvas e ai controlli HTML. Dove manca il font usa Helvetica Neue, Arial o il sans-serif disponibile. Insegne, loghi e lettering delle illustrazioni restano invariati.
+
+- [Prova LCD 01](https://fatlife-mott-haven-lcd01.chictoad4098.chatgpt.site) e [14 schermate interattive](https://fatlife-mott-haven-lcd01.chictoad4098.chatgpt.site/ui.html#mappa) su Play 08.3. Accesso privato. La barra di revisione è esterna al gioco. I salvataggi della partita restano separati.
+- Verificati assemblaggio, rendering dei 14 stati e selezione delle schermate in Chrome. Provato il ritorno dalla serranda alla mappa con il pulsante successivo. Su iPad restano da verificare la resa del font e la leggibilità dei comandi.
+- Grafica delle singole schermate da sviluppare con Vittorio. Integrazione della tipografia nella pagina condivisa da coordinare con Master Control. Nessuna modifica alla release 08.2.

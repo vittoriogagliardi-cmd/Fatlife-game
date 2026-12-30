@@ -40,6 +40,8 @@ swap("return {x:clamp(pouch.x-w/2,left,960-right-w),y:clamp(pouch.y,2,cv.height-
  return {x:clamp(pouch.x-w/2,left,960-right-w-guard),y,w,h}`)
 swap('tw/2,4,956-tw','tw/2,4,(mode==="pilot"?798:956)-tw')
 const out=path.join(root,'dist')
+html=require('../typography.cjs').applySystemFont(html)
+fs.writeFileSync(path.join(out,'ui.html'),require('./review.cjs')(html))
 fs.writeFileSync(path.join(out,'lcd01.html'),html)
 if(process.argv[2]){
  const walls=JSON.parse(read('play08/walls.js').trim().match(/\[.*\]/)[0])
