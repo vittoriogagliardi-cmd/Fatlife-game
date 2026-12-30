@@ -1,5 +1,12 @@
 # FAT LIFE · Interfaccia · Registro del modulo
 
+## 30/12/2026 · Uncle DAF’s · Motion 02 approvata, integrazione da provare su iPad
+
+Vittorio ha approvato la splash V3 Motion 02. Parte dall’esplosione, senza la tag iniziale. Dopo il riflesso il titolo resta a schermo e lampeggia solo PRESS START. Il pulsante apre Play 08.1 al primo tocco, anche durante il lampeggio. Se le risorse sono ancora in caricamento l’avvio resta in attesa senza richiedere un secondo tocco.
+
+- [Asset e generatore](uncle-daf/) · [Prova su ramo dedicato](https://github.com/vittoriogagliardi-cmd/Fatlife-game/blob/9060b5f0390249c3c39090c8a6ead7374af02381/play08-uncle-daf.html) a partire da Play 08.1. La pagina e i salvataggi ufficiali conservano i riferimenti esistenti.
+- Verificati assemblaggio delle 39 dipendenze, fotogrammi, tempo di attesa, doppio tocco e ripresa con eventi simulati. Verificare su Safari iPad la rotazione e l’ingresso in strada prima dell’integrazione ufficiale.
+
 ## 30/12/2026 · Master Control · Play 08 come base comune · Approvato
 
 Vittorio ha approvato la [Play 08](../../play08.html) come base di sviluppo su `develop`. Alla ripresa leggere [AGENTS.md](../../AGENTS.md) e la Design Bible v2.50 o la revisione successiva approvata. Verificare con `node build.mjs` a 2×. Il [riferimento pubblicato e8ffd56](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=e8ffd56) resta invariato. Le singole proposte mantengono il proprio stato.

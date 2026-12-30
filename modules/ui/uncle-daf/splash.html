@@ -1,0 +1,104 @@
+<style>
+#boot{display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:#070210;letter-spacing:normal;font:700 15px monospace;z-index:100}
+#daf-stage{position:relative;background:#0000bd;overflow:hidden}
+#daf-frame{cursor:default;image-rendering:pixelated;image-rendering:crisp-edges}
+#daf-start{position:absolute;left:30%;bottom:0;width:40%;height:9%;min-height:44px;background:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#daf-start:focus-visible{outline:2px solid #fff94b;outline-offset:-3px}
+#daf-status{position:absolute;bottom:0;left:0;right:0;color:#fff94b;background:#0000bd;font-size:clamp(10px,1.35vw,22px);line-height:1.55}
+#daf-retry{position:absolute;inset:30% 10%;background:#070210;color:#fff94b;border:2px solid currentColor;font:inherit;cursor:pointer}
+</style>
+<div id="boot">
+ <div id="daf-stage">
+  <canvas id="daf-frame" role="img" aria-label="Uncle DAF’s Graffiti Simulator" width="320" height="180"></canvas>
+  <button type="button" id="daf-start" aria-label="Press Start · Avvia il gioco" hidden></button>
+  <div id="daf-status" role="status" hidden></div>
+  <button type="button" id="daf-retry" hidden>Caricamento interrotto · Tocca per riprovare</button>
+ </div>
+</div>
+<script>
+const dafIntro=(()=>{
+  const root=document.getElementById('boot'),stage=document.getElementById('daf-stage')
+  const canvas=document.getElementById('daf-frame'),ctx=canvas.getContext('2d',{alpha:false})
+  const button=document.getElementById('daf-start'),retry=document.getElementById('daf-retry'),status=document.getElementById('daf-status')
+  const sheet=new Image(),fps=12
+  let elapsed=0,previousTick=null,drawn=-1,timer,ready=false,accepted=false,failed=false,gameStart=null
+  function fit(){
+    const css=getComputedStyle(root)
+    const w=root.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight)
+    const h=root.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom)
+    const k=Math.min(w/320,h/180)
+    stage.style.width=(320*k)+'px'
+    stage.style.height=(180*k)+'px'
+  }
+  function draw(n){
+    if(n===drawn)return
+    ctx.imageSmoothingEnabled=false
+    ctx.drawImage(sheet,(n%9)*320,Math.floor(n/9)*180,320,180,0,0,320,180)
+    drawn=n
+  }
+  function tick(){
+    if(document.hidden||accepted||failed)return
+    const now=performance.now()
+    if(previousTick!==null)elapsed+=Math.min(elapsed>=6600?1000:150,now-previousTick)
+    previousTick=now
+    const frame=Math.floor(elapsed*fps/1000)
+    // 0..79 contain the complete animation. Only the prompt changes after that.
+    draw(frame<80?frame:((frame-63)%12>=9?80:79))
+    if(frame>=63&&!ready){ready=true;button.hidden=false}
+    const delay=frame<80?1:((frame-63)%12>=9?12:9)-(frame-63)%12
+    timer=setTimeout(tick,Math.max(4,Math.ceil((frame+delay)*1000/fps-elapsed)))
+  }
+  function resume(){
+    clearTimeout(timer);previousTick=null
+    if(!document.hidden&&sheet.naturalWidth&&!failed){
+      drawn=-1
+      if(accepted)draw(80)
+      else tick()
+    }
+  }
+  function cleanup(){
+    clearTimeout(timer)
+    window.removeEventListener('keydown',key,true)
+    window.removeEventListener('resize',fit)
+    window.removeEventListener('pageshow',resume)
+    window.visualViewport?.removeEventListener('resize',fit)
+    document.removeEventListener('visibilitychange',resume)
+    canvas.removeEventListener('contextrestored',resume)
+  }
+  function fail(error){
+    if(failed)return
+    console.error(error);failed=true;clearTimeout(timer)
+    button.hidden=status.hidden=true;retry.hidden=false
+    retry.onclick=()=>location.reload()
+  }
+  function launch(){
+    if(!accepted||!gameStart||failed)return
+    try{gameStart();cleanup();sheet.removeAttribute('src');gameStart=null}
+    catch(error){fail(error)}
+  }
+  function enter(){
+    if(!ready||accepted||failed)return
+    accepted=true;clearTimeout(timer);button.hidden=true
+    draw(80)
+    if(!gameStart){status.textContent='MOTT HAVEN · CARICAMENTO…';status.hidden=false}
+    launch()
+  }
+  function key(e){
+    if(failed)return
+    e.stopImmediatePropagation()
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)enter()}
+  }
+  button.addEventListener('click',enter)
+  window.addEventListener('keydown',key,true)
+  window.addEventListener('resize',fit)
+  window.visualViewport?.addEventListener('resize',fit)
+  window.addEventListener('pageshow',resume)
+  document.addEventListener('visibilitychange',resume)
+  canvas.addEventListener('contextrestored',resume)
+  fit()
+  sheet.onload=resume
+  sheet.onerror=()=>fail(new Error('Motion 02'))
+  sheet.src='data:image/png;base64,%%ATLAS%%'
+  return {loaded(fn){gameStart=fn;launch()},fail}
+})()
+</script>
