@@ -40,3 +40,11 @@ Base [2ed501b](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/2ed5
 
 - [Assemblatore della splash](uncle-daf/build.mjs) · La pagina separata legge la versione del gioco da `play08.html`. Motion 02 e il tocco su PRESS START restano invariati. Avvio della copia privata e caricamento dei settori di prova verificati in WebKit. Nessuna prova fisica su iPad.
 - Prossimo studio proposto da Vittorio per la chat Interfaccia · Una piccola mappa in basso a destra. Lo stesso angolo ospita NEGOZIO, SERRANDA e DIPINGI. Verificare su iPad i margini dello schermo, la leggibilità a 2× e lo spazio per il dito. La 08.3 mantiene la sola mappa esistente. Nessuna nuova approvazione richiesta per la splash. La posizione della minimappa sarà da valutare dopo una prova grafica.
+
+## 30/12/2026 · LCD 01 · Da approvare in gioco
+
+Vittorio ha approvato lo style frame della minimappa circolare e ha richiesto la prova in basso a destra, con il borsone a sinistra. Base Play 08.3 su `develop` [7e07985](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/7e079853cd9c77cab9256bef56c147c2b225fcee). [Modulo e istruzioni](lcd01/README.md) · prova privata FAT-LIFE_Play08.3_LCD01.html. Nessuna modifica alla pagina condivisa o a main.
+
+- Nella prova, la strada mostra solo i due oggetti. La minimappa segue il writer sul piano 2:1, con punto rosso fisso al centro. La luce resta alle 18:30. La rimozione dell'ora dal display vale per la prova richiesta da Vittorio.
+- Un tocco apre la mappa estesa con destinazioni, viste, tour, schermo intero, negozio e serranda. RIENTRA e RIPETI sono nella mappa durante i tour. Restano le interazioni dirette con la porta e la serranda nel cortile.
+- WebKit con input simulato a 2×, avvio singolo, scorrimento durante il cammino, apertura e chiusura, borsone, viste NPC, dieci settori, andata e ritorno a Big Sal’s, negozio ed editor della serranda con ritorno in strada. Controllato anche il file autonomo. Da valutare su iPad la leggibilità, lo spazio per il dito e la nuova collocazione delle azioni. Attendere il via libera di Master Control prima di integrare.
