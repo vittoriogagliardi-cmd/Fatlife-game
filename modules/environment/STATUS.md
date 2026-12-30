@@ -77,3 +77,12 @@ Vittorio ha approvato lo style frame 01 e la V1 completa del Freight Yard. Desig
 - Otto nuovi livelli HD con i rispettivi ridotti per Nino’s Pizza V1, Ramos Auto V1.1 con il cartellone, Public School V1 e Freight Yard V1 con banchina e sopraelevata. Riutilizzati dieci livelli di Play 06 e otto della 05D. Invariati mappa D2 a quattro moduli, marciapiedi da due, camera a 2×, 18:30, trasparenza locale e 50 NPC.
 - Verificati in Chromium con touch simulato i dieci punti nei due sensi, il calcolo dei 90 percorsi tra coppie distinte, il caricamento dei 26 livelli HD, la ripresa, il vicolo e la trasparenza dietro Big Sal’s. Verificati su Pages avvio, mappa e passaggio allo scalo.
 - In attesa del riscontro di Vittorio su iPad per proporzioni, fluidità, cambi di dettaglio e occlusioni in movimento. Restano provvisori Clothing V2 e Sound City V1.1. Nessuna nuova interazione sugli spot. Nessuna integrazione nella base comune.
+
+## 30 dicembre 2026 · Play 08 · Sezione dinamica · Da approvare
+
+Vittorio ha scelto la sezione dinamica per la [prova separata su iPad](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=e8ffd56). [Commit e8ffd56](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/e8ffd56d77e363fe1e3916c2089a1183378956d6). Restano invariati la Play 07, le pagine precedenti e la base comune.
+
+- In Play 08 i volumi davanti al writer sfumano in circa 300 ms fino al basamento. La maschera locale copre le occlusioni residue, inclusa la sopraelevata. La proiezione, le collisioni, i 50 NPC, il 2× e le 18:30 rimangono invariati.
+- Aggiunti i cinque livelli HD di Keys, Bronx Plumbing Supply, Big Sal’s Loading Yard, Mott Haven Bakery e Rosa’s Boiler Room. Aggiornati anche campo, esterni di Willow e le due reti. In tutto 26 livelli HD, nove nella cartella play08 e diciassette riutilizzati.
+- Da MAPPA scegliere VICOLI E CORTILI per avviare uno degli otto tragitti. [Partenza guidata da Rosa’s](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?tour=rosa&build=e8ffd56). RIENTRA e RIPETI permettono di controllare l’uscita e il nuovo ingresso. A Cypress Court il fronte rimane integro lungo il percorso libero.
+- Verificati in Chromium locale con touch simulato i 26 livelli HD, l’avvio e il ritorno da Rosa’s, le dieci destinazioni in entrambi i sensi, la ripresa, i 90 tragitti fra settori e gli otto percorsi guidati in andata e ritorno. Restano da verificare su iPad la fluidità, il caricamento progressivo e la leggibilità dei cambi di sezione a Sound Avenue e nei passaggi stretti.
