@@ -64,3 +64,7 @@ Vittorio ha chiesto di ridurre al minimo i passaggi dell’interfaccia. [Prova p
 - In strada restano il borsone e la minimappa ridotti. Sulla mappa si tocca il settore per andarci a piedi. Il percorso appare sul display. Viste tecniche, tour e salti immediati rimangono nella LCD 01.
 - La porta di Big Sal’s apre la striscia di colori. Il Walkman cambia cassetta dai tasti e apre NTS esternamente. Blackbook e serranda usano gli stessi comandi di disegno. La pagina del Blackbook rimane in memoria per la sessione. Niente importazione di foto sulla serranda.
 - Verificati in Chrome avvio, mappa e scelta del colore alla porta con ripresa nel borsone. In simulazione controllati i dieci arrivi a piedi, il Blackbook, Annulla e la registrazione del disegno sulla serranda. Su iPad valutare gli ingombri, i comandi e la facilità di scoprire gli accessi. Integrazione in play08.html subordinata al via libera di Master Control.
+
+## 31/12/2026 · Walkman · Prossima build
+
+- [ ] Reintrodurre la schermata di selezione delle cassette del Walkman nella prossima build, come richiesto da Vittorio. [Riferimento LCD 01](https://fatlife-mott-haven-lcd01.chictoad4098.chatgpt.site/ui.html#cassette). La prova LCD 02 resta invariata.
