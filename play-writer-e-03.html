@@ -1,0 +1,1410 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>FAT LIFE · Writer E · Prova 03</title>
+<style>:root{--fl-system-font:Helvetica, "Helvetica Neue", Arial, sans-serif}button,select,input,textarea{font-family:var(--fl-system-font)}*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#100c1e;color:#ffe4ad;font:700 14px Helvetica, "Helvetica Neue", Arial, sans-serif;text-align:center}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}main{position:fixed;transform-origin:center}canvas{width:100%;height:100%;display:block;cursor:pointer}aside{position:fixed;top:76%;left:5%;width:90%;pointer-events:none;line-height:1.6}
+#screen1{position:relative;z-index:2;-webkit-touch-callout:none}
+#district05{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict;background:#1a1626}
+#streetHD,#buildings05{position:absolute;inset:0;pointer-events:none}
+#district05 .field{position:absolute;inset:0;pointer-events:none}
+#district05 [hidden]{display:none}
+#district05 .surface,#district05 .terrain,#district05 .lamp{display:block;position:absolute;max-width:none;pointer-events:none;transform:translateZ(0)}
+#aura05{position:absolute;pointer-events:none;transform:translateZ(0)}
+#district05 .lamp{background:radial-gradient(circle closest-side,rgb(255,165,68),rgba(255,176,64,0))}
+#buildings05,#streetHD{will-change:transform}
+#streetHD{z-index:1}
+#screen1{touch-action:none}
+#boot{position:fixed;inset:0;display:grid;place-content:center;background:#110f1b;color:#ffdda7;z-index:4;font:italic 950 clamp(50px,10vw,112px)/.93 Helvetica, "Helvetica Neue", Arial, sans-serif;letter-spacing:-.08em}
+#boot small{display:block;color:#ff9162;font:700 13px Helvetica, "Helvetica Neue", Arial, sans-serif;letter-spacing:.17em;margin-top:18px}
+</style>
+<main><canvas width="960" height="540" id="screen1"></canvas><div id="district05"><div id="buildings05"></div><canvas id="streetHD"></canvas></div></main>
+<style>
+#boot{background:#19161b;color:#ffb05f;letter-spacing:0;font:700 22px Helvetica,Arial,sans-serif;line-height:1.55}
+#boot[hidden],#tips[hidden]{display:none}
+#testUI{position:absolute;inset:0;pointer-events:none;z-index:6;container-type:inline-size;color:#ffefde}
+#testUI nav,#stats,#tips{position:absolute;display:flex;align-items:center;background:rgba(22,18,24,.94);border-radius:8px;overflow:hidden}
+#testUI nav{right:2%;top:3%;pointer-events:auto;gap:3px;padding:4px}
+#testUI button,#boot button{border:0;border-radius:5px;font-weight:700;color:inherit;background:transparent;min-height:44px;font-size:clamp(14px,1.55cqw,20px);padding:0 1.4cqw;cursor:pointer;min-width:52px;touch-action:manipulation}
+#testUI button[aria-pressed=true],#boot button{background:#ffb05f;color:#19161b}
+#testUI button:active{background:#fff2de;color:#19161b}
+
+#stats{left:2%;top:3%;align-items:start;flex-direction:column;padding:9px 15px;gap:4px;font-size:clamp(13px,1.45cqw,19px);font-variant-numeric:tabular-nums}
+#stats b{font-size:.77em;letter-spacing:.08em;color:#ffb05f}
+#tips{left:50%;bottom:4%;transform:translateX(-50%);white-space:nowrap;padding:12px 18px;font-size:clamp(12px,1.55cqw,20px)}
+</style>
+<div id="boot"><div id="progress">Writer E · Caricamento…</div><button hidden id="retry" onclick="location.reload()">Riprova</button></div>
+<div id="testUI" hidden>
+ <div id="stats"><b>WRITER E &nbsp; / &nbsp; TEST 03</b><span id="state">Fermo · SE</span></div>
+ <nav aria-label="Dettaglio del writer"><button data-look="0" aria-pressed="false">A · Originale</button><button data-look="1" aria-pressed="true">B · −12,5%</button><button data-look="2" aria-pressed="false">C · −25%</button><button id="home" aria-label="Torna da Big Sal">Big Sal’s ↺</button></nav>
+ <div id="tips">Confronta A, B e C · Trascina per guidare · Rilascia per fermarti</div>
+</div>
+<script>
+function trialError(err){
+ console.error(err)
+ document.getElementById('boot').hidden=false
+ document.getElementById('progress').textContent='Caricamento interrotto'
+ document.getElementById('retry').hidden=false
+}
+window.addEventListener('error',e=>{if(e.error)trialError(e.error)})
+</script>
+
+<aside hidden>Premi START e ruota il telefono<br>con il bordo superiore a sinistra.</aside>
+<script src="play08/art0.js"></script>
+<script src="play08/art1.js"></script>
+<script src="play08/art2.js"></script>
+<script src="play08/walls.js"></script>
+<script src="play08/bases.js"></script>
+<script src="modules/characters/static100/residents.js?v=084"></script>
+<script src="modules/props/v3/quartiere.js?v=084"></script>
+<script src="modules/props/v3/margini.js"></script>
+<script src="modules/props/v3/props.js?v=d48fd61"></script>
+<script>
+function load(src){let img=new Image;img.src=src;return img}
+const cv=document.getElementById('screen1'),g=cv.getContext('2d')
+let rotated=false,landscapePlay=false,displayNote='',noteEnds=0
+const stageEl=document.querySelector('main'),hint=document.querySelector('aside')
+let pointerRect=null;function fitScreen(){pointerRect=null;
+ const v=window.visualViewport,w=v?.width||innerWidth,h=v?.height||innerHeight
+ const style=getComputedStyle(document.body),pad=s=>parseFloat(style['padding'+s])||0
+ const width=w-pad('Left')-pad('Right'),height=h-pad('Top')-pad('Bottom')
+ const portrait=height>width
+ rotated=portrait&&landscapePlay
+ const scale=Math.min((rotated?height:width)/960,(rotated?width:height)/cv.height)
+ Object.assign(stageEl.style,{width:960*scale+'px',height:cv.height*scale+'px',left:(pad('Left')+width/2+(v?.offsetLeft||0))+'px',top:(pad('Top')+height/2+(v?.offsetTop||0))+'px',transform:'translate(-50%,-50%) rotate('+(rotated?90:0)+'deg)'})
+ hint.hidden=!portrait||landscapePlay
+}
+function refit(){fitScreen();requestAnimationFrame(fitScreen);setTimeout(fitScreen,260)}
+for(const ev of ['resize','orientationchange','pageshow'])window.addEventListener(ev,refit)
+for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,refit)
+window.visualViewport?.addEventListener('resize',fitScreen)
+window.visualViewport?.addEventListener('scroll',fitScreen)
+screen.orientation?.addEventListener?.('change',refit)
+const scene04=((hud)=>{
+ const cv=document.querySelector('#streetHD'),g=cv.getContext('2d',{alpha:true}),W=1920,H=1080
+ const atlas=load(fl08Art0[7])
+ const sprites=([fl08Art0[8],fl08Art1[0],fl08Art1[1],fl08Art1[2]]).map(load),sheets=[null,{"boxes":[[0,0,75,168],[256,0,56,168],[512,0,83,168],[768,0,80,168],[1024,0,61,168],[0,316,93,168],[256,316,69,168],[512,316,62,168],[768,316,141,168],[1024,316,81,168]],"src":fl08Art1[3]},{"boxes":[[0,0,91,168],[256,0,123,310],[512,0,70,168],[768,0,70,168],[1024,0,64,168],[0,316,62,168],[256,316,73,168],[512,316,72,168],[768,316,64,168],[1024,316,87,168]],"src":fl08Art1[4]},{"boxes":[[0,0,70,168],[256,0,65,168],[512,0,61,168],[768,0,72,168],[1024,0,69,168],[0,316,59,168],[256,316,78,168],[512,316,69,168],[768,316,80,168],[1024,316,68,168]],"src":fl08Art1[5]},{"boxes":[[0,0,66,168],[256,0,92,168],[512,0,65,168],[768,0,66,168],[1024,0,79,168],[0,316,69,168],[256,316,83,168],[512,316,69,168],[768,316,107,168],[1024,316,83,168]],"src":fl08Art1[6]},{"boxes":[[0,0,68,168],[256,0,92,168],[512,0,75,168],[768,0,63,168],[1024,0,57,168],[0,316,69,168],[256,316,62,168],[512,316,77,168],[768,316,83,168],[1024,316,93,168]],"src":fl08Art1[7]}]
+ for(const s of sheets.slice(1))s.image=load(s.src)
+ const sources=[atlas,...sprites,...sheets.slice(1).map(a=>a.image)]
+ const R=4,PX=22+R,PY=18+R,LX=56,LY=40,RX=76
+const review=Object.freeze({zoom:2,light:0}),h={x:4.5,y:1.5,dir:1,cycle:0,walking:false}
+ const clamp=n=>Math.max(0,Math.min(1,n)),scale=()=>4/3,screenScale=scale
+ const frames=[[[[188,51,141,312,258]],[[578,48,105,315,631]],[[914,39,159,324,968]],[[1282,59,145,303,1353]],[[1680,32,120,333,1743]]],[[[69,27,141,258,134],[329,26,116,262,391],[576,27,151,261,641],[838,26,112,262,896]],[[76,324,134,261,138],[346,324,92,262,393],[578,324,150,259,646],[848,324,91,261,903]],[[68,622,149,272,121],[326,620,145,275,376],[571,622,154,267,628],[834,622,145,273,886]],[[65,935,141,258,132],[329,935,122,264,385],[578,935,145,260,644],[836,935,123,262,896]],[[68,1232,137,279,142],[336,1230,113,279,393],[572,1232,158,279,656],[842,1230,120,281,911]]],[[[56,24,144,265,139],[332,24,117,267,385],[557,24,151,271,637],[837,24,117,265,893]],[[67,323,118,271,133],[337,323,97,267,383],[555,323,153,272,639],[853,323,85,271,892]],[[51,625,147,272,147],[302,626,146,268,394],[556,627,148,272,650],[811,627,143,268,901]],[[60,928,134,272,138],[320,929,120,265,386],[559,930,145,274,636],[823,931,123,264,892]],[[60,1229,136,288,126],[322,1229,111,284,374],[563,1231,141,288,630],[830,1231,110,280,884]]],[[[120,28,146,272,193],[441,28,131,274,508],[771,28,129,273,830]],[[140,321,105,272,193],[459,320,103,276,510],[778,321,104,273,826]],[[116,616,161,281,173],[433,614,156,286,489],[759,617,139,281,807]],[[120,915,133,272,188],[438,917,138,271,509],[762,918,128,269,820]],[[138,1208,128,300,203],[457,1208,112,302,515],[754,1210,122,298,815]]]]
+
+
+const cast=[
+ {name:'Big Sal',height:56,pivot:254,role:'Ferramenta',x:2.34,y:.54,travel:1.16,begin:2.08,end:3.26,back:12.48,finish:13.64,steps:2},
+ {name:'Denise',height:54,pivot:630,role:'Pattuglia',x:7.32,y:.52,travel:1.91,begin:1.42,end:3.00,back:11.05,finish:12.63,steps:3},
+ {name:'Rico',height:53,pivot:976,role:'Dischi',x:-.12,y:1.39,travel:2.18,begin:2.78,end:4.56,back:9.54,finish:11.25,steps:4},
+ {name:'Marta',height:51,pivot:1350,role:'Alimentari',x:6.42,y:1.48,travel:1.67,begin:4.3,end:6.0,back:8.43,finish:10.05,steps:3},
+ {name:'Leon',height:59,pivot:1721,role:'Basket',x:2.53,y:3.68,travel:3.33,begin:.62,end:3.14,back:5.72,finish:8.23,steps:5}
+];
+
+function layer(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c}
+
+const centers=[
+ [[254],[630],[976],[1350],[1721]],
+ [[133,386,640,894],[136,388,642,897],[124,378,631,886],[130,384,642,895],[132,383,638,893]],
+ [[141,390,643,895],[135,385,637,893],[144,394,649,897],[138,386,640,894],[142,395,646,900]],
+ [[193,505,833],[192,508,829],[183,493,817],[188,505,825],[189,498,825]]
+];
+function npcSprite(g,id,side,col,x,y,k=4,base=true){
+ const a=cast[id],[l,t,w,b]=frames[side][id][col],im=sprites[side];
+ const walking=side===1||side===2, pass=walking&&col%2, body=(a.height+(id===2?2:0))*k;
+ const height=Math.round(body+(walking? (pass?0:-.7)*k:0));
+ const s=height/b, left=Math.round(x+(l-centers[side][id][col])*s);
+ const foot=Math.round(y+k*(walking?(pass?1.05:1.22):1.24));
+ if(base)shadow(g,x,y,k,id===0?1.14:.95)
+ g.drawImage(im,l-2,t-2,w+4,b+4,left-Math.round(2*s),foot-height-Math.round(2*s),Math.round((w+4)*s),Math.round((b+4)*s));
+}
+function shadow(g,x,y,k,m=1){
+ g.save();g.translate(x,y);
+ for(let [a,b,w,v,alpha] of [[-2,-.4,12.4,3.8,.22],[-.3,0,9.3,2.4,.31],[0,0,6.1,1.35,.20]]){
+   g.fillStyle='rgba(20,12,34,'+alpha+')';g.beginPath();g.ellipse(a*k,b*k,w*k*m,v*k,-.125,0,Math.PI*2);g.fill()
+ }g.restore()
+}
+
+const patrolY = x => .54 + .965 * Math.exp(-((x - 1.67) ** 2) / .75)
+const patrol = Array.from({length: 57}, (_, i) => {
+  const x = i / 8 - 2.5
+  return [x, patrolY(x)]
+})
+patrol.push([11.6, patrolY(11.6)])
+
+const encounters = {
+  Hardware: {
+    'Big Sal': [[1.74,.48]], Frank: [[6.72,1.54]],
+    Denise: patrol,
+    Hector: [[10.32,-3.6]], Ana: [[14.8,.53]], Sam: [[-.9,-6.2]]
+  },
+  Grocery: {
+    Rivera: [[13.4,.58]], Rosa: [[8.33,.53]], Andy: [[6.92,-3.65]],
+    Marta: [[17.1,1.62],[.25,1.62]], Lou: [[18.55,-4.4]]
+  },
+  Corte: {
+    Eddie: [[7.84,-5.27]], Alma: [[10.85,-3.65]], Edna: [[-.7,-1.7]],
+    Dora: [[16.7,-8],[16.7,-.45]], Brooks: [[-.55,1.2],[15.4,1.2]]
+  },
+  Basket: {
+    Leon: [[6.85,-6.4]], Dre: [[10.25,-8.25]], Dee: [[14.9,-1.2],[14.9,-4.6]]
+  },
+  Playground: {
+    Ben: [[3.5,-1.05]], Mae: [[5.15,-.84]], Nell: [[10.7,-9.15]],
+    Kim: [[10.75,-4.25]], Joey: [[.55,1.3],[15.5,1.3]], Skip: [[8.45,-3.65]]
+  },
+  Lavanderia: {
+    Gloria: [[10.8,-7.2],[10.8,1.44],[2.6,1.44]], Ruth: [[5.08,.5]],
+    Flo: [[8.44,.55]], Jean: [[16.85,1.56]]
+  },
+  Dischi: {
+    Keisha: [[6.35,.47]], Cal: [[9.75,-12.1]], Otis: [[11.55,.47]],
+    Rico: [[-.85,1.69],[13.2,1.69]], Flash: [[-1.25,-8.32]],
+    Lola: [[15.8,.42]], Ray: [[17.92,1.48]], Kelly: [[-.75,-4]], Sol: [[1.75,.52]]
+  },
+  Officina: {
+    Luis: [[5.57,-6.35]], Tom: [[10.76,-4.66],[12.72,-4.66]], Lee: [[9.25,-3.27]]
+  },
+  Scuola: {
+    Inez: [[6.3,-6.1]], Pepe: [[9.72,-.55]], Milly: [[11.86,-5.65]],
+    Max: [[12.15,-3.14],[15.9,-3.14]]
+  },
+  Magazzini: {
+    Nico: [[6.82,.64]], Walt: [[17.65,1.42],[9.39,1.42],[9.39,-4.31]],
+    June: [[12.64,-3.6]], Vic: [[11.15,-6.68]], Ortiz: [[14,-2.14]]
+  }
+}
+
+
+const roster=`
+Big Sal|Hardware|Controlla la vetrina|56|b34439|plaid
+Denise|Hardware|Pattuglia a piedi|54|304669|police
+Rico|Dischi|Porta il boombox|53|328863|radio
+Marta|Grocery|Torna con la spesa|51|955d98|bag
+Leon|Basket|Palleggia|59|edaa36|ball
+Eddie|Corte|Riposa sui gradini|50|926044|flat
+Luis|Officina|Pulisce le mani|55|377074|work
+Keisha|Dischi|Aspetta gli amici|54|517bbc|curl
+Joey|Playground|Spinge la BMX|43|e7ad42|cap
+Nico|Magazzini|Sistema la tracolla|54|784f98|hood
+Gloria|Lavanderia|Porta il bucato|52|cc785a|bag
+Frank|Hardware|Legge il quotidiano|57|847b67|flat
+Rosa|Grocery|Cerca le chiavi|50|8e344b|curl
+Walt|Magazzini|Va al turno|58|607349|cap
+Inez|Scuola|Aspetta al cancello|53|cf9074|long
+Cal|Dischi|Sfoglia un disco|55|43536d|curl
+Dora|Corte|Passeggia lentamente|49|829296|long
+Andy|Grocery|Porta il pranzo|53|c8964e|bag
+Jean|Lavanderia|Attraversa la strada|57|438f92|long
+Alma|Corte|Annaffia i vasi|51|b2657a|curl
+Hector|Hardware|Si appoggia al muro|58|396b89|cap
+Ruth|Lavanderia|Piega una camicia|52|ad945b|long
+Ben|Playground|Gioca a dama|50|795453|flat
+Milly|Scuola|Parla con i vicini|55|9b739f|curl
+Nell|Playground|Osserva le altalene|52|c4743e|long
+Flash|Dischi|Prova un passo|54|b74b50|cap
+Dre|Basket|Tiene il ritmo|56|335690|radio
+Lola|Dischi|Scambia cassette|51|be537c|curl
+Skip|Playground|Porta lo skate|49|679345|hood
+June|Magazzini|Disegna sul taccuino|53|466381|long
+Ray|Dischi|Ascolta il Walkman|55|a27343|hood
+Rivera|Grocery|Ordina le cassette|55|539175|plaid
+Flo|Lavanderia|Conta gli spiccioli|53|7f9dc2|curl
+Otis|Dischi|Espone gli LP|58|8d475f|flat
+Pepe|Scuola|Vende frutta|54|c7884b|cap
+Ana|Hardware|Spazza la soglia|51|578588|work
+Vic|Magazzini|Sposta pacchi|59|866745|bag
+Edna|Corte|Distribuisce la posta|54|6387a7|cap
+Tom|Officina|Scarica pneumatici|56|556a87|work
+Sam|Hardware|Raccoglie i rifiuti|57|63835b|work
+Dee|Basket|Aspetta il passaggio|57|b74c3c|ball
+Kim|Playground|Salta la corda|41|cb758a|long
+Max|Scuola|Rimbalza la palla|45|419080|ball
+Brooks|Corte|Giro di pattuglia|58|2e4262|police
+Kelly|Dischi|Parla alla radio|55|36496e|police
+Ortiz|Magazzini|Ispeziona il cancello|56|293e59|police
+Lee|Officina|Osserva in borghese|54|887868|flat
+Sol|Dischi|Suona la tromba|56|895644|flat
+Mae|Playground|Organizza gli scacchi|50|945470|curl
+Lou|Grocery|Raccoglie lattine|55|737548|bag
+`.trim().split('\n').map((s,i)=>{let [name,block,action,h,color,type]=s.split('|');return {id:i+1,name,block,action,h:+h,color:'#'+color,type}})
+const names=['S','SO','O','NO','N','NE','E','SE'], ink='#211c30'
+function sprite(n,d,f){
+let a=document.createElement('canvas');a.width=40;a.height=64
+let c=a.getContext('2d'),{id:i,h,color:t,type:k}=n,x=[0,-1,-1,-1,0,1,1,1][d],y=[1,1,0,-1,-1,-1,0,1][d],skin=['#c37c4a','#efae74','#81432f','#d69257','#b36742','#864631'][i%6],pants=k=='police'||k=='work'?t:k=='ball'?'#d5882d':['#3b465b','#52668a','#4d5940','#594456'][i%4],w=(i==1?9:h<47?6:7+i%2)-(!y?2:0),p=[0,1,0,-1,0][f],top=62-h+Math.abs(p),hip=62-Math.round(h*.46),s=top+10
+function r(x,y,w,h,col){c.fillStyle=col;c.fillRect(20+Math.round(x),Math.round(y),w,h)}
+function box(x,y,w,h,col){r(x,y,w,h,ink);r(x+1,y+1,w-2,h-2,col);r(x+1,y+1,1,h-2,'#ffffff33');r(x+w-2,y+2,1,h-3,'#15132655')}
+function limb(x,y,u,v,col,size){for(let j=y;j<=v;j++)r(x+(u-x)*(j-y)/(v-y)-Math.floor(size/2),j,size,1,col)}
+for(let l of [-1,1]){
+let u=l*(y?3:1),v=u+l*p*x*5,b=59+2*l*p*y-Math.abs(p*y)-(f==2&&l==1||f==4&&l==-1?3:0)
+limb(u,hip-2,v,b,ink,7);limb(u,hip,v,b-1,pants,5);limb(u-1,hip,v-1,b-2,'#ffffff22',1);box(v-4+x*2,b-1,8,4,k=='police'?ink:'#d9c6a9')}
+box(-w,s,2*w,hip-s+3,t);r(-w+1,hip,2*w-2,2,ink)
+if(k=='plaid'){for(let j=s+3;j<hip;j+=4)r(-w+1,j,2*w-2,1,'#482337');for(let j=-6;j<=6;j+=4)r(j,s+1,1,hip-s-1,'#482337')}
+if(y>0)r(x*3,s+1,1,hip-s-1,'#ecd4a7')
+if(k=='police')r(x*3+1,s+4,2,3,'#ffc251')
+for(let l of [-1,1]){
+if(!y&&l==-x)continue
+let u=l*(y?w-1:0),v=u-l*p*x*5,b=hip+2-l*p*y
+limb(u,s+3,v,b,ink,6);limb(u,s+3,v,b-2,t,4);box(v-2,b-2,5,5,skin)}
+if(y<0)r(-w+1,s+3,w*2-2,2,"#20163155");let hair=i==6?'#99908a':'#382530'
+box(-5,top,10,11,hair)
+if(y>=0){r(-3+x*2,top+3,6,6,skin);r(x*5,top+6,1,2,skin);r(x*2+1,top+5,1,1,ink);r(x*2-2,top+5,1,1,ink);if(i==1)r(-2+x*2,top+7,5,1,ink)}
+if(['cap','police','flat','radio'].includes(k)){box(-5,top,10,4,k=='flat'?'#976c49':t);r(-5+x*3,top+3,10,1,ink)}
+if(k=='curl'||k=='long'||k=='hood'){let m=k=='hood'?t:hair;r(-5,top,10,3,m);r(-6,top+2,3,10,m);r(3,top+2,3,10,m);if(y<0)r(-4,top+3,8,9,m)}
+if(k=='ball')box(5,hip-6,10,10,'#da682c')
+if(k=='bag')box(-15,hip-7,10,14,'#bf8752')
+if(k=='radio'){box(-17,s-8,15,9,'#757686');for(let j of [-15,-8])box(j,s-6,5,5,ink)}
+return a}
+
+ const blocks=[
+['Hardware',2,1,'Big Sal’s Hardware','Soglia centrale arretrata tra due vetrine. Vernici a sinistra, utensili a destra. Il passaggio laterale porta al deposito.',[[0,9,9,5,2,"BIG SAL’S HARDWARE"],[12,0,6,6,1,'SUPPLY'],[12,10,6,4,1,'KEYS']]],
+['Grocery',1,1,'Rivera Grocery','Bottega d’angolo con cassette sotto la tenda verde. Il retro della panetteria affaccia sullo scarico merci.',[[0,0,6,8,2,'BAKERY'],[8,0,10,14,3,'RIVERA GROCERY']]],
+['Corte',0,1,'Cypress Court','Due corpi a L riparano la corte condominiale. Gradinate, aiuole in muratura e panche lasciano libero il centro.',[[0,0,6,14,4],[6,0,12,5,3]]],
+['Basket',0,0,'Handball & Hoops','Campo a due canestri su asfalto verde consumato. Un muro cieco sul fondo separa il campo dalla fascia di servizio.',[[0,0,16,1,1]]],
+['Playground',1,0,'Willow Playground','Lo scivolo, le altalene e la sabbiera occupano tre zone distinte. La piccola sede del parco chiude il lato nord.',[[0,0,6,5,1,'PARK']]],
+['Lavanderia',2,0,'Coin Laundry','Fila bassa di vetrine con lavanderia e sartoria. Il vicolo tra le due attività raggiunge il cortile tecnico.',[[0,7,10,7,1,'COIN LAUNDRY'],[12,4,6,10,2,'TAILOR'],[0,0,5,3,1]]],
+['Dischi',3,0,'Sound Avenue','Fronte compatto su tre lotti stretti. Negozio di dischi tra barbiere e pizzeria, con appartamenti sopra le botteghe.',[[0,0,5,14,2,'BARBER'],[5,3,8,11,3,'RECORDS'],[13,1,5,13,2,'PIZZA']]],
+['Officina',3,1,'Ramos Auto','Officina arretrata con due serrande, piazzale di lavoro e pile di pneumatici lungo il muro laterale.',[[0,0,13,7,1,'RAMOS AUTO'],[16,0,2,12,1]]],
+['Scuola',4,0,'Public School','Edificio in mattoni a quattro piani, ingresso a gradoni e cortile con campana tracciata sul cemento.',[[0,0,14,6,4,'PUBLIC SCHOOL'],[0,6,5,8,2]]],
+['Magazzini',4,1,'Freight Yard','Due capannoni sfalsati con portoni a rullo e banchina. La campata della ferrovia segna il margine est.',[[0,0,10,6,2,'STORAGE'],[0,9,8,5,1,'FREIGHT']]]
+]
+
+
+ const base=[0,0], camera=()=>[scale(),0,0,scale(),960-base[0]*scale(),704-base[1]*scale()]
+ function screen(x,y){
+  const [m,,,,tx,ty]=camera(),[u,v]=project(x,y)
+  return [Math.round(tx+m*u),Math.round(ty+m*v)]
+ }
+ function resident(c,id,x,y,height){
+   const sheet=sheets[Math.ceil(id/10)],[i,j,w,b]=sheet.boxes[(id-1)%10],width=Math.round(height*w/b)
+   c.drawImage(sheet.image,i,j,w,b,Math.round(x-width/2),Math.round(y-height),width,Math.round(height))
+ }
+ const titles=["Big Sal’s","Rivera Grocery","Cypress Court","Handball & Hoops","Willow Park","Rosa’s Laundry","Sound Avenue","Ramos Auto","Public School","Freight Yard"]
+// V2 bends 4 cells and V4 bends 3. The extra 2 cells east of Ramos
+// join the yard, so both outer edges end flush with the school.
+const sites=blocks.map(([key,col,row],i)=>({key,i,x:[0,-26,-52,-52,-26,4,25,26,51,54][i],y:PY*(row-1)}))
+const lots=[[-52,-22,22],[-26,-22,26],[4,-22,43],[51,-22,25],[-52,0,22],[-26,0,22],[0,0,22],[26,0,24],[54,0,22]].map(([x,y,w])=>({x,y,w}))
+const shifts={'0-2':[-1,-2],'5-2':[9,0]}
+const stops=[[4.5,1.5],[13.2,1.64],[10.1,-5.24],[9.1,-6.25],[8.65,-4.24],[4.42,1.54],[9,1.38],[7.38,-5.74],[8,-5.5],[4.24,1.4]].map(([x,y],i)=>[sites[i].x+x,sites[i].y+y])
+const solids=[],pieces=[],people=[]
+// Keep the cast and the static poses independent. Only the original 50
+// advance in tickPeople. All 150 share the painter's order and shadows.
+const residents=[],actors=[]
+const residentAtlas=load('modules/characters/static100/residents.webp')
+function placeResidents(){
+ for(const {i,x:ox,y:oy} of sites){
+  for(const [id,lx,ly,u,v,w,h,px,py,radius] of flResidents[i]){
+   const x=ox+lx,y=oy+ly,r=radius/100
+   residents.push({id,x,y,flip:mirroredPoses.has(id),still:{u,v,w,h,px,py}})
+   solids.push([x-r,y-r,x+r,y+r])
+   // The folding tables are already in the same sprite as the player
+   // on the right. Reserve their ground without drawing a second table.
+   if(id==='S082'||id==='S085'){
+    const a=id==='S082'?.34:.27
+    solids.push([x-a-.36,y+a-.36,x-a+.36,y+a+.36])
+   }
+  }
+ }
+ actors.push(...people,...residents)
+}
+let path=[],task='',hd=true,elapsed=0,walkTo='',currentBag=null,started=0,active=false,controls=[],wide=false,quick=true,debugGrid=false
+const lotFor=(x,y)=>sites.reduce((best,a)=>{
+ const distance=b=>Math.max(0,Math.abs(x-b.x-9)-9)**2+Math.max(0,Math.abs(y-b.y+7)-7)**2
+ return distance(a)<distance(best)?a:best
+})
+const closest=()=>lotFor(h.x,h.y)||sites[0]
+const nearSal=()=>h.x>-.5&&h.x<12&&h.y<4&&h.y>-11&&h.y>=-10.9
+const currentName=()=>nearSal()&&h.y<0?(h.y< -5.05?'CORTILE':'VICOLO'):titles[closest().i].toUpperCase()
+function curb(x,y){
+ let dist=1
+ for(const a of lots)dist=Math.min(dist,Math.max(a.x-2-x,x-a.x-a.w+2,a.y-16-y,y-a.y-2))
+ return 12*clamp(dist*5+.5)
+}
+function project(x,y){return [96*(x-y),48*(x+y)+curb(x,y)]}
+const wall=(a,x,y,w,d)=>solids.push([a.x+x-.255,a.y+y-.255,a.x+x+w+.255,a.y+y+d+.255])
+// These furnishings are already painted into transparent scenery. Keep the
+// unpadded dimensions for depth. Only navigation needs the writer's radius.
+const fixtures=[]
+function fixture(a,x,y,w,d,rise){
+ wall(a,x,y,w,d)
+ const X=a.x+x,Y=a.y+y
+ fixtures.push({site:a.i,X,Y,w,d,rise,u:128*(X-Y),v:64*(X+Y)})
+}
+function piece(a,p,x,y,w,d,z=1,pad=125){
+ const X=a.x+x,Y=a.y+y
+ pieces.push({i:a.i,p,X,Y,w,d,z,ox:96*(a.x-a.y),oy:48*(a.x+a.y),
+ l:96*(x-y-d)-pad,r:96*(x+w-y)+pad,t:48*(x+y)-z-pad,b:48*(x+y+w+d)+pad,depth:X+Y+(w+d)/2,cut:0})
+}
+function initWorld(){
+ for(let a of sites){
+  const i=a.i
+  blocks[i][5].forEach(([x,y,w,d,f],p)=>{
+   const [dx,dy]=shifts[i+'-'+p]||[0,0]
+   a={...sites[i],x:sites[i].x+dx,y:sites[i].y+dy}
+   wall(a,x,y-14,w,d)
+   if(i===3||i===4)return
+   if(i===7&&p===0)piece(a,p,0,-14,18,14,380)
+   else if(i===8&&p===0)piece(a,p,0,-14,18,14,1040)
+   else piece(a,p,x,y-14,w,d,240*f+80,i===9?240:150)
+  })
+  a=sites[i];if(i===0){wall(a,0,-13,12,2.1);piece(a,3,0,-13,12,13,326);wall(a,0,.01,3.8,.14);wall(a,5.1,.01,3.8,.14)}
+  if(i===1){wall(a,8,0,4,.21);wall(a,13.7,0,4.3,.21)}
+  if(i===2){
+   piece(a,-1,7,-8,10,7,390,185)
+   for(let [x,y] of [[14.5,-6.27],[8.51,-2.43]])fixture(a,x-.85,y-.85,1.7,1.7,74)
+   for(let [x,y] of [[10.62,-6.88],[13,-1.77]])fixture(a,x,y,1.84,.49,128)
+   wall(a,6,-7.9,.9,2.1);wall(a,2,0,2,.63);wall(a,11,-9,2,.63)
+  }
+  if(i===3||i===4){
+   let n=i===3?13:7,m=Math.floor(n/2)
+   piece(a,0,0,-14,18,14,370,170);piece(a,9,0,0,n,.1,142,24)
+   wall(a,0,0,m,.06);wall(a,m+1,0,n-m-1,.06)
+   if(i===3){for(let x of [2,16])wall(a,x-.12,-6.6,.24,.22)}
+   else {
+    fixture(a,7.96,-12,5.08,2,235)
+    fixture(a,5,-6.62,4.44,1,215)
+    fixture(a,11,-6,5,4,36)
+    fixture(a,1.1,-3.9,1.72,1.72,74)
+    fixture(a,14.56,-12.52,1.72,1.72,74)
+    fixture(a,3.32,-1.8,1.87,.5,128)
+   }
+  }
+  if(i===7)wall(a,13.3,-6.86,.8,3.8)
+  if(i===8){
+   wall(a,5.97,-8,3.78,1.25)
+   fixture(a,14.87,-11.72,1.72,1.72,74)
+   fixture(a,7.18,-1.98,1.85,.49,128)
+  }
+  if(i===9){
+   wall(a,0,-8,10,2.14);piece(a,2,13.9,-17,3.2,20,500,40)
+   for(let x of [14.2,16.35])for(let y of [-14,-8,-2])wall(a,x,y,.68,.59)
+  }
+ }
+ pieces.sort((a,b)=>a.depth-b.depth)
+ const fix={Nell:[[9.85,-9.12]],Kim:[[10.37,-4.25]],Ben:[[3.14,-.64]],Mae:[[5.45,-.66]],Skip:[[8.45,-3.65]],Inez:[[6.3,-5.99]],Ortiz:[[13,-2.14]],Cal:[[9.75,-15.1]],Sam:[[-.9,-6.2]],'Big Sal':[[1.74,.43]],
+ // Step around Sal between the display and the rubbish at the curb.
+ Denise:[[-1.55,.59],[.88,.59],[1.24,1.03],[2.25,1.03],[2.66,.59],[10.95,.59]]}
+ for(const n of roster){
+   const a=sites.find(b=>b.key===n.block)
+   const way=(fix[n.name]||encounters[n.block][n.name]).map(([x,y])=>[a.x+x,a.y+y])
+   if(n.name==='Ana')for(const pt of way){pt[0]-=1;pt[1]-=2}
+   const [x,y]=way[0]
+   const flip=way.length===1&&mirroredPoses.has(n.name)
+   people.push({...n,x,y,way,flip,idx:0,step:1,cycle:0,walk:false,wait:n.id%5*.44})
+ }
+ for(const n of people)if(n.way.length===1)solids.push([n.x-.39,n.y-.39,n.x+.39,n.y+.39])
+ initTiles()
+}
+function tickPeople(dt){
+ for(const n of people){
+  n.walk=false
+  if(n.way.length<2||(n.wait-=dt)>0)continue
+  let [u,v]=n.way[n.idx+n.step],dx=u-n.x,dy=v-n.y,dist=Math.hypot(dx,dy),k=Math.min(1,dt*(1.1+.125*(n.id%4))/(dist||1))
+  const x=n.x+dx*k,y=n.y+dy*k
+  if(!valid(x,y)||(x-h.x)**2+(y-h.y)**2<.64**2||people.some(q=>q!==n&&(q.x-x)**2+(q.y-y)**2<.58**2)){
+   n.wait=.68
+   if(n.way.length===2){n.idx=1-n.idx;n.step*=-1}
+   continue
+  }
+  n.x=x;n.y=y;n.walk=true;n.cycle+=dist*k*3.4;n.dir=(Math.round(Math.atan2(dy-dx,dx+dy)*4/Math.PI)+8)%8;n.right=dx>dy
+  if(k===1){n.idx+=n.step;if(!n.idx||n.idx===n.way.length-1){n.step*=-1;n.wait=3+n.id%6}}
+ }
+}
+function valid(x,y){
+ if(x< -LX+.2||x>RX-.2||y< -LY+.2||y>2+R/2-.2)return false
+ for(let r of solids)if(x>r[0]&&x<r[2]&&y>r[1]&&y<r[3])return false
+ return true
+}
+function clear(p,q){
+ if(!valid(...q))return false
+ const [x,y]=p,dx=q[0]-x,dy=q[1]-y
+ const u=Math.min(x,q[0]),v=Math.max(x,q[0]),w=Math.min(y,q[1]),z=Math.max(y,q[1])
+ for(const r of solids){
+   if(v<=r[0]||u>=r[2]||z<=r[1]||w>=r[3])continue
+   if(dx===0||dy===0)return false
+   const x1=(r[0]-x)/dx,x2=(r[2]-x)/dx,y1=(r[1]-y)/dy,y2=(r[3]-y)/dy
+   if(Math.max(Math.min(x1,x2),Math.min(y1,y2))<Math.min(Math.max(x1,x2),Math.max(y1,y2))+1e-10)return false
+ }
+ return true
+}
+// Fixed half-cell lattice, padded with a blocked border. Reuse the queue and
+// predecessors for every destination. Only the exact feet and final straights
+// need a full segment test against all of the buildings.
+const navW=2*(LX+RX)+1,navH=2*(LY+2+R/2)+1,navN=navW*navH
+const blocked=new Uint8Array(navN),fromCell=new Int32Array(navN),pending=new Int32Array(navN)
+function prepareStreets(){
+ blocked.fill(1)
+ for(let row=1;row<navH-1;row++)blocked.fill(0,row*navW+1,(row+1)*navW-1)
+ for(const [x,y,a,b] of solids){
+  const minX=Math.max(1,Math.floor(2*(x+LX))+1),maxX=Math.min(navW-2,Math.ceil(2*(a+LX))-1)
+  if(minX>maxX)continue
+  for(let j=Math.max(1,Math.floor(2*(y+LY))+1);j<Math.min(navH-1,Math.ceil(2*(b+LY)));j++)
+   blocked.fill(1,j*navW+minX,j*navW+maxX+1)
+ }
+}
+function cellPoint(i){return [(i%navW)*.5-LX,Math.floor(i/navW)*.5-LY]}
+function route(x,y,action=''){
+ if(wide)center()
+ if(action!=='tour08')trial08=null
+ const begin=[h.x,h.y],end=[x,y]
+ task=action;path=[];active=true;wide=false;walkTo=''
+ if(clear(begin,end)){path=[end];return}
+ fromCell.fill(-1)
+ let count=0,chosen=-1,score=Infinity,reached=false
+ const col=Math.round((h.x+LX)*2),row=Math.round((h.y+LY)*2)
+ const possible=valid(x,y)
+ for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){
+  const i=(row+dy)*navW+col+dx
+  if(blocked[i]||!clear(begin,cellPoint(i)))continue
+  pending[count++]=i;fromCell[i]=0
+ }
+ const offsets=[-1,1,-navW,navW,-navW-1,-navW+1,navW-1,navW+1]
+ for(let j=0;j<count;j++){
+  const i=pending[j],dx=i%navW-(x+LX)*2,dy=Math.floor(i/navW)-(y+LY)*2
+  const d=dx*dx+dy*dy
+  if(d<score){score=d;chosen=i}
+  if(possible&&d<2.63&&clear(cellPoint(i),end)){chosen=i;reached=true;break}
+  if(!possible&&score<1.01)break
+  for(let k=0;k<8;k++){
+   const n=i+offsets[k]
+   if(blocked[n]||fromCell[n]!==-1)continue
+   if(k>=4&&(blocked[i+((k&1)?1:-1)]||blocked[i+(k<6?-navW:navW)]))continue
+   pending[count++]=n;fromCell[n]=i
+  }
+ }
+ if(chosen<0||(!reached&&score>=4*((h.x-x)**2+(h.y-y)**2))){task='';return}
+ const list=reached?[end]:[]
+ for(let i=chosen;i>0;i=fromCell[i])list.push(cellPoint(i))
+ let p=begin
+ while(list.length){
+  let j=0
+  while(j<list.length-1&&!clear(p,list[j]))j++
+  if(!clear(p,list[j])){path=[];task='';return}
+  path.push(p=list[j]);list.length=j
+ }
+ if(!path.length||!reached)task=''
+}
+function center(){[base[0],base[1]]=project(h.x,h.y)}
+const actorScale=48/54
+function start(){
+ initWorld()
+ for(const o of pieces){
+  const a=o.layer=wallData.find(a=>a.i===o.i&&a.p===o.p)
+  if(!a)throw Error('Missing layer '+o.i+' / '+o.p)
+  o.depthIndex=pieces.indexOf(o)+1
+  o.l=a.x;o.r=a.x+a.w;o.t=a.y;o.b=a.y+a.h
+ }
+ for(const f of fixtures)f.piece=pieces.find(o=>o.i===f.site&&o.p===(f.site===2?-1:0))
+ placeResidents();piazze.init();dressing.init();prepareStreets()
+resetWriter()
+}
+ let pavement,road,curbstone
+function initTiles(){
+ const texture=(i,w)=>{
+  let c=layer(w,w),ctx=c.getContext('2d')
+  ctx.drawImage(atlas,2+i%2*627,2+Math.floor(i/2)*627,622,622,0,0,w,w)
+  return g.createPattern(c,'repeat')
+ }
+ pavement=texture(0,480);road=texture(1,472);curbstone=texture(2,212)
+}
+function ground(g){
+ g.save();g.translate(0,12);g.transform(96,48,-96,48,0,0)
+ g.save();g.scale(1/96,1/96);g.fillStyle=road;g.fillRect(-12000,-9800,24000,17000);g.restore()
+ roadDetails(g)
+ g.restore()
+ for(const a of lots){
+  let x=96*(a.x-a.y),y=48*(a.x+a.y),w=96*a.w
+  g.save();g.translate(x,y)
+  g.save();g.transform(1,.5,0,1,-384,0);g.fillStyle=curbstone;g.fillRect(0,0,w,13);g.restore()
+  g.save();g.transform(1,-.5,0,1,w-384,w/2);g.fillStyle=curbstone;g.fillRect(0,0,1728,13);g.restore()
+  g.transform(1,.5,-1,.5,0,0)
+  g.fillStyle=pavement;g.fillRect(-192,-1536,w,1728)
+  for(let [c,l,b] of [['#74534d77',177,14],['#ffcd968a',177,2]]){
+   g.fillStyle=c;g.fillRect(-192,l,w,b);g.fillRect(w-384+l,-1536,b,1728)
+  }
+  g.fillStyle='#32283686'
+  for(let i=0;i<a.w;i++)g.fillRect(-192+i*96,177,1.9,15)
+  for(let i=0;i<18;i++)g.fillRect(w-207,-1536+i*96,15,1.9)
+  g.restore()
+ }
+}
+// Fixed world coordinates. Pan retained terrain tiles and facades together.
+// The local cutaway reuses these layers without changing facade opacity.
+const scenery=document.getElementById('buildings05'),viewport=document.getElementById('district05')
+const portable=navigator.maxTouchPoints>0
+const density=1
+cv.width=W*density;cv.height=H*density
+let savedKey='',revision=1,nightFactor=0,lightKey='',lightTime=-1,draws=0,ready=0,serial=0
+let selected=[],queue=[],loading=null,nextLayerAt=0,txWas=null,tyWas=null
+let left,top,right,bottom,prevX,prevY,lastDetailX=Infinity,lastDetailY=Infinity,detailDirty=true
+const maxPixels=portable?16400000:22100000
+const wallData=fl08Walls
+for(const layer of wallData)layer.low=load(layer.low)
+const wallImages=wallData.map(v=>v.low)
+const xy=(node,x,y,w,b)=>{
+ const t=node.style
+ t.left=(x*100/W)+'%';t.top=(y*100/H)+'%';t.width=(w*100/W)+'%';t.height=(b*100/H)+'%'
+}
+function plane(parent,before){
+ const node=document.createElement('div')
+ node.className='field'
+ parent.insertBefore(node,before||null)
+ return node
+}
+const floor05=plane(scenery),walls05=plane(scenery)
+const tint05=plane(viewport,cv),glow05=plane(viewport,cv)
+function show(node,yes){if(node.hidden===yes)node.hidden=!yes}
+function moveLayer(node,x,y){
+ node.style.transform='translate3d('+(x*100/W)+'%,'+(y*100/H)+'%,0)'
+}
+const lamps=[[-292,-288,390],[138,-32,335],[431,84,310],[678,218,360],[175,135,305],[643,398,315]].map(([x,y,r])=>{
+ const node=document.createElement('div');node.className='lamp';glow05.append(node)
+ return {x,y,r,node}
+})
+function updateLight(){
+ if(lightKey===0)return
+ const hour=18.5
+ const f=clamp((Math.abs(hour-12.5)-4.5)/3),a=1-(1-.47*f)*(1-.19*f),b=.09*Math.sin(f*Math.PI),k=a*(1-b)+b
+ nightFactor=f;lightKey=review.light;lightTime=time
+ const mix=(l,r)=>Math.round((l*a*(1-b)+r*b)/(k||1))
+ tint05.style.background='rgba('+[mix(20,255),mix(21,123),mix(64,46),k].join(',')+')'
+ glow05.style.opacity=f*.39
+}
+function invalidate(){
+ revision++;lightKey='';savedKey='';detailDirty=true
+}
+const tw=640,th=540,edge=4,terrain=[],occupied=new Map()
+let originX=0,originY=0,markers=[]
+// Road dashes are stationary. Cull them before asking the canvas to draw them.
+function roadDetails(q){
+ if(!markers.length){
+  const put=(x,y,w,d)=>markers.push({x,y,w,d,u:96*(x-y),v:48*(x+y)})
+  for(const [x,lo,hi] of [[-56,-60,26],[-30,-60,26],[0,-60,-18],[47,-60,-18],[-4,-18,26],[22,-18,26],[50,-18,26],[76,-60,26]]){
+    for(let y=lo;y+1.26<hi;y+=2.6){
+      if([-40,-18,4].some(c=>y<c+2&&y+1.26>c-2))continue
+      put(x-.034,y,.068,1.26)
+    }
+  }
+  for(const y of [-40,-18,4])for(let x=-83;x<96;x+=2.6){
+    const crosses=y===-40?[-56,-30,0,47,76]:y===4?[-56,-30,-4,22,50,76]:[-56,-30,-4,0,22,47,50,76]
+    if(!crosses.some(c=>x<c+2&&x+1.26>c-2))put(x,y-.034,1.26,.068)
+  }
+ }
+ q.fillStyle='#f0c77e9c'
+ for(const m of markers)if(m.u+125>=left&&m.u-125<=right&&m.v+84>=top&&m.v<=bottom)q.fillRect(m.x,m.y,m.w,m.d)
+ q.fillStyle='#eedeb27a'
+ const stripes=(x,y,vertical)=>{
+   for(let j=0;j<6;j++){
+     let offset=.22+j*.65
+     if(vertical)q.fillRect(x,y+offset,1.34,.31)
+     else q.fillRect(x+offset,y,.31,1.34)
+   }
+ }
+ for(const {x,y,w} of lots){
+    stripes(x-1.6,y+2,true)
+    stripes(x+w-2,y+.3,false)
+ }
+ stripes(21.3,-20,true)
+
+}
+function drawTile(x,y,id,s){
+ let t=terrain.find(t=>t.id===null)
+ if(!t){
+  const node=layer((tw+2*edge)*density,(th+2*edge)*density)
+  node.className='terrain'
+  t={node,q:node.getContext('2d',{alpha:false})}
+  node.addEventListener('contextrestored',invalidate)
+  floor05.append(node);terrain.push(t)
+ }
+ t.id=id;t.x=x;t.y=y;occupied.set(id,t)
+ const px=x*tw-edge,py=y*th-edge
+ xy(t.node,px,py,tw+2*edge,th+2*edge)
+ left=(px-originX)/s;right=left+(tw+2*edge)/s
+ top=(py-originY)/s;bottom=top+(th+2*edge)/s
+ t.q.setTransform(s*density,0,0,s*density,(originX-px)*density,(originY-py)*density)
+ ground(t.q);dressing.drawStreet(t.q,left,top,right,bottom);show(t.node,true);draws++
+}
+let tileRange=null
+function tileStreet(s,tx,ty,reset){
+ if(reset){
+  for(const t of terrain){t.id=null;show(t.node,false)}
+  occupied.clear();tileRange=null
+ }
+ // Cover the viewport synchronously only at spawn, jumps or zoom changes.
+ // Otherwise use one spare cell each frame to prepare the next edge.
+ const a=Math.floor((-tx-265)/tw),b=Math.floor((-ty-226)/th)
+ const c=Math.floor((W-tx+265)/tw),d=Math.floor((H-ty+226)/th)
+ const range=(a+256)*1048576+(b+256)*2048+(c-a)*16+d-b
+ if(tileRange===range)return
+ tileRange=null
+ for(const t of terrain)if(t.id!==null&&(t.x<a||t.x>c||t.y<b||t.y>d)){
+  occupied.delete(t.id);t.id=null;show(t.node,false)
+ }
+ let next=null,best=Infinity,count=0
+ for(let y=b;y<=d;y++)for(let x=a;x<=c;x++){
+  const id=y*2048+x
+  if(occupied.has(id))continue
+  const dx=Math.max(x*tw+tx-W,-(x+1)*tw-tx,0),dy=Math.max(y*th+ty-H,-(y+1)*th-ty,0)
+  if(dx===0&&dy===0)drawTile(x,y,id,s)
+  else{
+   const dist=dx*dx+dy*dy
+   count++;if(dist<best){best=dist;next=[x,y,id]}
+  }
+ }
+ if(next)drawTile(...next,s)
+ if(count<=1)tileRange=range
+}
+const transferOK=typeof createImageBitmap==='function'&&!!document.createElement('canvas').getContext('bitmaprenderer')
+// One image at a time, away from the animation loop. The original, small
+// embedded layers stay in view when the network or a decoder is unavailable.
+let decoder=null,canDecode=typeof Worker==='function'&&transferOK
+function decodeWorker(){
+ self.onmessage=async e=>{
+  try{
+   const res=await fetch(e.data)
+   if(!res.ok)throw Error('Missing layer')
+   const pixels=await createImageBitmap(await res.blob())
+   self.postMessage(pixels,[pixels])
+  }catch{self.postMessage(null)}
+ }
+}
+function offThread(url){
+ if(!canDecode)return null
+ if(!decoder){
+  const script=URL.createObjectURL(new Blob(['('+decodeWorker.toString()+')()'],{type:'text/javascript'}))
+  try{decoder=new Worker(script)}catch{canDecode=false;return null}finally{URL.revokeObjectURL(script)}
+ }
+ return new Promise(resolve=>{
+  const end=img=>{
+   clearTimeout(timer)
+   decoder.onmessage=decoder.onerror=decoder.onmessageerror=null
+   if(!img){decoder.terminate();decoder=null;canDecode=false}
+   resolve(img)
+  }
+  const timer=setTimeout(()=>end(null),10000)
+  decoder.onmessage=e=>end(e.data)
+  decoder.onerror=e=>{e.preventDefault();end(null)}
+  decoder.onmessageerror=()=>end(null)
+  decoder.postMessage(new URL(url,document.baseURI).href)
+ })
+}
+async function loadFacade(o){
+ const url=(o.layer.phase===8?'play08/':o.layer.phase===7?'play07/':o.layer.rd?'play06/':'play05b/')+o.layer.tag+'.webp'
+ if(transferOK&&location.protocol!=='file:'){
+  try{
+   let bmp=await offThread(url)
+   if(!bmp){
+    if(!selected.includes(o))return
+    const res=await fetch(url)
+    if(!res.ok)throw Error('Missing layer')
+    bmp=await createImageBitmap(await res.blob())
+   }
+   if(!selected.includes(o)){bmp.close();return}
+   const node=layer(bmp.width,bmp.height)
+   const b=node.getContext('bitmaprenderer')
+   if(b){
+    b.transferFromImageBitmap(bmp)
+    node.addEventListener('contextlost',()=>{if(o.high===node){o.high=null;detailDirty=true}})
+    return node
+   }
+   bmp.close()
+  }catch{}
+ }
+ const im=new Image()
+ im.decoding='async';im.src=url
+ await im.decode()
+ return im
+}
+function scheduleHD(){
+ if(loading||!queue.length||document.hidden||wide||overview85||time<nextLayerAt||mode!=='pilot')return
+ const o=queue.shift()
+ if(o.high||o.failed||!selected.includes(o))return
+ loading=o
+ loadFacade(o).then(im=>{
+   if(!im||!selected.includes(o)||im.width===0){if(selected.includes(o))detailDirty=true;return}
+   o.high=im;ready++
+ }).catch(()=>{
+   o.retries=(o.retries||0)+1
+   o.failed=true
+   if(o.retries<=2)setTimeout(()=>{o.failed=false;detailDirty=true},1200*o.retries)
+ }).finally(()=>{loading=null;nextLayerAt=time+(h.walking?.14:.03)})
+}
+function discard(o){
+ const img=o.high
+ if(img instanceof HTMLCanvasElement){img.width=img.height=1}
+ o.high=null
+}
+// A dimetric facade has large empty corners. The row envelopes include a
+// safety margin and let us avoid loading/painting transparent rectangles.
+function coverage(o,l,t,r,b,first=false){
+ const a=o.layer,span=a.span,x=o.l+o.ox,y=o.t+o.oy,step=a.h/32,unit=a.w/256
+ const end=Math.min(32,Math.ceil((b-y)/step))
+ let sum=0
+ for(let j=Math.max(0,Math.floor((t-y)/step));j<end;j++){
+  const w=Math.min(r,x+span[2*j+1]*unit)-Math.max(l,x+span[2*j]*unit)
+  if(w>0){
+   if(first)return 1
+   sum+=w*(Math.min(b,y+(j+1)*step)-Math.max(t,y+j*step))
+  }
+ }
+ return sum
+}
+function trackHD(visible,s,M){
+ const candidates=[]
+ const block=closest().i
+ for(const o of visible){
+   const area=coverage(o,(-M[4]-270)/s,(-M[5]-165)/s,(W-M[4]+270)/s,(H-M[5]+165)/s)*s*s
+   if(o.i!==block&&!o.high&&area<1800)continue
+   o.priority=(o.open===1?0:area)+(o.high?190000:0)+(o.i===block?145000:0)
+   candidates.push(o)
+ }
+ candidates.sort((a,b)=>b.priority-a.priority)
+ const next=[]
+ let px=0
+ // Prefetch the remaining facades on this block while there is space.
+ const neighbours=pieces.filter(o=>o.i===block&&!candidates.includes(o))
+ for(const o of candidates.concat(neighbours,selected)){
+  if(next.includes(o)||px+o.layer.pixels>maxPixels)continue
+  px+=o.layer.pixels;next.push(o)
+ }
+ for(const o of selected)if(!next.includes(o))discard(o)
+ selected=next;queue=next.filter(o=>!o.high&&!o.failed&&o!==loading)
+ lastDetailX=M[4];lastDetailY=M[5];detailDirty=false
+}
+function markOnWall(){}
+function attach(o,im,s,reset){
+ if(o.el!==im){
+  if(o.el)o.el.remove()
+  im.className='surface';im.style.zIndex=o.depthIndex
+  walls05.append(im);o.el=im;reset=true
+ }
+ if(reset){
+  xy(im,(o.l+o.ox)*s+originX,(o.t+o.oy)*s+originY,o.layer.w*s,o.layer.h*s)
+ }
+ if(o.i===0&&o.p===3)markOnWall(o,s)
+}
+function renderPiece(o,q){
+ const a=o.layer
+ q.drawImage(!wide&&o.high?o.high:a.low,a.x+o.ox,a.y+o.oy,a.w,a.h)
+}
+// FAT LIFE 05D | Occlusion study, 28 Dec 2026.
+// Keep the original retained wall nodes opaque. Only composite a small
+// piece of the hidden street, under the shared lights and character layer.
+const auraTest=false
+const auraStart=[6.35,-5.75],auraEnd=[7.95,-9.35]
+function testPass(){
+ if(task==='aura'){stop();return}
+ if(!clear(auraStart,auraEnd))return
+ route(...auraStart,'aura')
+ if(task==='aura')path.push(auraEnd,auraStart)
+}
+// Reference layout: 190 x 248 at 960 x 540 (writer 144). Reduce each
+// dimension by 15% once, independent of screen density and camera movement.
+const auraShape={rx:95*.85,ry:124*.85,cy:77*actorScale}
+const auraCanvas=layer(1,1),auraMask=layer(1,1),auraCover=layer(1,1)
+auraCanvas.id='aura05'
+auraCanvas.hidden=true
+viewport.insertBefore(auraCanvas,tint05)
+const aperture=auraCanvas.getContext('2d'),cover=auraCover.getContext('2d')
+let auraKey='',auraSize=0
+function makeMask(s){
+ const w=2*Math.ceil(auraShape.rx*s*density),b=2*Math.ceil(auraShape.ry*s*density)
+ for(const c of [auraCanvas,auraMask,auraCover]){c.width=w;c.height=b}
+ const q=auraMask.getContext('2d'),img=q.createImageData(w,b)
+ const unit=Math.max(1,Math.round(2*s*density))
+ // Screen-door transition, stable in sprite coordinates. No RGB glow.
+ const order=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5]
+ for(let j=0;j<b;j+=unit)for(let i=0;i<w;i+=unit){
+   const r=Math.hypot((2*i+unit-w)/w,(2*j+unit-b)/b)
+   const t=clamp((1-r)/.29),f=t*t*(3-2*t)
+   const rank=(order[((j/unit)&3)*4+((i/unit)&3)]+.5)/16
+   const alpha=Math.round(255*(f*.32+clamp(f*4-rank*3)*.68))
+   for(let y=j;y<Math.min(j+unit,b);y++)for(let x=i;x<Math.min(i+unit,w);x++)
+    img.data[4*(y*w+x)+3]=alpha
+ }
+ q.putImageData(img,0,0)
+ auraSize=s
+}
+function inTheWay(o,x,y){
+ if(o.p===9||o.p===-1)return false
+ if(o.i===9&&o.p===2&&x>=sites[9].x+14&&x<=sites[9].x+17.2)return true
+ if(behind(o,x,y))return true
+ // Allow the leading/trailing edge of the sprite to touch an exterior
+ // corner even when the centre ray already misses it. Do not cut an
+ // awning when walking in front of the shop.
+ if(x>=o.X+o.w||y>=o.Y+o.d)return false
+ return behind(o,x-.2,y+.2)||behind(o,x+.2,y-.2)
+}
+// Play 08. Look along the dimetric sightline, leaving the feet and
+// collision geometry fixed. The front and right (street) sides stay whole.
+function sectionTarget(o,footX,footY,wasOpen){
+ const f=fl08Bases[o.layer.tag]
+ if(!f)return false
+ const a=o.X-footX,b=o.Y-footY
+ const end=Math.min(a+f.w,b+f.d),start=Math.max(a,b,0)
+ const pad=wasOpen?1.98:1.55
+ // Don't open across the street behind the next block.
+ const reach=Math.min((o.z+130)/96,7.3)+(wasOpen?.50:0)
+ if(start>reach||end<(wasOpen?-.18:.06))return false
+ // Both sides of the laundry passage must be readable all the way to
+ // its turn. The same applies to the two roofs in front of Leon's.
+ const site=sites[o.i],x=footX-site.x,y=footY-site.y
+ if(o.i===5&&o.p===1&&x>9.75&&x<12&&y<-.15&&y> -11.9)return true
+ if(o.i===6&&(o.p===1||o.p===2)&&x>=5&&x<13&&y< -11&&y> -14.6)return true
+ if(o.i===0&&o.p===0&&x>-.52&&x<9.12&&y< -5&&y> -10.86)return true
+ if(o.i===1&&o.p===1&&x>=1.8&&x<8&&y<-.45&&y> -14.6)return true
+ // Keep small, isolated occlusions local on ordinary thoroughfares.
+ if(y>1||x>19||x< -2.05||y< -16.05)return false
+ return end+pad>=start
+}
+function updateSection(o,reset){
+ const cap=fl08Bases[o.layer.tag]
+ if(!cap)return
+ let active=sectionTarget(o,h.x,h.y,o.wantBase)
+ const now=active?1:0,old=o.section||0
+ o.wantBase=active
+ if(o.sectionTick!==serial||relocate)o.section=now
+ else if(now!==old){
+   const step=clock85/(active?.29:.33)
+   o.section=clamp(old+(active?step:-step))
+ }
+ o.sectionTick=serial+1
+ const t=o.section
+ o.open=t*t*(3-2*t)
+ if((old===1)!==(t===1))detailDirty=true
+}
+function detachBase(o){
+ if(o.slab){o.slab.remove();o.slab=null}
+ if(o.forecourt){o.forecourt.remove();o.forecourt=null}
+}
+function displaySection(o,s,reset){
+ if(!o.el||!fl08Bases[o.layer.tag])return
+ const t=o.open||0
+ const alpha=t===0?'':(1-t).toFixed(3)
+ if(o.el.style.opacity!==alpha)o.el.style.opacity=alpha
+ if(o.tagged)o.tagged.style.opacity=alpha
+ if(!t){detachBase(o);return}
+ const a=fl08Bases[o.layer.tag]
+ if(!o.slab){
+   const im=o.slab=new Image()
+   im.className='surface';im.src=a.url;im.style.zIndex=o.depthIndex
+   im.style.imageRendering='pixelated'
+   walls05.append(im);reset=true
+ }
+ // Preserve the apron of a combined building/ground layer using only
+ // its pixels below the two edges where the walls meet the pavement.
+ if(a.w!==o.w||a.d!==o.d){
+   if(!o.forecourt||o.apronSource!==o.el){
+     if(o.forecourt)o.forecourt.remove()
+     const im=o.forecourt=new Image()
+     o.apronSource=o.el
+     im.src=o.el===o.high?'play'+String(o.layer.phase||6).padStart(2,'0')+'/'+o.layer.tag+'.webp':o.layer.low.src
+     im.className='surface';im.style.zIndex=o.depthIndex
+     const edgeX=96*(o.X-o.Y+a.w-a.d)-o.l-o.ox,edgeY=48*(o.X+o.Y+a.w+a.d)-o.t-o.oy
+     const x=100*edgeX/o.layer.w,y=100*(edgeY+1)/o.layer.h
+     const l=100*(edgeY+1-edgeX*.5)/o.layer.h,r=100*(edgeY+1-(o.layer.w-edgeX)*.5)/o.layer.h
+     im.style.clipPath='polygon(0 '+l+'%,'+x+'% '+y+'%,100% '+r+'%,100% 100%,0 100%)'
+     walls05.insertBefore(im,o.slab);reset=true
+   }
+   if(reset)xy(o.forecourt,(o.l+o.ox)*s+originX,(o.t+o.oy)*s+originY,o.layer.w*s,o.layer.h*s)
+   o.forecourt.style.opacity=t.toFixed(3)
+ }
+ if(reset)xy(o.slab,(96*(o.X-o.Y)+a.L*.75)*s+originX,(48*(o.X+o.Y)+a.T*.75)*s+originY,a.W*.75*s,a.H*.75*s)
+ o.slab.style.opacity=t.toFixed(3)
+}
+let relocate=true
+
+function updateCut(o,reset){
+ const want=!o.open&&inTheWay(o,h.x,h.y)?1:0
+ const prev=o.cut||0
+ if(reset||o.last!==serial)o.cut=want
+ else{
+  o.cut=prev+(want-prev)*(1-Math.exp(-clock85*(want?24:19)))
+  if(Math.abs(want-o.cut)<.01)o.cut=want
+ }
+ if(o.last!==serial)detailDirty=true
+ o.last=serial+1
+}
+function drawAura(visible,inFront,M,tx,ty,reset){
+ const s=M[0],[hx,hy]=screen(h.x,h.y)
+ const rx=auraShape.rx*s,ry=auraShape.ry*s
+ const x=hx-rx,y=hy-auraShape.cy*s-ry,w=2*rx,b=2*ry
+ const l=(x-M[4])/s,t=(y-M[5])/s,r=l+w/s,bt=t+b/s
+ let open=false
+ const nearby=[]
+ for(const o of visible){
+   if(o.open||inFront.includes(o)||!coverage(o,l,t,r,bt,true))continue
+   nearby.push(o)
+   if(o.cut>0)open=true
+ }
+ if(!open){show(auraCanvas,false);auraKey='';return}
+ const key=[revision,s,M[4]-x,M[5]-y,...nearby.map(o=>o.depthIndex+'/'+o.cut+'/'+(o.el===o.high?1:0)+'/'+(o.tagged&&!o.tagged.hidden?1:0))].join(':')
+ if(reset||auraSize!==s||key!==auraKey){
+  if(auraSize!==s)makeMask(s)
+  const pw=auraCanvas.width,ph=auraCanvas.height
+  const sx=pw/w,sy=ph/b
+  const q=aperture
+  for(const a of [q,cover]){
+    a.resetTransform();a.globalAlpha=1;a.globalCompositeOperation='source-over'
+    a.clearRect(0,0,pw,ph)
+  }
+  // Restrict all image copies to the area of the ellipse's bounding box.
+  function copy(dst,node,dx,dy,dw,dh){
+    const l=Math.max(dx,x),t=Math.max(dy,y),r=Math.min(dx+dw,x+w),b0=Math.min(dy+dh,y+b)
+    if(r<=l||b0<=t)return
+    const u=(node.naturalWidth||node.width)/dw,v=(node.naturalHeight||node.height)/dh
+    dst.drawImage(node,(l-dx)*u,(t-dy)*v,(r-l)*u,(b0-t)*v,(l-x)*sx,(t-y)*sy,(r-l)*sx,(b0-t)*sy)
+  }
+  for(const a of terrain){
+   if(a.id!==null)copy(q,a.node,a.x*tw+tx-edge,a.y*th+ty-edge,tw+2*edge,th+2*edge)
+  }
+  for(const o of nearby){
+   const a=o.layer,dx=(a.x+o.ox)*s+M[4],dy=(a.y+o.oy)*s+M[5]
+   const draw=dst=>{
+    copy(dst,o.el,dx,dy,a.w*s,a.h*s)
+    if(o.tagged&&!o.tagged.hidden)copy(dst,o.tagged,1345*s+M[4],-579.5*s+M[5],292*s,332*s)
+   }
+   if(o.cut>0)draw(cover)
+   if(o.cut<1){q.globalAlpha=1-o.cut;draw(q)}
+  }
+  // Clip against real foreground alpha, including transparent corners.
+  // Never apply the mask to the writer, his contact shadow or the HUD.
+  q.globalAlpha=1;q.globalCompositeOperation='destination-in'
+  q.drawImage(auraCover,0,0);q.drawImage(auraMask,0,0)
+  q.globalCompositeOperation='source-over'
+  auraKey=key
+ }
+ xy(auraCanvas,x,y,w,b)
+ show(auraCanvas,true)
+}
+for(const c of [auraCanvas,auraMask,auraCover]){
+ c.addEventListener('contextrestored',()=>{auraKey='';auraSize=0;invalidate()})
+}
+// Play 07 · The spectral grade is already painted into the new facades.
+// Keep it on the ground, the older layers and the 05D actor pass.
+const spills=[{"i":0,"x":215.33333333333331,"y":109,"w":736.6666666666666,"h":138.66666666666666,"flip":1,"src":fl08Art1[10]},{"i":0,"x":1384.6666666666667,"y":461,"w":287.3333333333333,"h":98,"flip":-1,"src":"data:image/webp;base64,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"},{"i":1,"x":1526,"y":764.3333333333333,"w":756,"h":161.33333333333331,"flip":1,"src":fl08Art1[11]},{"i":1,"x":2554.6666666666665,"y":1028,"w":746.6666666666666,"h":127.33333333333333,"flip":-1,"src":fl08Art1[12]},{"i":1,"x":3478.6666666666665,"y":565.3333333333334,"w":308.66666666666663,"h":112,"flip":-1,"src":"data:image/webp;base64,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"},{"i":2,"x":-6,"y":97,"w":623,"h":295,"flip":0,"src":fl08Art1[13]},{"i":2,"x":1524,"y":-65,"w":485,"h":242,"flip":0,"src":fl08Art1[14]},{"i":2,"x":2321,"y":102,"w":454,"h":301,"flip":0,"src":fl08Art1[15]},{"i":4,"x":632,"y":-737,"w":2014,"h":785,"flip":0,"src":fl08Art2[0]},{"i":5,"x":-255,"y":-27,"w":1744,"h":856,"flip":0,"src":fl08Art2[1]},{"i":5,"x":1025,"y":613,"w":1744,"h":856,"flip":0,"src":fl08Art2[2]},{"i":5,"x":2338,"y":898,"w":509,"h":268,"flip":0,"src":"data:image/webp;base64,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"},{"i":6,"x":-400,"y":-350,"w":3050,"h":1920,"flip":0,"src":fl08Art2[3]}]
+// Apply Big Sal’s 18:30 lighting everywhere. Mask only the pre-lit facades.
+let lastCutouts=''
+function streetLight(visible,M,tx,ty,reset){
+ const s=M[0]
+ for(const a of spills){
+   const b=sites[a.i],u=128*(b.x-b.y)+a.x,v=64*(b.x+b.y)+a.y
+   const x=u+M[4],y=v+M[5],dx=a.flip?a.h:0
+   if(x-dx>W||x+a.w+dx<0||y-(a.flip?a.w*.5:0)>H||y+a.h+(a.flip?a.w*.5:0)<0){
+      if(a.im){a.im.remove();a.im=null}
+      continue
+   }
+   if(!a.im){
+     const n=a.im=new Image()
+     n.src=a.src
+     n.style.cssText='position:absolute;pointer-events:none;transform-origin:0 0;mix-blend-mode:plus-lighter'
+     if(a.flip)n.style.transform='matrix(1,'+a.flip*.5+','+(-a.flip)+',.5,0,0)'
+     scenery.insertBefore(n,walls05)
+     xy(n,u+originX,v+originY,a.w,a.h)
+   }else if(reset)xy(a.im,u+originX,v+originY,a.w,a.h)
+ }
+ const live=visible.filter(o=>o.el&&o.layer.rd&&!(o.open>=.5))
+ const list=live.map(o=>o.layer.tag).join(',')
+ if(reset||lastCutouts!==list){
+    lastCutouts=list
+    for(const node of [tint05,glow05]){
+      const style=node.style
+      style.maskImage=live.length?['linear-gradient(white,white)',...live.map(o=>'url("'+o.layer.mask+'")')].join(','):'none'
+      style.maskRepeat='no-repeat'
+      style.maskSize=['100% 100%',...live.map(o=>o.layer.w*s*100/W+'% '+o.layer.h*s*100/H+'%')].join(',')
+      style.maskComposite=['exclude',...live.map(()=>'add')].join(',')
+    }
+ }
+ if(live.length){
+    const vw=viewport.clientWidth/W,vh=viewport.clientHeight/H
+    function pos(x,y){return ['0 0',...live.map(o=>((o.l+o.ox)*s+x)*vw+'px '+((o.t+o.oy)*s+y)*vh+'px')].join(',')}
+    tint05.style.maskPosition=pos(M[4],M[5])
+    if(!glow05.hidden)glow05.style.maskPosition=pos(originX,originY)
+ }
+}
+
+function renderHD(){
+ const smooth=1-Math.exp(-clock85*13)
+ const [u,v]=project(h.x,h.y)
+ if(wide){
+  const a=closest()
+  base[0]=Math.max(u-1950,Math.min(u+1950,96*(a.x-a.y+16)))
+  base[1]=Math.max(v-645,Math.min(v+1110,48*(a.x+a.y+2)+80))
+ }else{base[0]+=(u-base[0])*smooth;base[1]+=(v-base[1])*smooth}
+ const M=camera(),s=M[0]
+ updateLight()
+ const key=s+':'+debugGrid+':'+revision
+ const reset=key!==savedKey||Math.abs(M[4]-prevX)>W||Math.abs(M[5]-prevY)>H
+ if(reset){
+  originX=M[4];originY=M[5];savedKey=key;detailDirty=true
+  for(const l of lamps)xy(l.node,(l.x-l.r/2)*s+originX,(l.y-l.r/2)*s+originY,l.r*s,l.r*s)
+ }
+ const tx=M[4]-originX,ty=M[5]-originY
+ tileStreet(s,tx,ty,reset)
+ prevX=M[4];prevY=M[5]
+ if(txWas!==tx||tyWas!==ty){
+  moveLayer(scenery,tx,ty);moveLayer(glow05,tx,ty)
+  txWas=tx;tyWas=ty
+ }
+ const l=(-M[4]-480)/s,t=(-M[5]-300)/s,r=l+(W+960)/s,b=t+(H+600)/s
+ show(glow05,nightFactor>0&&l<878&&r> -490&&t<560&&b> -485)
+ const visible=[],inFront=[]
+ for(const o of pieces){
+  if(o.l+o.ox>=r||o.r+o.ox<=l||o.t+o.oy>=b||o.b+o.oy<=t||!coverage(o,l,t,r,b,true)){
+   detachBase(o);if(o.el){o.el.remove();o.el=null;if(o.tagged)show(o.tagged,false);detailDirty=true}
+   continue
+  }
+  visible.push(o)
+  updateSection(o,reset)
+  updateCut(o,reset)
+  if(o.p===9&&(h.y<o.Y||dressing.mode>=0))inFront.push(o)
+ }
+ serial++;relocate=false
+ if(!wide&&(detailDirty||Math.abs(M[4]-lastDetailX)>300||Math.abs(M[5]-lastDetailY)>188))trackHD(visible,s,M)
+ for(const o of visible){
+  if(inFront.includes(o)){if(o.el){o.el.remove();o.el=null}continue}
+  attach(o,!wide&&o.high?o.high:o.layer.low,s,reset)
+  displaySection(o,s,reset)
+ }
+ streetLight(visible,M,tx,ty,reset)
+ scheduleHD()
+ drawAura(visible,inFront,M,tx,ty,reset)
+ drawMoving(visible,inFront,M)
+}
+
+// The character canvas keeps the original sprite scale. When the street
+// moves, clear and light only the region occupied by the actors.
+let dirtyL=0,dirtyT=0,dirtyR=W,dirtyB=H
+function drawMoving(visible,inFront,M){
+ g.setTransform(density,0,0,density,0,0)
+ g.globalAlpha=1;g.globalCompositeOperation='source-over'
+ g.clearRect(dirtyL,dirtyT,dirtyR-dirtyL,dirtyB-dirtyT)
+ let l=W,t=H,r=0,b=0
+ const k=M[0]*3*actorScale
+ const bounds=(x,y,w,h,d)=>{
+  l=Math.min(l,x-w);t=Math.min(t,y-h);r=Math.max(r,x+w);b=Math.max(b,y+d)
+ }
+ if(path.length){
+  const [a,z]=screen(...path.at(-1))
+  if(a>=-30&&a<W+30&&z>=-20&&z<H+20){
+   bounds(a,z,32,20,20)
+   g.lineWidth=4;g.beginPath();g.ellipse(a,z,24,12,0,0,Math.PI*2);g.strokeStyle='#ffcb74';g.stroke()
+  }
+ }
+ const list=[h]
+ const [hx,hy]=screen(h.x,h.y)
+ bounds(hx,hy,88,215,36)
+ for(const n of actors){
+   const a=M[0]*96*(n.x-n.y)+M[4],z=M[0]*48*(n.x+n.y)+M[5]
+   if(a< -250||a>2170||z< -32||z>1480)continue
+   if(visible.some(o=>{
+    if(o.p===9)return false
+    // A tall block across the road can intersect the ray, yet its roof
+    // stays below the actor. Keep the people at the Willow gate visible.
+    if(dressing.mode>=0&&o.i!==lotFor(n.x,n.y).i){
+      const u=96*(n.x-n.y),v=48*(n.x+n.y)
+      if(!coverage(o,u-27,v-146,u+27,v+3,true))return false
+    }
+    if(!(o.open>=.65))return behind(o,n.x,n.y)
+    const f=fl08Bases[o.layer.tag]
+    return n.x>=o.X&&n.x<=o.X+f.w&&n.y>=o.Y&&n.y<=o.Y+f.d
+   }))continue
+   bounds(a,z,45*k,78*k,22*k)
+   list.push(n)
+ }
+ const actor=n=>paintActor(n,M)
+ const fence=o=>{g.save();g.transform(...M);renderPiece(o,g);g.restore()}
+ if(dressing.mode<0){
+  list.sort((a,b)=>a.x+a.y-b.x-b.y).forEach(actor)
+  inFront.forEach(fence)
+ }else dressing.compose(g,M,list,actor,inFront,fence,bounds)
+ if(wide||inFront.length){l=0;t=0;r=W;b=H}
+ dirtyL=Math.max(0,Math.floor(l)-6);dirtyT=Math.max(0,Math.floor(t)-6)
+ dirtyR=Math.min(W,Math.ceil(r)+6);dirtyB=Math.min(H,Math.ceil(b)+6)
+ if(nightFactor){
+   g.save();g.globalCompositeOperation='source-atop'
+   g.fillStyle='rgba(20,21,64,'+.19*nightFactor+')'
+   g.fillRect(dirtyL,dirtyT,dirtyR-dirtyL,dirtyB-dirtyT);g.restore()
+ }
+ if(wide){
+  g.beginPath();g.ellipse(hx,hy,25,12.5,0,0,Math.PI*2);g.strokeStyle='#ffb350';g.lineWidth=4;g.stroke()
+ }
+}
+function behind(o,x,y){
+ if(o.i===0&&o.p===3)return y< -10.8&&x<12&&x> -3
+ if(o.i===2&&o.p===-1)return false
+ if(o.i===3&&o.p===0)return y<o.Y+1
+ if(o.i===4&&o.p===0)return x<o.X+6&&y<o.Y+5
+ const a=o.X-x,b=o.Y-y
+ let d=o.d
+ if(o.i===7&&o.p===0)d=7
+ if(o.i===8&&o.p===0)d=6
+ return Math.max(a,b,0)<Math.min(a+o.w,b+d,(o.z+130)/96)
+}
+// A single scratch surface isolates the actor from all previously drawn
+// people and street props. Only use it when the feet are behind a fixture.
+const actorLayer=layer(352,324),actorInk=actorLayer.getContext('2d')
+function paintActor(n,M){
+ const [x,y]=screen(n.x,n.y),left=x-176,top=y-280
+ let masked=false
+ for(const f of fixtures){
+  if(n.x>=f.X+f.w||n.y>=f.Y+f.d)continue
+  const u=f.u+M[4],v=f.v+M[5],a=128*f.w,b=128*f.d
+  if(x+150<u-b||x-150>u+a||y+30<v-f.rise||y-262>v+(a+b)/2)continue
+  const o=f.piece
+  if(!o.el)continue
+  if(!masked){
+   actorInk.setTransform(1,0,0,1,-left,-top)
+   actorInk.clearRect(left,top,actorLayer.width,actorLayer.height)
+   drawActor(actorInk,n)
+   masked=true
+  }
+  // Clip to the projection of just this object. Reuse the current layer's
+  // alpha so the spaces between slats stay open at both resolutions.
+  const q=actorInk
+  q.save()
+  q.beginPath()
+  q.moveTo(u,v-f.rise-4)
+  q.lineTo(u+a+5,v+a/2-f.rise-4)
+  q.lineTo(u+a+5,v+a/2+5)
+  q.lineTo(u+a-b,v+(a+b)/2+5)
+  q.lineTo(u-b-5,v+b/2+5)
+  q.lineTo(u-b-5,v+b/2-f.rise-4)
+  q.closePath();q.clip()
+  q.globalCompositeOperation='destination-out'
+  q.transform(...M)
+  renderPiece(o,q)
+  q.restore()
+ }
+ if(masked)g.drawImage(actorLayer,left,top)
+ else drawActor(g,n)
+}
+function drawActor(g,n){
+ if(n===h)writer(g)
+ else if(n.still)drawResident(g,n)
+ else drawPerson(g,n)
+}
+function drawResident(g,n){
+ const [x,y]=screen(n.x,n.y),{u,v,w,h:height,px,py}=n.still
+ const k=scale()*3*actorScale
+ // A seated figure can occupy more ground than a standing neighbour.
+ const spread=Math.min(1.55,Math.max(.92,w/96))
+ shadow(g,x,y,k,spread)
+ if(n.id==='S082'||n.id==='S085')shadow(g,x-(n.id==='S082'?83:63),y,k,.88)
+ if(n.flip){
+   g.save();g.translate(x,y);g.scale(-1,1)
+   g.drawImage(residentAtlas,u,v,w,height,-px,-py,w,height)
+   g.restore()
+ }else g.drawImage(residentAtlas,u,v,w,height,x-px,y-py,w,height)
+}
+const framesForNPC=new Map()
+function drawPerson(g,n){
+ const [x,y]=screen(n.x,n.y),k=scale()*3*actorScale
+ if(n.id===1){
+  const t=elapsed%15,p=t<3?0:t<3.6?1:t<5?2:t<5.55?1:t<12?0:t<13?1:0
+  npcSprite(g,0,p?3:0,p===2?2:0,x,y,k);return
+ }
+ if(n.walk&&n.id<=5){npcSprite(g,n.id-1,n.right?1:2,Math.floor(n.cycle)%4,x,y,k);return}
+ shadow(g,x,y,k)
+ if(n.way.length>1&&n.id>5){
+  const pose=n.walk?1+Math.floor(n.cycle)%4:0,dir=n.dir??1,key=n.id*40+dir*5+pose
+  if(!framesForNPC.has(key))framesForNPC.set(key,sprite(n,dir,pose))
+  g.drawImage(framesForNPC.get(key),x-20*k,y-62*k,40*k,64*k)
+ }else if(n.flip){
+   g.save();g.translate(x,y);g.scale(-1,1)
+   resident(g,n.id,0,k,n.h*k)
+   g.restore()
+ }else resident(g,n.id,x,y+k,n.h*k)
+}
+function target(a,b){
+ if(overview85)return
+ const [s,,,,tx,ty]=camera()
+ let u=(2*a-tx)/s,v=(2*b-ty)/s
+ let x=(2*v+u)/192,y=(2*v-u)/192,shift=curb(x,y)/96
+ x-=shift;y-=shift
+ if(wide){wide=false;center()}
+ if(!valid(x,y)){
+  for(const a of sites)for(const [i,[X,Y,w,d,f]] of blocks[a.i][5].entries()){
+   const [dx,dy]=shifts[a.i+'-'+i]||[0,0]
+   let x0=X+a.x+dx,y0=Y-14+a.y+dy,fx=u/96+y0+d,fy=x0+w-u/96
+   if(h.y>=y0+d&&fx>=x0&&fx<x0+w&&v>=48*(fx+y0+d)-f*240&&v<48*(fx+y0+d)){
+    route(fx,y0+d+.66);return
+   }
+   if(h.x>=x0+w&&fy>=y0&&fy<y0+d&&v>=48*(fy+x0+w)-f*240&&v<48*(fy+x0+w)){
+    route(x0+w+.6,fy);return
+   }
+  }
+ }
+ route(x,y)
+}
+ // The V3 prop footprints are installed before building the walkable grid.
+ const piazze=createPiazzali({sites,solids,pieces,coverage,behind,layer,curb,W,H,section(){
+   const s=scale()
+   if(auraSize!==s)makeMask(s)
+   return [auraMask,auraMask.width/density,auraMask.height/density,auraShape.cy*s]
+ }})
+ const dressing=createPropTrial({piazze,sites,lots,pieces,solids,wall,layer,coverage,W,H})
+// Isolated movement preview. Positions, renderer, wall sections and routing from Play 08.6.
+const mode='pilot',overview85=false
+let clock85=0,time=0,trial08=null,pointer85=null,previous=null,live=false
+const sheet=load('modules/characters/writer-e/02/poses.webp')
+const labels=['E','SE','S','SO','O','NO','N','NE']
+const pad=document.getElementById('screen1'),statusEl=document.getElementById('state')
+const ui=document.getElementById('testUI'),tips=document.getElementById('tips')
+let keys={}
+stageEl.append(ui)
+function stop(){
+ path=[];task='';walkTo='';pointer85=null;keys={};h.walking=false
+}
+function resetWriter(){
+ stop();h.cycle=0;relocate=true
+ const spawn=stops[0]
+ h.x=spawn[0];h.y=spawn[1];h.dir=1;center();invalidate()
+}
+// Play 08.2 movement with a common ceiling for touch, routing and keyboard.
+const MAX_SPEED=4*2/3,BASE_SPEED=2.55
+ function move(dt){
+   if(overview85)return
+   elapsed+=dt;tickPeople(dt)
+   const pressed=(k,s)=>+(!!keys[k]||!!keys[s])
+   let a=pressed('ArrowRight','d')-pressed('ArrowLeft','a'),b=pressed('ArrowDown','s')-pressed('ArrowUp','w')
+   let speed=MAX_SPEED,manual=!!(a||b)
+   if(pointer85&&(pointer85.driving||time-pointer85.at>.16)){
+    pointer85.driving=true;manual=true
+    const [x,y]=screen(h.x,h.y)
+    a=2*pointer85.x-x;b=2*pointer85.y-y
+    let dist=Math.hypot(a,b)
+    if(dist<34)a=b=0
+    // Keep the original drag thresholds and ease up to the new cap.
+    const blend=clamp((dist-322)/112)
+    speed=BASE_SPEED+(MAX_SPEED-BASE_SPEED)*blend*blend*(3-2*blend)
+    b*=2
+   }
+   h.walking=false
+   let u=a+b,v=b-a
+   if(manual){trial08=null;if(wide)center();wide=false;if(path.length)path=[];task='';walkTo='';active=true}
+   else if(path.length){u=path[0][0]-h.x;v=path[0][1]-h.y;speed=MAX_SPEED}
+   else return
+   const length=Math.hypot(u,v)
+   let k=length<1e-6?1:Math.min(1,speed*dt/length)
+   let x=h.x+u*k,y=h.y+v*k
+   if(!clear([h.x,h.y],[x,y])){
+     if(!manual){path=[];task='';return}
+     if(valid(x,h.y))y=h.y
+     else if(valid(h.x,y))x=h.x
+     else return
+   }
+   const dx=x-h.x,dy=y-h.y,dist=Math.hypot(dx,dy)
+   if(dist>1e-6){
+     h.dir=(Math.round(Math.atan2(dx+dy,dx-dy)*4/Math.PI)+8)%8
+     h.x=x;h.y=y;h.cycle+=dist*3.4;h.walking=true
+   }
+   if(k===1&&!manual){
+     path.shift()
+     if(!path.length){
+       h.walking=false
+       const job=task;task='';walkTo=''
+     }
+   }
+ }
+// Preserve the Test 02 animation and on-screen size. Only the player uses
+// the alternate sample grids. A cell is always rendered at 168 x 232.
+const looks=[sheet],lookButtons=Array.from(ui.querySelectorAll('[data-look]'))
+let look=1
+function sampleSheet(n){
+ const atlas=layer(4*21*n,8*29*n)
+ const pen=atlas.getContext('2d')
+ pen.imageSmoothingEnabled=true
+ pen.imageSmoothingQuality='high'
+ pen.drawImage(sheet,0,0,atlas.width,atlas.height)
+ return atlas
+}
+function chooseLook(id){
+ look=id
+ for(const button of lookButtons)button.setAttribute('aria-pressed',String(Number(button.dataset.look)===id))
+}
+for(const button of lookButtons)button.onclick=()=>chooseLook(Number(button.dataset.look))
+function writer(g){
+ const [x,y]=screen(h.x,h.y)
+ const pose=h.walking?[1,2,3,0][Math.floor(h.cycle)%4]:0
+ g.save()
+ shadow(g,x,y,scale()*3*actorScale)
+ g.imageSmoothingEnabled=false
+ const w=21*(8-look),height=29*(8-look)
+ g.drawImage(looks[look],w*pose,height*h.dir,w,height,x-84,y-211,168,232)
+ g.restore()
+}
+function coords(e){
+ const r=pad.getBoundingClientRect(),u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height
+ return [960*(rotated?v:u),540*(rotated?1-u:v)]
+}
+pad.oncontextmenu=e=>e.preventDefault()
+pad.onpointerdown=e=>{
+ if(!live||pointer85||e.button>0)return
+ e.preventDefault();tips.hidden=true
+ const [x,y]=coords(e)
+ pointer85={x,y,ox:x,oy:y,id:e.pointerId,at:time}
+ try{pad.setPointerCapture(e.pointerId)}catch{}
+}
+pad.onpointermove=e=>{
+ const p=pointer85
+ if(p?.id!==e.pointerId)return
+ ;[p.x,p.y]=coords(e)
+ if((p.x-p.ox)**2+(p.y-p.oy)**2>49)p.driving=true
+}
+function release(e){
+ if(pointer85?.id!==e.pointerId)return
+ const p=pointer85;pointer85=null
+ if(!p.driving&&e.type==='pointerup')target(p.x,p.y)
+}
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(ev,release)
+window.addEventListener('pointerup',release)
+window.addEventListener('pointercancel',release)
+document.getElementById('home').onclick=()=>{resetWriter();tips.hidden=false}
+window.addEventListener('keydown',e=>{
+ if(!live)return
+ if(e.key==='Home')resetWriter()
+ else if(e.key==='Escape')stop()
+ else if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','w','s','a','d'].includes(e.key)){
+    e.preventDefault();keys[e.key]=true;tips.hidden=true
+ }
+})
+window.addEventListener('keyup',e=>delete keys[e.key])
+function suspend(){stop();previous=null}
+function resume(){
+ if(!live)return
+ suspend();center();invalidate();refit()
+ for(const o of pieces){o.failed=false;o.retries=0}
+}
+for(const name of ['blur','pagehide','orientationchange'])window.addEventListener(name,suspend)
+for(const name of ['pageshow','online'])window.addEventListener(name,resume)
+document.addEventListener('visibilitychange',()=>document.hidden?suspend():resume())
+cv.addEventListener('contextlost',e=>{e.preventDefault();suspend()})
+cv.addEventListener('contextrestored',()=>{initTiles();resume()})
+function frame(now){
+ if(!document.hidden){
+   clock85=previous===null?0:Math.min(.08,Math.max(0,(now-previous)/1000))
+   previous=now;time+=clock85
+   if(clock85>0)move(clock85)
+   renderHD()
+   const desc=(h.walking?'Passo':'Fermo')+' · '+labels[h.dir]
+   if(statusEl.textContent!==desc)statusEl.textContent=desc
+ }
+ requestAnimationFrame(frame)
+}
+async function boot(){
+ const all=[...sources,...wallImages,...dressing.images,...piazze.images,residentAtlas,sheet]
+ let count=0
+ await Promise.all(all.map(async img=>{
+  await img.decode()
+  if(!img.naturalWidth)throw Error('Missing artwork')
+  document.getElementById('progress').textContent='Writer E · '+Math.round(100*++count/all.length)+'%'
+ }))
+ if(sheet.naturalWidth!==672||sheet.naturalHeight!==1856)throw Error('Incomplete sprite sheet')
+ looks[1]=sampleSheet(7);looks[2]=sampleSheet(6)
+ chooseLook(1)
+ landscapePlay=true;refit();start();live=true
+ document.getElementById('boot').hidden=true
+ ui.hidden=false;requestAnimationFrame(frame)
+}
+return {boot}
+})(g)
+scene04.boot().catch(trialError)
+
+</script></html>
