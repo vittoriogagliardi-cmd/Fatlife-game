@@ -151,7 +151,7 @@ const dafIntro=(()=>{
 <script src="modules/characters/static100/residents.js?v=084"></script>
 <script src="modules/props/v3/quartiere.js?v=084"></script>
 <script src="modules/props/v3/margini.js"></script>
-<script src="modules/props/v3/props.js?v=084"></script>
+<script src="modules/props/v3/props.js?v=a5eac61"></script>
 <script>
 
 const policeEnabled=false
@@ -3173,7 +3173,7 @@ function trialMenu(){
   tab(557,126,'PIAZZALI',piazzaPage,()=>{piazzaPage=true;peoplePage=false})
   tag(690,20,110,44,'MAPPA',()=>viewMenu=false,lcdInk,16,'#bdc78e')
   tag(810,20,106,44,'CHIUDI',mapToggle,lcdInk,16,'#bdc78e')
-  lcdLabel(piazzaPage?'10 soste a Mott Haven':peoplePage?'100 persone in 10 zone':edgePage?'12 punti fra strade e vicoli':'11 punti fra facciate e cortili',48,95,16,lcdInk,'left')
+  lcdLabel(piazzaPage?piazze.views.length+' soste a Mott Haven':peoplePage?'100 persone in 10 zone':edgePage?'12 punti fra strade e vicoli':'11 punti fra facciate e cortili',48,95,16,lcdInk,'left')
   if(dressing.mode===3)tag(418,76,185,39,dressing.green?'ERBACCE   ON':'ERBACCE   OFF',()=>{dressing.toggleGrass();invalidate()},lcdInk,15,'#bdc78e')
   const labels=['VAI SUBITO','A PIEDI']
   labels.forEach((label,i)=>tag(634+i*144,76,138,39,label,()=>quick=!i,quick===!i?lcdPaper:lcdInk,14,quick===!i?lcdDark:'#c4ce94'))
