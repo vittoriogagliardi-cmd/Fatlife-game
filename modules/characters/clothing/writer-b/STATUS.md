@@ -35,3 +35,18 @@ Passare a verify.cjs una cartella di destinazione per esportare 84 tavole e mani
 Controllati indici e prezzi di tutte le combinazioni. Su 371 abbinamenti distinti verificate le 32 celle per integrità e margini, incluse tutte le coppie maglia/giacca e pantaloni/scarpe. Confronto pixel per pixel della base B, sequenza e arresto superati. Test simulati del negozio in entrambe le modalità superati su dieci settori, inclusi acquisti, saldo, ripristino e borse. Prove sul modulo e sulla pagina assemblata localmente, senza riprodurre la sequenza audio di avvio.
 
 Resta il controllo visivo su iPad delle sovrapposizioni e dei cambi rapidi di completo, direzione e stato di marcia. I test strutturali non certificano la resa estetica di ogni combinazione.
+
+## 1 gennaio 2027 · Prova guardaroba per iPad
+
+Vittorio ha richiesto una pagina separata su GitHub Pages mantenendo invariata la Play 08 ufficiale. Base Writer B a2af6b8. La prova entra direttamente nel camerino senza sigla. Il pulsante Prova in strada porta davanti a Big Sal’s a 2×. Il pulsante Camerino in alto a destra riapre il guardaroba ovunque senza spostare il writer. La pagina esclude lettura e scrittura dei salvataggi e della cassetta di sessione. Ricaricando si riparte dal look 00.
+
+Dopo il normale assemblaggio, eseguire dalla radice con Node e @napi-rs/canvas disponibile.
+
+```sh
+node modules/characters/clothing/writer-b/pages.cjs
+node modules/characters/clothing/writer-b/pages-check.cjs
+```
+
+L’unico file di distribuzione aggiuntivo è `dist/play-writer-b.html`. I percorsi di script, immagini del gioco e pose E della Prova 02 sono relativi alla radice pubblica del progetto. Il generatore lascia intatti index.html e play08.html.
+
+Verificati in simulazione partenza, cambio di completo, anteprima in movimento, ritorno dalla strada, otto direzioni con trascinamento, velocità massima, fase, arresto, dieci percorsi, tre borse e selezione delle 64 opzioni e dei 20 completi. Resta il collaudo fisico su Safari per iPad.
