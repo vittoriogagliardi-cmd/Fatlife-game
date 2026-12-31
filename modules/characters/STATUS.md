@@ -75,3 +75,7 @@ In MAPPA → VISTE → NPC controllare su iPad i tavoli di Cypress N03 e Willow 
 Le pose S001–S100 della 08.3 mantengono le correzioni di orientamento. Dodici nuove figure statiche nel passaggio di disegno di Props portano il totale a 162 NPC. Le coppie completano piragua, hot dog, frutta e fototessera. Le altre figure presidiano metro, edicola, furgone dei gelati e veicolo in disuso. Verificati i segmenti degli undici passanti. Restano gli otto passanti con animazione semplificata della base. Verificare su iPad la densità di Q03 e Q06.
 
 Prova integrata da develop c80d40a in play08.html, MAPPA → VISTE → PIAZZALI. Avvio diretto con ?zona=Q02. Verifica locale con node build.mjs e 510 tragitti calcolati dai dieci settori alle 43 viste e agli otto itinerari. La pubblicazione è autorizzata da Vittorio. La valutazione delle nuove scene su dispositivo resta aperta.
+
+## 31/12/2026 · Writer 01 · Da approvare
+
+Cinque alternative originali accanto al writer estratto da Play 08.3. [Tavola](https://chatgpt.com/library?file_id=libfile_bf5a70d268d48191aacb262ab95d27ca&account_id=personal) · [Metro](https://chatgpt.com/library?file_id=libfile_e8943bb3e7988191af529c64db692f44&account_id=personal). Verifica visiva su fondale Metro V1 a 1920 × 1080, altezza nominale 192 px. Studi statici più dettagliati del riferimento. Scelta richiesta a Vittorio prima di uniformare la grana e studiare retro, borsa e otto direzioni. Nessuna modifica al gioco o alla Bible.
