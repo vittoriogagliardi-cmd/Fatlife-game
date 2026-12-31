@@ -1,0 +1,29 @@
+<style>
+#boot{background:#19161b;color:#ffb05f;letter-spacing:0;font:700 22px Helvetica,Arial,sans-serif;line-height:1.55}
+#boot[hidden],#tips[hidden]{display:none}
+#testUI{position:absolute;inset:0;pointer-events:none;z-index:6;container-type:inline-size;color:#ffefde}
+#testUI nav,#stats,#tips{position:absolute;display:flex;align-items:center;background:rgba(22,18,24,.94);border-radius:8px;overflow:hidden}
+#testUI nav{right:2%;top:3%;pointer-events:auto;gap:3px;padding:4px}
+#testUI button,#boot button{border:0;border-radius:5px;font-weight:700;color:inherit;background:transparent;min-height:44px;font-size:clamp(14px,1.55cqw,20px);padding:0 1.4cqw;cursor:pointer;min-width:52px;touch-action:manipulation}
+#testUI button[aria-pressed=true],#boot button{background:#ffb05f;color:#19161b}
+#testUI button:active{background:#fff2de;color:#19161b}
+#testUI #home{border-left:1px solid #6a5654}
+#stats{left:2%;top:3%;align-items:start;flex-direction:column;padding:9px 15px;gap:4px;font-size:clamp(13px,1.45cqw,19px);font-variant-numeric:tabular-nums}
+#stats b{font-size:.77em;letter-spacing:.08em;color:#ffb05f}
+#tips{left:50%;bottom:4%;transform:translateX(-50%);white-space:nowrap;padding:12px 18px;font-size:clamp(12px,1.55cqw,20px)}
+</style>
+<div id="boot"><div id="progress">Writer E · Caricamento…</div><button hidden id="retry" onclick="location.reload()">Riprova</button></div>
+<div id="testUI" hidden>
+ <div id="stats"><b>WRITER E &nbsp; / &nbsp; TEST 01</b><span id="state">Fermo · SE</span></div>
+ <nav aria-label="Velocità del passo"><button data-rate="0.8" aria-pressed="false">80%</button><button data-rate="1" aria-pressed="true">100%</button><button data-rate="1.2" aria-pressed="false">120%</button><button id="home" aria-label="Torna da Big Sal">Big Sal’s ↺</button></nav>
+ <div id="tips">Trascina per guidare · Rilascia per fermarti · Tocca per raggiungere un punto</div>
+</div>
+<script>
+function trialError(err){
+ console.error(err)
+ document.getElementById('boot').hidden=false
+ document.getElementById('progress').textContent='Caricamento interrotto'
+ document.getElementById('retry').hidden=false
+}
+window.addEventListener('error',e=>{if(e.error)trialError(e.error)})
+</script>
