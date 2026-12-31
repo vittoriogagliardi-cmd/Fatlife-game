@@ -1,6 +1,6 @@
 <!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>FAT LIFE · PLAY 08.2 · Mott Haven · 2× · 18:30</title>
-<style>*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#100c1e;color:#ffe4ad;font:700 14px monospace;text-align:center}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}main{position:fixed;transform-origin:center}canvas{width:100%;height:100%;display:block;cursor:pointer}aside{position:fixed;top:76%;left:5%;width:90%;pointer-events:none;line-height:1.6}
+<title>FAT LIFE · PLAY 08.4 · Mott Haven · 2× · 18:30</title>
+<style>:root{--fl-system-font:Helvetica, "Helvetica Neue", Arial, sans-serif}button,select,input,textarea{font-family:var(--fl-system-font)}*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#100c1e;color:#ffe4ad;font:700 14px Helvetica, "Helvetica Neue", Arial, sans-serif;text-align:center}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}main{position:fixed;transform-origin:center}canvas{width:100%;height:100%;display:block;cursor:pointer}aside{position:fixed;top:76%;left:5%;width:90%;pointer-events:none;line-height:1.6}
 #screen1{position:relative;z-index:2;-webkit-touch-callout:none}
 #district05{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict;background:#1a1626}
 #streetHD,#buildings05{position:absolute;inset:0;pointer-events:none}
@@ -12,13 +12,13 @@
 #buildings05,#streetHD{will-change:transform}
 #streetHD{z-index:1}
 #screen1{touch-action:none}
-#boot{position:fixed;inset:0;display:grid;place-content:center;background:#110f1b;color:#ffdda7;z-index:4;font:italic 950 clamp(50px,10vw,112px)/.93 Arial,sans-serif;letter-spacing:-.08em}
-#boot small{display:block;color:#ff9162;font:700 13px monospace;letter-spacing:.17em;margin-top:18px}
+#boot{position:fixed;inset:0;display:grid;place-content:center;background:#110f1b;color:#ffdda7;z-index:4;font:italic 950 clamp(50px,10vw,112px)/.93 Helvetica, "Helvetica Neue", Arial, sans-serif;letter-spacing:-.08em}
+#boot small{display:block;color:#ff9162;font:700 13px Helvetica, "Helvetica Neue", Arial, sans-serif;letter-spacing:.17em;margin-top:18px}
 </style>
 <main><canvas width="960" height="540" id="screen1"></canvas><div id="district05"><div id="buildings05"></div><canvas id="streetHD"></canvas></div></main>
 <style>
-#boot{display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:#070210;letter-spacing:normal;font:700 15px monospace;z-index:100}
-#daf-stage{position:relative;background:#0000bd;overflow:hidden}
+#boot{display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:#070210;letter-spacing:normal;font:700 15px Helvetica, "Helvetica Neue", Arial, sans-serif;z-index:100}
+#daf-stage{position:absolute;transform-origin:center;background:#0000bd;overflow:hidden}
 #daf-frame{cursor:default;image-rendering:pixelated;image-rendering:crisp-edges}
 #daf-start{position:absolute;left:30%;bottom:0;width:40%;height:9%;min-height:44px;background:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #daf-start:focus-visible{outline:2px solid #fff94b;outline-offset:-3px}
@@ -40,14 +40,35 @@ const dafIntro=(()=>{
   const button=document.getElementById('daf-start'),retry=document.getElementById('daf-retry'),status=document.getElementById('daf-status')
   const sheet=new Image(),fps=12
   let elapsed=0,previousTick=null,drawn=-1,timer,ready=false,accepted=false,failed=false,gameStart=null
+  // Match fitScreen() in landscapePlay, including phones locked in portrait.
   function fit(){
-    const css=getComputedStyle(root)
-    const w=root.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight)
-    const h=root.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom)
-    const k=Math.min(w/320,h/180)
-    stage.style.width=(320*k)+'px'
-    stage.style.height=(180*k)+'px'
+    const v=window.visualViewport
+    const css=getComputedStyle(root),pad=side=>parseFloat(css['padding'+side])||0
+    const w=(v?.width||innerWidth)-pad('Left')-pad('Right')
+    const h=(v?.height||innerHeight)-pad('Top')-pad('Bottom')
+    if(w<=0||h<=0)return
+    const rotate=h>w
+    const scale=Math.min((rotate?h:w)/320,(rotate?w:h)/180)
+    Object.assign(stage.style,{
+      width:(320*scale)+'px',height:(180*scale)+'px',
+      left:(pad('Left')+w/2+(v?.offsetLeft||0))+'px',
+      top:(pad('Top')+h/2+(v?.offsetTop||0))+'px',
+      transform:'translate(-50%,-50%) rotate('+(rotate?90:0)+'deg)'
+    })
   }
+  let layoutFrame,layoutTimer
+  function refit(){
+    fit()
+    cancelAnimationFrame(layoutFrame)
+    clearTimeout(layoutTimer)
+    layoutFrame=requestAnimationFrame(fit)
+    layoutTimer=setTimeout(fit,260)
+  }
+  const layoutEvents=[
+    [window,'resize'],[window,'orientationchange'],[window.screen?.orientation,'change'],
+    [window.visualViewport,'resize'],[window.visualViewport,'scroll'],
+    [document,'fullscreenchange'],[document,'webkitfullscreenchange']
+  ]
   function draw(n){
     if(n===drawn)return
     ctx.imageSmoothingEnabled=false
@@ -67,6 +88,7 @@ const dafIntro=(()=>{
     timer=setTimeout(tick,Math.max(4,Math.ceil((frame+delay)*1000/fps-elapsed)))
   }
   function resume(){
+    if(!document.hidden)refit()
     clearTimeout(timer);previousTick=null
     if(!document.hidden&&sheet.naturalWidth&&!failed){
       drawn=-1
@@ -77,9 +99,10 @@ const dafIntro=(()=>{
   function cleanup(){
     clearTimeout(timer)
     window.removeEventListener('keydown',key,true)
-    window.removeEventListener('resize',fit)
+    cancelAnimationFrame(layoutFrame)
+    clearTimeout(layoutTimer)
+    for(const [target,event] of layoutEvents)target?.removeEventListener(event,refit)
     window.removeEventListener('pageshow',resume)
-    window.visualViewport?.removeEventListener('resize',fit)
     document.removeEventListener('visibilitychange',resume)
     canvas.removeEventListener('contextrestored',resume)
   }
@@ -108,8 +131,7 @@ const dafIntro=(()=>{
   }
   button.addEventListener('click',enter)
   window.addEventListener('keydown',key,true)
-  window.addEventListener('resize',fit)
-  window.visualViewport?.addEventListener('resize',fit)
+  for(const [target,event] of layoutEvents)target?.addEventListener(event,refit)
   window.addEventListener('pageshow',resume)
   document.addEventListener('visibilitychange',resume)
   canvas.addEventListener('contextrestored',resume)
@@ -126,10 +148,10 @@ const dafIntro=(()=>{
 <script src="play08/art2.js"></script>
 <script src="play08/walls.js"></script>
 <script src="play08/bases.js"></script>
-<script src="modules/characters/static100/residents.js"></script>
-<script src="modules/props/v3/quartiere.js"></script>
+<script src="modules/characters/static100/residents.js?v=084"></script>
+<script src="modules/props/v3/quartiere.js?v=084"></script>
 <script src="modules/props/v3/margini.js"></script>
-<script src="modules/props/v3/props.js"></script>
+<script src="modules/props/v3/props.js?v=084"></script>
 <script>
 
 const policeEnabled=false
@@ -140,7 +162,7 @@ function canvas(w,h){let c=document.createElement('canvas');c.width=w;c.height=h
 function load(src){let img=new Image;img.src=src;return img}
 const art=[null,null,null,fl08Art0[0],fl08Art0[1],null,null,null,null,fl08Art0[2],fl08Art0[3],fl08Art0[4],fl08Art0[5],null,fl08Art0[6]].map(src=>src?load(src):null)
 function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
-function txt(s,x,y,n=22,c=paper,align='center'){g.font='bold '+n+'px monospace';g.textAlign=align;g.textBaseline='middle';g.fillStyle=dark;g.fillText(s,x+2,y+2);g.fillStyle=c;g.fillText(s,x,y)}
+function txt(s,x,y,n=22,c=paper,align='center'){g.font='bold '+n+'px Helvetica, "Helvetica Neue", Arial, sans-serif';g.textAlign=align;g.textBaseline='middle';g.fillStyle=dark;g.fillText(s,x+2,y+2);g.fillStyle=c;g.fillText(s,x,y)}
 function panel(x,y,w,h,c=dark,edge=paper){box(x-3,y-3,w+6,h+6,'#100d20');box(x,y,w,h,edge);box(x+3,y+3,w-6,h-6,c)}
 let taps=[]
 function btn(s,x,y,w,fn,c=gold,h=50,n=22){panel(x,y,w,h,dark,c);txt(s,x+w/2,y+h/2,n,c);taps.push({x,y,w,h,fn})}
@@ -471,7 +493,7 @@ function stock(){
 
 function title(){
 image(6);shade(.32);box(0,0,960,48,dark);txt('S O U T H   B R O N X     •     1 9 8 5',480,25,19)
-g.save();g.translate(482,218);g.rotate(-.08);g.transform(1,0,-.17,1,0,0);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.font='1000 152px Arial,sans-serif'
+g.save();g.translate(482,218);g.rotate(-.08);g.transform(1,0,-.17,1,0,0);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.font='1000 152px Helvetica, "Helvetica Neue", Arial, sans-serif'
 for(let [z,c,b] of [[30,dark,14],[19,'#d74634',12],[16,dark,0],[6,paper,0]]){g.strokeStyle=c;g.lineWidth=z;g.strokeText('FAT LIFE',0,b)}
 g.fillStyle=gold;g.fillText('FAT LIFE',0,0);box(-219,83,438,37,dark);txt('F R O M  T O Y  T O  L E G E N D',0,102,18);g.restore()
 btn('PROVA SERRANDA',42,333,298,pilotStart,gold,49,21);btn('PROVA NY FAT',356,333,267,labStart,mint,49,21);btn('PROVA TRATTI',639,333,277,()=>{testBag();data.cap=3;returnBag='title';openPaint('book');bookBack=true},gold,49,21);btn(data.ready?'▶ CONTINUA':'▶ START',42,403,policeEnabled?270:425,start,gold,61,24);if(policeEnabled)btn('PROVA FUGA',344,403,270,demo,mint,61,23);btn("PROVA ZAINO",policeEnabled?646:491,403,policeEnabled?270:425,testBag,paper,61,23);box(0,500,960,40,dark);txt('MOTT HAVEN   /   ALPHA  0.2.7',480,520,17);fullscreen()
@@ -1591,16 +1613,16 @@ const centers=[
  [[141,390,643,895],[135,385,637,893],[144,394,649,897],[138,386,640,894],[142,395,646,900]],
  [[193,505,833],[192,508,829],[183,493,817],[188,505,825],[189,498,825]]
 ];
-function npcSprite(id,side,col,x,y,k=4,base=true){
+function npcSprite(g,id,side,col,x,y,k=4,base=true){
  const a=cast[id],[l,t,w,b]=frames[side][id][col],im=sprites[side];
  const walking=side===1||side===2, pass=walking&&col%2, body=(a.height+(id===2?2:0))*k;
  const height=Math.round(body+(walking? (pass?0:-.7)*k:0));
  const s=height/b, left=Math.round(x+(l-centers[side][id][col])*s);
  const foot=Math.round(y+k*(walking?(pass?1.05:1.22):1.24));
- if(base)shadow(x,y,k,id===0?1.14:.95)
+ if(base)shadow(g,x,y,k,id===0?1.14:.95)
  g.drawImage(im,l-2,t-2,w+4,b+4,left-Math.round(2*s),foot-height-Math.round(2*s),Math.round((w+4)*s),Math.round((b+4)*s));
 }
-function shadow(x,y,k,m=1){
+function shadow(g,x,y,k,m=1){
  g.save();g.translate(x,y);
  for(let [a,b,w,v,alpha] of [[-2,-.4,12.4,3.8,.22],[-.3,0,9.3,2.4,.31],[0,0,6.1,1.35,.20]]){
    g.fillStyle='rgba(20,12,34,'+alpha+')';g.beginPath();g.ellipse(a*k,b*k,w*k*m,v*k,-.125,0,Math.PI*2);g.fill()
@@ -1618,7 +1640,7 @@ const encounters = {
   Hardware: {
     'Big Sal': [[1.74,.48]], Frank: [[6.72,1.54]],
     Denise: patrol,
-    Hector: [[11.4,-3.6]], Ana: [[14.8,.53]], Sam: [[-.9,-6.2]]
+    Hector: [[10.32,-3.6]], Ana: [[14.8,.53]], Sam: [[-.9,-6.2]]
   },
   Grocery: {
     Rivera: [[13.4,.58]], Rosa: [[8.33,.53]], Andy: [[6.92,-3.65]],
@@ -1862,7 +1884,7 @@ function placeResidents(){
  for(const {i,x:ox,y:oy} of sites){
   for(const [id,lx,ly,u,v,w,h,px,py,radius] of flResidents[i]){
    const x=ox+lx,y=oy+ly,r=radius/100
-   residents.push({id,x,y,still:{u,v,w,h,px,py}})
+   residents.push({id,x,y,flip:mirroredPoses.has(id),still:{u,v,w,h,px,py}})
    solids.push([x-r,y-r,x+r,y+r])
    // The folding tables are already in the same sprite as the player
    // on the right. Reserve their ground without drawing a second table.
@@ -1889,6 +1911,14 @@ function curb(x,y){
 }
 function project(x,y){return [96*(x-y),48*(x+y)+curb(x,y)]}
 const wall=(a,x,y,w,d)=>solids.push([a.x+x-.255,a.y+y-.255,a.x+x+w+.255,a.y+y+d+.255])
+// These furnishings are already painted into transparent scenery. Keep the
+// unpadded dimensions for depth. Only navigation needs the writer's radius.
+const fixtures=[]
+function fixture(a,x,y,w,d,rise){
+ wall(a,x,y,w,d)
+ const X=a.x+x,Y=a.y+y
+ fixtures.push({site:a.i,X,Y,w,d,rise,u:128*(X-Y),v:64*(X+Y)})
+}
 function piece(a,p,x,y,w,d,z=1,pad=125){
  const X=a.x+x,Y=a.y+y
  pieces.push({i:a.i,p,X,Y,w,d,z,ox:96*(a.x-a.y),oy:48*(a.x+a.y),
@@ -1910,8 +1940,8 @@ function initWorld(){
   if(i===1){wall(a,8,0,4,.21);wall(a,13.7,0,4.3,.21)}
   if(i===2){
    piece(a,-1,7,-8,10,7,390,185)
-   for(let [x,y] of [[14.5,-6.27],[8.51,-2.43]])wall(a,x-.85,y-.85,1.7,1.7)
-   for(let [x,y] of [[10.62,-6.88],[13,-1.77]])wall(a,x,y,1.84,.49)
+   for(let [x,y] of [[14.5,-6.27],[8.51,-2.43]])fixture(a,x-.85,y-.85,1.7,1.7,74)
+   for(let [x,y] of [[10.62,-6.88],[13,-1.77]])fixture(a,x,y,1.84,.49,128)
    wall(a,6,-7.9,.9,2.1);wall(a,2,0,2,.63);wall(a,11,-9,2,.63)
   }
   if(i===3||i===4){
@@ -1919,10 +1949,21 @@ function initWorld(){
    piece(a,0,0,-14,18,14,370,170);piece(a,9,0,0,n,.1,142,24)
    wall(a,0,0,m,.06);wall(a,m+1,0,n-m-1,.06)
    if(i===3){for(let x of [2,16])wall(a,x-.12,-6.6,.24,.22)}
-   else for(let r of [[7.96,-12,5.08,2],[5,-6.62,4.44,1],[11,-6,5,4],[1.1,-3.9,1.72,1.72],[14.56,-12.52,1.72,1.72],[3.32,-1.8,1.87,.5]])wall(a,...r)
+   else {
+    fixture(a,7.96,-12,5.08,2,235)
+    fixture(a,5,-6.62,4.44,1,215)
+    fixture(a,11,-6,5,4,36)
+    fixture(a,1.1,-3.9,1.72,1.72,74)
+    fixture(a,14.56,-12.52,1.72,1.72,74)
+    fixture(a,3.32,-1.8,1.87,.5,128)
+   }
   }
   if(i===7)wall(a,13.3,-6.86,.8,3.8)
-  if(i===8){wall(a,5.97,-8,3.78,1.25);wall(a,14.87,-11.72,1.72,1.72);wall(a,7.18,-1.98,1.85,.49)}
+  if(i===8){
+   wall(a,5.97,-8,3.78,1.25)
+   fixture(a,14.87,-11.72,1.72,1.72,74)
+   fixture(a,7.18,-1.98,1.85,.49,128)
+  }
   if(i===9){
    wall(a,0,-8,10,2.14);piece(a,2,13.9,-17,3.2,20,500,40)
    for(let x of [14.2,16.35])for(let y of [-14,-8,-2])wall(a,x,y,.68,.59)
@@ -1937,7 +1978,8 @@ function initWorld(){
    const way=(fix[n.name]||encounters[n.block][n.name]).map(([x,y])=>[a.x+x,a.y+y])
    if(n.name==='Ana')for(const pt of way){pt[0]-=1;pt[1]-=2}
    const [x,y]=way[0]
-   people.push({...n,x,y,way,idx:0,step:1,cycle:0,walk:false,wait:n.id%5*.44})
+   const flip=way.length===1&&mirroredPoses.has(n.name)
+   people.push({...n,x,y,way,flip,idx:0,step:1,cycle:0,walk:false,wait:n.id%5*.44})
  }
  for(const n of people)if(n.way.length===1)solids.push([n.x-.39,n.y-.39,n.x+.39,n.y+.39])
  initTiles()
@@ -2106,8 +2148,8 @@ function action(name){
    let x=h.x+u*k,y=h.y+v*k
    if(!clear([h.x,h.y],[x,y])){
      if(!manual){path=[];task='';return}
-     if(valid(x,h.y))y=h.y
-     else if(valid(h.x,y))x=h.x
+     if(x!==h.x&&clear([h.x,h.y],[x,h.y]))y=h.y
+     else if(y!==h.y&&clear([h.x,h.y],[h.x,y]))x=h.x
      else return
    }
    const dx=x-h.x,dy=y-h.y,dist=Math.hypot(dx,dy)
@@ -2145,7 +2187,8 @@ function start(){
   o.depthIndex=pieces.indexOf(o)+1
   o.l=a.x;o.r=a.x+a.w;o.t=a.y;o.b=a.y+a.h
  }
- placeResidents();dressing.init();prepareStreets()
+ for(const f of fixtures)f.piece=pieces.find(o=>o.i===f.site&&o.p===(f.site===2?-1:0))
+ placeResidents();piazze.init();dressing.init();prepareStreets()
  front()
  if(auraTest&&valid(...auraStart)){
   ;[h.x,h.y]=auraStart;h.dir=0;center();active=true
@@ -2153,17 +2196,17 @@ function start(){
  started=time
  const params=new URLSearchParams(location.search),tour=params.get('tour'),zone=params.get('zona')?.toUpperCase()
  const item=trials08.find(v=>v[0]===tour)
- const personView=residentViews.find(z=>z.id===zone)
+ const personView=[...residentViews,...piazze.views].find(z=>z.id===zone)
  if(item)try08(item)
  else if(personView)focusProps(personView)
  else if(dressing.requested)focusProps(dressing.requested)
 }
-function writer(){
+function writer(g){
  const [x,y]=screen(h.x,h.y),k=scale()*actorScale
  const index=[1,3,0,3,1,5,2,5][h.dir]*4+(h.walking?[1,2,3,0][Math.floor(h.cycle)%4]:0)
  const [l,t,w,b]=poses[index]
  const width=w*162/b
- shadow(x,y,3*k)
+ shadow(g,x,y,3*k)
  g.save();g.translate(x,y);g.scale((h.dir>=3&&h.dir<=5)?-k:k,k)
  try{
    if(useIdle||!okSprite(writerSheet))throw Error('writer missing')
@@ -2802,7 +2845,7 @@ function drawMoving(visible,inFront,M){
    bounds(a,z,45*k,78*k,22*k)
    list.push(n)
  }
- const actor=n=>n===h?writer():n.still?drawResident(n):drawPerson(n)
+ const actor=n=>paintActor(n,M)
  const fence=o=>{g.save();g.transform(...M);renderPiece(o,g);g.restore()}
  if(dressing.mode<0){
   list.sort((a,b)=>a.x+a.y-b.x-b.y).forEach(actor)
@@ -2831,28 +2874,79 @@ function behind(o,x,y){
  if(o.i===8&&o.p===0)d=6
  return Math.max(a,b,0)<Math.min(a+o.w,b+d,(o.z+130)/96)
 }
-function drawResident(n){
+// A single scratch surface isolates the actor from all previously drawn
+// people and street props. Only use it when the feet are behind a fixture.
+const actorLayer=layer(352,324),actorInk=actorLayer.getContext('2d')
+function paintActor(n,M){
+ const [x,y]=screen(n.x,n.y),left=x-176,top=y-280
+ let masked=false
+ for(const f of fixtures){
+  if(n.x>=f.X+f.w||n.y>=f.Y+f.d)continue
+  const u=f.u+M[4],v=f.v+M[5],a=128*f.w,b=128*f.d
+  if(x+150<u-b||x-150>u+a||y+30<v-f.rise||y-262>v+(a+b)/2)continue
+  const o=f.piece
+  if(!o.el)continue
+  if(!masked){
+   actorInk.setTransform(1,0,0,1,-left,-top)
+   actorInk.clearRect(left,top,actorLayer.width,actorLayer.height)
+   drawActor(actorInk,n)
+   masked=true
+  }
+  // Clip to the projection of just this object. Reuse the current layer's
+  // alpha so the spaces between slats stay open at both resolutions.
+  const q=actorInk
+  q.save()
+  q.beginPath()
+  q.moveTo(u,v-f.rise-4)
+  q.lineTo(u+a+5,v+a/2-f.rise-4)
+  q.lineTo(u+a+5,v+a/2+5)
+  q.lineTo(u+a-b,v+(a+b)/2+5)
+  q.lineTo(u-b-5,v+b/2+5)
+  q.lineTo(u-b-5,v+b/2-f.rise-4)
+  q.closePath();q.clip()
+  q.globalCompositeOperation='destination-out'
+  q.transform(...M)
+  renderPiece(o,q)
+  q.restore()
+ }
+ if(masked)g.drawImage(actorLayer,left,top)
+ else drawActor(g,n)
+}
+function drawActor(g,n){
+ if(n===h)writer(g)
+ else if(n.still)drawResident(g,n)
+ else drawPerson(g,n)
+}
+function drawResident(g,n){
  const [x,y]=screen(n.x,n.y),{u,v,w,h:height,px,py}=n.still
  const k=scale()*3*actorScale
  // A seated figure can occupy more ground than a standing neighbour.
  const spread=Math.min(1.55,Math.max(.92,w/96))
- shadow(x,y,k,spread)
- if(n.id==='S082'||n.id==='S085')shadow(x-(n.id==='S082'?83:63),y,k,.88)
- g.drawImage(residentAtlas,u,v,w,height,x-px,y-py,w,height)
+ shadow(g,x,y,k,spread)
+ if(n.id==='S082'||n.id==='S085')shadow(g,x-(n.id==='S082'?83:63),y,k,.88)
+ if(n.flip){
+   g.save();g.translate(x,y);g.scale(-1,1)
+   g.drawImage(residentAtlas,u,v,w,height,-px,-py,w,height)
+   g.restore()
+ }else g.drawImage(residentAtlas,u,v,w,height,x-px,y-py,w,height)
 }
 const framesForNPC=new Map()
-function drawPerson(n){
+function drawPerson(g,n){
  const [x,y]=screen(n.x,n.y),k=scale()*3*actorScale
  if(n.id===1){
   const t=elapsed%15,p=t<3?0:t<3.6?1:t<5?2:t<5.55?1:t<12?0:t<13?1:0
-  npcSprite(0,p?3:0,p===2?2:0,x,y,k);return
+  npcSprite(g,0,p?3:0,p===2?2:0,x,y,k);return
  }
- if(n.walk&&n.id<=5){npcSprite(n.id-1,n.right?1:2,Math.floor(n.cycle)%4,x,y,k);return}
- shadow(x,y,k)
+ if(n.walk&&n.id<=5){npcSprite(g,n.id-1,n.right?1:2,Math.floor(n.cycle)%4,x,y,k);return}
+ shadow(g,x,y,k)
  if(n.way.length>1&&n.id>5){
   const pose=n.walk?1+Math.floor(n.cycle)%4:0,dir=n.dir??1,key=n.id*40+dir*5+pose
   if(!framesForNPC.has(key))framesForNPC.set(key,sprite(n,dir,pose))
   g.drawImage(framesForNPC.get(key),x-20*k,y-62*k,40*k,64*k)
+ }else if(n.flip){
+   g.save();g.translate(x,y);g.scale(-1,1)
+   resident(g,n.id,0,k,n.h*k)
+   g.restore()
  }else resident(g,n.id,x,y+k,n.h*k)
 }
 function target(a,b){
@@ -2985,8 +3079,13 @@ function trialMenu(){
 }
 
  // The V3 prop footprints are installed before building the walkable grid.
- const dressing=createPropTrial({sites,lots,pieces,solids,wall,layer,coverage,W,H})
- let viewMenu=false,edgePage=true,peoplePage=false
+ const piazze=createPiazzali({sites,solids,pieces,coverage,behind,layer,curb,W,H,section(){
+   const s=scale()
+   if(auraSize!==s)makeMask(s)
+   return [auraMask,auraMask.width/density,auraMask.height/density,auraShape.cy*s]
+ }})
+ const dressing=createPropTrial({piazze,sites,lots,pieces,solids,wall,layer,coverage,W,H})
+ let piazzaPage=false,viewMenu=false,edgePage=true,peoplePage=false
  function focusProps(z){
   const site=sites[z.site],x=site.x+z.start[0],y=site.y+z.start[1]
   viewMenu=routeMenu=false
@@ -3000,16 +3099,20 @@ function trialMenu(){
  function showViews(){
   box(0,0,960,540,'#141222')
   txt('VISTE',48,43,27,ivory,'left')
-  tag(170,20,180,44,'STRADE E RETRI',()=>{peoplePage=false;edgePage=true},!peoplePage&&edgePage?deep:ivory,16,!peoplePage&&edgePage?accent:'#352b40')
-  tag(357,20,167,44,'FRONTI E CORTI',()=>{peoplePage=false;edgePage=false},!peoplePage&&!edgePage?deep:ivory,16,!peoplePage&&!edgePage?accent:'#352b40')
-  tag(538,20,145,44,'NPC',()=>{peoplePage=true},peoplePage?deep:ivory,16,peoplePage?accent:'#302638')
+  function tab(x,w,label,selected,fn){
+    tag(x,20,w,44,label,fn,selected?deep:ivory,15,selected?accent:'#352b40')
+  }
+  tab(153,154,'STRADE E RETRI',!piazzaPage&&!peoplePage&&edgePage,()=>{piazzaPage=peoplePage=false;edgePage=true})
+  tab(313,154,'FRONTI E CORTI',!piazzaPage&&!peoplePage&&!edgePage,()=>{piazzaPage=peoplePage=edgePage=false})
+  tab(473,78,'NPC',peoplePage,()=>{piazzaPage=false;peoplePage=true})
+  tab(557,126,'PIAZZALI',piazzaPage,()=>{piazzaPage=true;peoplePage=false})
   tag(690,20,110,44,'MAPPA',()=>viewMenu=false,ivory,16,'#352b40')
   tag(810,20,106,44,'CHIUDI',mapToggle,ivory,16,'#352b40')
-  txt(peoplePage?'100 persone in 10 zone':edgePage?'12 punti fra strade e vicoli':'11 punti fra facciate e cortili',48,95,16,ivory,'left')
+  txt(piazzaPage?'10 soste a Mott Haven':peoplePage?'100 persone in 10 zone':edgePage?'12 punti fra strade e vicoli':'11 punti fra facciate e cortili',48,95,16,ivory,'left')
   if(dressing.mode===3)tag(418,76,185,39,dressing.green?'ERBACCE   ON':'ERBACCE   OFF',()=>{dressing.toggleGrass();invalidate()},ivory,15,'#352b40')
   const labels=['VAI SUBITO','A PIEDI']
   labels.forEach((label,i)=>tag(634+i*144,76,138,39,label,()=>quick=!i,quick===!i?deep:ivory,14,quick===!i?accent:'#302638'))
-  const views=peoplePage?residentViews:edgePage?edgeViews:propZones
+  const views=piazzaPage?piazze.views:peoplePage?residentViews:edgePage?edgeViews:propZones
   views.forEach((z,i)=>{
    const x=48+440*(i%2),y=132+65*Math.floor(i/2)
    box(x,y,428,58,'#302638')
@@ -3026,7 +3129,7 @@ function trialMenu(){
    hud.save();box(x,y+3,w,b,'#140c1850')
    box(x,y,w,b,bg)
    box(x,y,w,2,'#ffffff14')
-   hud.textBaseline='middle';hud.textAlign='center';hud.fillStyle=color;hud.font='bold '+n+'px monospace'
+   hud.textBaseline='middle';hud.textAlign='center';hud.fillStyle=color;hud.font='bold '+n+'px Helvetica, "Helvetica Neue", Arial, sans-serif'
    hud.fillText(s,x+w/2,y+b/2+1,w-12);hud.restore()
    if(fn)controls.push([x,y,w,b,fn])
  }
@@ -3037,7 +3140,7 @@ function trialMenu(){
    txt('MOTT HAVEN',42,45,30,ivory,'left')
    txt('SOUTH BRONX  /  1985',263,48,15,accent,'left')
    tag(798,20,125,45,'CHIUDI',mapToggle,ivory,16,'#302638')
-   tag(474,20,105,45,'VISTE',()=>{viewMenu=true;edgePage=true;peoplePage=false},ivory,16,'#352b40')
+   tag(474,20,105,45,'VISTE',()=>{viewMenu=true;piazzaPage=false;edgePage=true;peoplePage=false},ivory,16,'#352b40')
    mapContent()
  }
  function overlay04(){
@@ -3047,7 +3150,7 @@ function trialMenu(){
    hud.beginPath();hud.moveTo(0,3);hud.lineTo(7,0);hud.lineTo(14,3);hud.lineTo(21,0);hud.lineTo(21,16);hud.lineTo(14,19);hud.lineTo(7,16);hud.lineTo(0,19);hud.closePath();hud.moveTo(7,0);hud.lineTo(7,16);hud.moveTo(14,3);hud.lineTo(14,19);hud.stroke();hud.restore()
    const name=currentName()
    tag(131,13,Math.max(143,36+name.length*10),43,name,null,ivory,16)
-   tag(675,13,128,43,'08.2  /  2×',null,ivory,16)
+   tag(675,13,128,43,'08.4  /  2×',null,ivory,16)
    tag(806,13,84,43,'18:30',()=>{},accent,17)
    if(auraTest&&!wide&&!pouch.open&&!radio.open)tag(418,13,154,43,task==='aura'?'FERMA PROVA':'PROVA AURA',testPass,task==='aura'?accent:ivory,16)
    tag(893,13,54,43,'',toggleFull)
@@ -3096,8 +3199,8 @@ function trialMenu(){
    for(const [a,b,w,h,fn] of controls)if(x>=a&&x<=a+w&&y>=b&&y<=b+h){fn();return true}
    return overview85
  }
- return { start,render,move,target,buttons,key,sources:[...sources,...wallImages,...dressing.images,residentAtlas],prepareWriter,invalidate,people,residents,stops,jump,center,visit,shutterArt,preparePaint,restoreBag,
-  h,route,screen,action,valid,front,get state(){return {props:dressing.mode,grass:dressing.green,edgePage,peoplePage,objects:dressing.count,propSolids:dressing.obstacles,viewMenu,hd,task,path,overview85,shop85,mode,zoom:review.zoom,wide,draws,ready,useIdle,density,hudDraws,offthread:!!decoder,tiles:terrain.length,selected:selected.map(o=>o.layer.tag),loaded:selected.filter(o=>o.high).length}}}
+ return { start,render,move,target,buttons,key,sources:[...sources,...wallImages,...dressing.images,...piazze.images,residentAtlas],prepareWriter,invalidate,people,residents,stops,jump,center,visit,shutterArt,preparePaint,restoreBag,
+  h,route,screen,action,valid,front,get state(){return {props:dressing.mode,grass:dressing.green,edgePage,peoplePage,piazzaPage,objects:dressing.count,propSolids:dressing.obstacles,viewMenu,hd,task,path,overview85,shop85,mode,zoom:review.zoom,wide,draws,ready,useIdle,density,hudDraws,offthread:!!decoder,tiles:terrain.length,selected:selected.map(o=>o.layer.tag),loaded:selected.filter(o=>o.high).length}}}
 })(g)
 function pilotStreet(){return scene04.render()}
 function move85(dt){scene04.move(dt)}

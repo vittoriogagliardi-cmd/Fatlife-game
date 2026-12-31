@@ -1,7 +1,7 @@
 // FAT LIFE · independent street dressing trial on the Play 08 camera.
 // Artwork and collisions share one world-space instance. The graphics use
 // HD pixels throughout, including the 16 px drop and the raised loading dock.
-function createPropTrial({sites, lots, pieces, solids, wall, layer, coverage, W, H}) {
+function createPropTrial({piazze,sites, lots, pieces, solids, wall, layer, coverage, W, H}) {
  const images={}
  for(const key of ['arredi','volumi','resti','suolo']){
   const im=images[key]=new Image()
@@ -26,9 +26,34 @@ function createPropTrial({sites, lots, pieces, solids, wall, layer, coverage, W,
   '09':['v9-0','v9-1','v9-2'], '10':['v9-1','v9-2']
  }
  let baseline=0,mode=-1,objects=[],floor=[],bodies=[],lastFrame=[]
+ // P36 has pale matte pixels between its rails. Clip the atlas at native
+ // resolution once, retaining the original wheels, straps and loading lip.
+ let truck=null
+ function handTruck(){
+  if(truck)return truck
+  const [key,u,v,w,h]=propFrames.P36.rect
+  truck=layer(w,h)
+  const q=truck.getContext('2d')
+  const outline=new Path2D(
+   'M0 123 L14 115 Q6 92 27 81 L31 28 Q32 17 42 10 L55 1 Q61 0 59 6 L46 15 Q38 22 37 34 L58 41 Q59 23 71 18 L82 10 Q87 10 85 16 L72 24 Q65 28 64 41 L59 98 Q66 91 77 98 Q90 106 78 125 Q69 138 55 129 L37 142 L0 126Z '+
+   'M37 39 L46 42 L43 69 L34 66Z M50 43 L58 46 L55 73 L47 70Z '+
+   'M34 71 L43 75 L41 94 Q39 85 33 84Z M47 76 L54 78 L52 103 L45 100Z '+
+   'M45 106 L52 108 L51 114 L38 110 L39 108 L44 109Z')
+  q.clip(outline,'evenodd')
+  q.drawImage(images[key],u,v,w,h,0,0,w,h)
+  truck.addEventListener('contextrestored',()=>{truck=null})
+  return truck
+ }
  const frameAtlas=(q,rect,x,y)=>{
   const [key,u,v,w,h,l,t]=rect
+  if(rect===propFrames.P36.rect){q.drawImage(handTruck(),x+l,y+t);return}
   q.drawImage(images[key],u,v,w,h,x+l,y+t,w,h)
+ }
+ // Boxes sit on their lower face. A second, displaced ellipse underneath
+ // makes them look airborne. Apply the same rule to the V3 street piles.
+ const unshaded=new Set(['P13','P14','P16','P20','P25','P26','P48','P56','P77','P78'])
+ function addShadow(item){
+  if(!unshaded.has(item.id))makePart(item,null,2,shadowFor(item.id))
  }
  function shadowFor(id){
   if(shadows.has(id))return shadows.get(id)
@@ -39,13 +64,15 @@ function createPropTrial({sites, lots, pieces, solids, wall, layer, coverage, W,
   const node=layer(Math.ceil(l+w+h*.41+10),t+Math.ceil(depth+14))
   const q=node.getContext('2d')
   q.translate(l,t)
-  if(h>30&&id!=='P86'){
+  if(h>30&&id!=='P86'&&id!=='P36'){
    q.save();q.transform(.94,.05,-.39,-.19,0,0)
    frameAtlas(q,def.rect,0,0);q.restore()
    q.globalCompositeOperation='source-in';q.fillStyle='rgba(22,15,32,.235)'
    q.fillRect(-l,-t,node.width,node.height);q.globalCompositeOperation='source-over'
   }
-  for(const [x,y,a,b,alpha] of [[2,0,spread,depth,.51],[-1,1,spread*.67,depth*.6,.63]]){
+  const contacts=id==='P36'?[[-22,-12,12,4,.46],[23,4,14,4,.51],[-13,6,25,8,.35]]:
+    [[2,0,spread,depth,.51],[-1,1,spread*.67,depth*.6,.63]]
+  for(const [x,y,a,b,alpha] of contacts){
    q.save();q.translate(x,y)
    q.rotate(['P09','P35','P53','P51','P17','P59','P40'].includes(id)?-.27:.03)
    q.scale(a,b)
@@ -91,7 +118,7 @@ function createPropTrial({sites, lots, pieces, solids, wall, layer, coverage, W,
     objects.push(item)
     if(solid)wall(site,lx-w/2,ly-d/2,w,d)
     if(def.ground)makePart(item,def.ground,1)
-    if(!tier&&!def.flat)makePart(item,null,2,shadowFor(id))
+    if(!tier&&!def.flat)addShadow(item)
     makePart(item,def.rect,def.flat?0:3)
    }
   }
@@ -110,7 +137,7 @@ function createPropTrial({sites, lots, pieces, solids, wall, layer, coverage, W,
     objects.push(item)
     wall(site,lx-w/2,ly-d/2,w,d)
     if(def.ground)makePart(item,def.ground,1)
-    else makePart(item,null,2,shadowFor(id))
+    else addShadow(item)
     makePart(item,def.rect,3)
    }
    margins.make(objects.filter(o=>o.solid))
@@ -208,8 +235,9 @@ function createPropTrial({sites, lots, pieces, solids, wall, layer, coverage, W,
   }
   const list=actors.map(n=>({y:n.y,z:n.x+n.y,actor:n}))
   for(const p of bodies)if(visible(p))list.push({y:p.obj.y,z:p.obj.depth,part:p})
-  list.sort((a,b)=>a.z-b.z)
-  const draw=r=>r.actor?actor(r.actor):paint(g,r.part,tx,ty)
+  if(piazze)piazze.insert(g,M,list,bounds,actors[0],green)
+  else list.sort((a,b)=>a.z-b.z)
+  const draw=r=>r.piazza?r.piazza():r.actor?actor(r.actor):paint(g,r.part,tx,ty)
   // Fence panels split the street into two planes independently of the hero.
   if(front.length){
    const line=front[0].Y
@@ -251,4 +279,147 @@ function clipPropGround(q,id,dock){
   q.closePath()
   q.clip('evenodd')
  }
+}
+
+// Play 08.4 · coordinates are relative to the owning block. Each stop has a
+// separate writer landing point, a solid base, and independently sorted extras.
+function createPiazzali({sites,solids,pieces,coverage,behind,layer,curb,section,W,H}){
+ const atlas=[[0,0,96,194],[200,0,63,173],[400,0,89,184],[600,0,82,192],[0,210,104,196],[200,210,89,192],[400,210,77,185],[600,210,82,173],[0,420,99,191],[200,420,68,181],[400,420,91,189],[600,420,83,193],[0,630,99,78],[160,630,68,94],[320,630,37,58],[480,630,130,79],[640,630,122,63]]
+ const sizes={"metro":[2.1,4.36,480,360],"ice":[4.25,1.79,480,560],"news":[2.08,1.28,480,430],"phone":[1.55,0.63,480,430],"van":[1.64,4.02,480,430],"piragua":[1.12,0.58,480,430],"hotdog":[1.33,0.68,480,430],"fruit":[2.16,0.93,480,430],"photo":[1.44,0.86,480,430],"cargo":[1.703125,4.0234375,480,512]}
+ const stops=[
+["metro","3 Av – 138 St",8,19.47,-2.15,19.05,1.34,[[10,19.94,0.97],[12,21.24,-4.49,0.86],[13,20.88,-4.08,0.72],[14,20.79,-3.69,0.67],[14,18.22,-1.04,0.74]]],
+["ice","Gelati · Willow",4,20.89,-2.85,19.09,-0.5,[[3,21.21,-0.95],[15,18.13,-2.45,0.84],[13,18.27,-3.44,1.09],[14,18.38,-2.99],[14,18.13,-3.88,0.8],[14,23.24,-3.85,0.85]]],
+["news","Edicola · Cypress Court",2,18.31,0.07,16.9,1.05,[[2,17.86,1.42],[12,19.58,-1.23,0.81],[13,17.03,-0.73,0.78],[14,16.91,-0.38,0.88],[14,19.59,-0.57,0.82]]],
+["phone","Telefoni · Bakery",1,0.15,-4.52,2.25,-3.25,[[12,-1.19,-5,0.85],[13,-0.78,-5.27,0.72],[14,-1.3,-4.62,0.76],[14,0.89,-5.02,0.92]]],
+["van","Furgone · Ramos Auto",7,20.78,-3.25,19.48,-1.62,[[11,21.27,-0.55],[16,19.24,-4.18,1.15],[12,19.26,-5.49,1.06],[13,19.67,-4.94,1.35],[13,19.75,-2.9,0.85],[14,19.6,-2.44],[14,19.73,-3.5],[14,21.73,-1.45,0.88]]],
+["piragua","Piragua · Handball",3,18.25,0.25,17.26,1.42,[[0,18.56,-0.72],[1,18.37,1.18],[15,19.38,-0.54,0.74],[13,19.49,-1.08,0.85],[14,19.54,-1.4],[14,17.38,-0.19,0.67]]],
+["hotdog","Hot dog · Big Sal’s",0,18,-0.34,16.81,0.93,[[4,18.56,-1.39],[5,18.24,0.81],[12,19.54,-1.48,0.9],[13,19.59,-0.95],[14,19.48,-0.59,0.78],[14,17.02,-0.88,0.69]]],
+["fruit","Frutta · Willow",4,20.38,-11.65,19.25,-10.03,[[6,22.13,-11.76],[7,20.77,-10.48],[15,18.65,-11.72,0.92],[13,18.67,-12.43,0.97],[14,18.6,-12.04,0.8],[14,21.6,-12.43,0.91]]],
+["photo","Fototessera · Sound Avenue",6,19.26,-7.12,18.75,-4.32,[[8,18.72,-5.65],[9,19.64,-5.5],[12,19.46,-8.32,0.78],[14,18.43,-6.85],[13,18.41,-6.28,0.72],[14,18.45,-6.05,0.61]]],
+["cargo","Container · Freight Yard",9,21.14,-9.1,20.56,-6.29,[[16,21.25,-6.35,1.15],[13,20.51,-6.85,1.27],[14,20.24,-7.36,0.94],[14,20.34,-7.69,0.91],[14,21.86,-6.95],[12,20.7,-11.78],[13,21.64,-11.71,1.04],[14,21.37,-11.42,0.97]]]
+]
+ const views=stops.map(([,name,site,,,x,y],i)=>({id:'Q'+String(i+1).padStart(2,'0'),site,name,start:[x,y]}))
+ const images={},rows=[]
+ for(const key of [...Object.keys(sizes),'extras']){
+   const im=images[key]=new Image()
+   im.src='play084/'+key+'.webp'
+ }
+ function init(){
+   rows.length=0
+   for(const [key,,i,cx,cy,,,details] of stops){
+     const site=sites[i], [a,b,u,v]=sizes[key]
+     function place(id,l,t,k=1){
+       const x=site.x+l,y=site.y+t,base=id<0,grass=id===13||id===14
+       const sx=Math.round(128*(x-y)),sy=Math.round(64*(x+y)+curb(x,y)*4/3)
+       const pad=base?.255:id<12?.36:.35*k,A=base?a/2:0,B=base?b/2:0
+       if(!grass)solids.push([x-A-pad,y-B-pad,x+A+pad,y+B+pad])
+       const rect=base?[0,0,960,key==='metro'?640:800]:atlas[id]
+       const w=Math.round(rect[2]*k),h=Math.round(rect[3]*k)
+       const X=sx-(base?u:Math.round(w/2)),Y=sy-(base?v:h-Math.round(id<12?8:h*.2))
+       const cover=pieces.filter(o=>o.p!==9&&behind(o,x,y)&&coverage(o,X*.75,Y*.75,(X+w)*.75,(Y+h)*.75,true))
+       rows.push({id,key,x,y,z:x+y,base,A,B,rect,w,h,X,Y,sx,sy,grass,cover})
+     }
+     place(-1,cx,cy)
+     for(const detail of details)place(...detail)
+   }
+ }
+ const shadow=layer(152,64)
+ {
+   const q=shadow.getContext('2d')
+   q.scale(76,32)
+   const ink=q.createRadialGradient(1,1,0,1,1,1)
+   ink.addColorStop(0,'rgba(21,9,24,.87)');ink.addColorStop(.52,'rgba(21,9,24,.45)');ink.addColorStop(1,'rgba(21,9,24,0)')
+   q.fillStyle=ink;q.fillRect(0,0,2,2)
+ }
+ const scratch=layer(960,800),ctx=scratch.getContext('2d')
+ function rear(p,n){return n.x<p.x+p.A&&n.y<p.y+p.B}
+ function insert(g,M,list,bounds,hero,green){
+   const tx=Math.round(M[4]),ty=Math.round(M[5]),large=[]
+   const hx=Math.round(128*(hero.x-hero.y)),hy=Math.round(64*(hero.x+hero.y)+curb(hero.x,hero.y)*4/3)
+   for(const p of rows){
+     const {x,y,z,base,id,key,rect,w,h,X,Y,sx,sy,cover}=p
+     const l=X+tx,t=Y+ty
+     if(l>W+80||t>H+40||l+w< -80||t+h< -40||p.grass&&!green)continue
+     bounds(l+w/2,t,w/2+80,40,h+40)
+     function paint(){
+       const now=performance.now()
+       let target=0
+       if(base&&rear(p,hero)&&Math.abs(sx-hx)<(p.A+p.B)*128+65&&hy>Y&&hy<Y+h){
+         // Check actual sprite alpha under the writer, including railings.
+         // Sample a 1:8 occupancy mask built once from the decoded image.
+         if(!p.alpha){
+           const probe=layer(w/8,h/8),ink=probe.getContext('2d')
+           ink.drawImage(images[key],0,0,w/8,h/8)
+           p.alpha=ink.getImageData(0,0,w/8,h/8).data
+         }
+         const margin=p.goal?61:47
+         for(let j=Math.max(0,Math.floor((hy-Y-191)/8));!target&&j<Math.min(h/8,(hy-Y+14)/8);j++)
+           for(let i=Math.max(0,Math.floor((hx-X-margin)/8));i<Math.min(w/8,(hx-X+margin)/8);i++)
+             if(p.alpha[(j*w/8+i)*4+3]>153){target=1;break}
+       }
+       if(base){
+         const dt=now-(p.last??-Infinity)
+         p.last=now;p.goal=target
+         p.open=dt>475?target:target?Math.min(1,p.open+dt/290):Math.max(0,p.open-dt/330)
+       }
+       const cut=base&&p.open>0
+       const clip=cover.length||cut
+       const q=clip?ctx:g,dx=clip?0:l,dy=clip?0:t
+       if(clip)q.clearRect(0,0,w,h)
+       if(!base){
+         const r=id<12?49:w*.64
+         g.drawImage(shadow,sx+tx-r,sy+ty-r*.37,r*2,r*.74)
+       }
+       const person=!base&&id<12&&Math.abs(sx-hx)<72&&sy>hy&&sy-hy<176
+       if(person){q.save();q.globalAlpha=.38}
+       q.drawImage(images[base?key:'extras'],...rect,dx,dy,w,h)
+       if(person)q.restore()
+       if(!clip)return
+       q.save();q.globalCompositeOperation='destination-out'
+       for(const o of cover){
+         q.globalAlpha=1-(o.open||0)
+         q.drawImage(o.high||o.layer.low,(o.l+o.ox)*4/3-X,(o.t+o.oy)*4/3-Y,o.layer.w*4/3,o.layer.h*4/3)
+       }
+       if(cut){
+         // Retain a dark sill at the real footprint. Fade the upper volume
+         // and clear its remaining pixels where the player would be hidden.
+         const [mask,mw,mh,dy]=section()
+         q.globalAlpha=p.open*.84
+         q.fillStyle='#000'
+         q.fillRect(0,0,w,h)
+         q.globalAlpha=p.open
+         q.drawImage(mask,Math.round(hx-X-mw/2),Math.round(hy-Y-dy-mh/2),mw,mh)
+         q.globalCompositeOperation='destination-over'
+         q.globalAlpha=p.open*.75
+         const a=p.A*128,b=p.B*128,u=sx-X,v=sy-Y
+         q.beginPath()
+         for(const [x,y] of [[-a,-b],[a,-b],[a,b],[-a,b]])q.lineTo(u+x-y,v+(x+y)/2)
+         q.closePath()
+         q.fillStyle='#211c28';q.fill();q.lineWidth=4;q.strokeStyle='#665249';q.stroke()
+       }
+       q.restore()
+       g.drawImage(scratch,0,0,w,h,l,t,w,h)
+     }
+     ;(base?large:list).push({x,y,z,spot:p,piazza:paint})
+   }
+   list.sort((a,b)=>a.z-b.z)
+   // Resolve long footprints against the near edges rather than one point.
+   for(const item of large){
+     const p=item.spot
+     let index=list.findIndex(r=>r.z>item.z)
+     if(index<0)index=list.length
+     let lo=0,hi=list.length
+     for(let i=0;i<list.length;i++){
+       const r=list[i],n=r.actor||r.spot||r.part.obj
+       if(Math.abs(128*(n.x-n.y)-p.sx)>(p.A+p.B)*128+48)continue
+       if(rear(p,n))lo=Math.max(lo,i+1)
+       else hi=Math.min(hi,i)
+     }
+     index=Math.min(hi,Math.max(index,lo))
+     const heroIndex=list.findIndex(r=>r.actor===hero)
+     if(heroIndex>=0)index=rear(p,hero)?Math.max(index,heroIndex+1):Math.min(index,heroIndex)
+     list.splice(index,0,item)
+   }
+ }
+ return {views,init,insert,images:Object.values(images)}
 }

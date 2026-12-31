@@ -62,8 +62,8 @@ const flResidents = [
     ["S033",3.18,-7.55,536,415,131,192,46,187,39], // Indica la strada
     ["S034",4.24,-7.56,675,415,81,196,41,191,39], // Ascolta
     ["S036",16.76,-3.56,837,415,105,142,45,137,44], // Sedia pieghevole
-    ["S063",0.76,-5.21,496,826,122,149,50,144,48], // Chitarra acustica
-    ["S068",1.95,-5.46,1076,826,109,188,44,183,39], // Violino
+    ["S063",1.55,-5.93,496,826,122,149,50,144,48], // Chitarra acustica
+    ["S068",2.6,-6.07,1076,826,109,188,44,183,39], // Violino
     ["S085",7.14,-3.36,100,1241,140,146,98,141,44], // Domino
     ["S086",6.54,-2.76,248,1241,106,142,47,137,44], // Carte in mano
   ],
@@ -124,6 +124,22 @@ const flResidents = [
     ["S096",18.43,-2.61,1311,1241,98,139,40,134,44], // Sacchetto di carta
   ],
 ]
+
+// Mirror only these stationary poses around their own foot pivots. A change
+// of camera or map view must never change where a person is looking. Keep
+// the chess, dice, domino and pointing pairs in their original directions.
+const mirroredPoses = new Set([
+  'Frank','Ana','S004','S015','S016','S050',                       // Hardware
+  'Andy','Rivera','Lou','S047','S020','S052','S012','S079',        // Grocery
+  'Alma','S024','S028','S026','S073','S009',                      // Cypress
+  'Leon','Dre','S037','S066','S040','S090',                       // Handball
+  'Mae','Skip','Nell','S068','S027','S011','S036','S030',          // Willow
+  'Ruth','Jean','S074','S080','S076','S010','S025',                // Laundry
+  'Keisha','Otis','Ray','Cal','S038','S059','S039',                // Records
+  'Luis','S049','S042','S001','S092',                             // Ramos
+  'Pepe','Milly','S053','S051','S060','S057','S099',               // School
+  'Nico','June','S055','S096','S044','S095'                        // Freight
+])
 
 // Feet of the writer, in the same site-local coordinates as the residents.
 const residentViews = [
