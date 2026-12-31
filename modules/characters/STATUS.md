@@ -79,3 +79,13 @@ Prova integrata da develop c80d40a in play08.html, MAPPA → VISTE → PIAZZALI.
 ## 31/12/2026 · Writer 01 · Da approvare
 
 Cinque alternative originali accanto al writer estratto da Play 08.3. [Tavola](https://chatgpt.com/library?file_id=libfile_bf5a70d268d48191aacb262ab95d27ca&account_id=personal) · [Metro](https://chatgpt.com/library?file_id=libfile_e8943bb3e7988191af529c64db692f44&account_id=personal). Verifica visiva su fondale Metro V1 a 1920 × 1080, altezza nominale 192 px. Studi statici più dettagliati del riferimento. Scelta richiesta a Vittorio prima di uniformare la grana e studiare retro, borsa e otto direzioni. Nessuna modifica al gioco o alla Bible.
+
+## 31/12/2026 · Borse 01 · Design Bible 2.61
+
+Vittorio ha approvato Sport (iniziale), Workwear e Military, chiuse e aperte. [Confronto 2×](https://chatgpt.com/library?file_id=libfile_559a951107188191a8c0e613dfcb7218&account_id=personal) · [Inventari](https://chatgpt.com/library?file_id=libfile_88183106a1908191b31141dbcbdc9794&account_id=personal).
+
+Prossima build su develop · dalla radice usare `node modules/characters/bags/build.mjs`. Esegue build.mjs e integra nel solo dist/index.html le sei immagini di skins.json e il codice bags.js. Il comando standard da solo non carica la variante. Nessuna modifica a main, ai moduli vicini o alla pagina sorgente condivisa.
+
+Clothing, settore 06 · tocco sulla facciata, percorso al banco, acquisto e uso. Prezzo di prova $5 per alternativa, da confermare da Master Control. Inventario condiviso con sei spray, tre marker, tappini, Blackbook e Walkman. Salvataggio nel record esistente. Nessun cambio al corpo del Writer.
+
+Test su HTML develop ff57cdf · applicazione e sintassi, sei immagini decodificate, test isolato Node Canvas dei tre stati, acquisti senza doppio addebito, fondi insufficienti, ripristino, slot e Blackbook. Chromium locale non disponibile. Mancano collaudo completo del percorso, Walkman e trascinamento su iPad. Master Control deve richiamare l'assemblatore del modulo per la prossima release.
