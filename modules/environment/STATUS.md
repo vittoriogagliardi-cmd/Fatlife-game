@@ -120,3 +120,11 @@ Base [2ed501b](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/2ed5
 - A Cypress Court l’ostacolo era presente, ma il gioco disegnava il writer sopra la seduta anche con i piedi dietro lo schienale. In `play08.html`, `fixture` e `paintActor` usano l’impronta al suolo e la sagoma dell’arredo per nascondere la parte coperta di writer e NPC. Applicato alle due panchine di Cypress, a quelle di Willow e Public School, alle aiuole e ai giochi di Willow. Invariati livelli HD, sezione dinamica degli edifici e luce delle 18:30.
 - In WebKit provati i 16 approcci alle quattro panchine, simulando sia il tocco sia la pressione continua. Verificata a 2× la resa davanti e dietro le sedute. Restano da valutare la fluidità e il contatto su iPad fisico.
 - Vittorio, verifica se al passaggio rasente la seduta le gambe restano coperte dietro lo schienale e tornano visibili davanti e alle estremità.
+
+## 31/12/2026 · Master Control · Allineamento dei moduli
+
+[Regole comuni](../../AGENTS.md) · Design Bible v2.55 · Base verificata [7cd8b34](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/7cd8b34c404597dfafae22be0fcb47e2c28fae68) su `develop`. [Play 08.3](../../play08.html) in prova. La [08.2](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=025dd05) resta pubblicata.
+
+**Da approvare · Panchine e giochi.** Le due panchine di Cypress Court, quella di Willow e quella di Public School usano la posizione dei piedi per coprire le gambe dietro lo schienale. Verificare su iPad il passaggio anche alle estremità e alle aiuole di Willow, insieme a Props e NPC. La sezione dinamica degli edifici resta approvata.
+
+I 26 livelli HD coincidono con quelli della 08.2. Restano da valutare gli esterni di Handball e Willow, separatamente dal padiglione approvato. Clothing con Tony’s resta provvisorio e Sound City V1.1 in prova.

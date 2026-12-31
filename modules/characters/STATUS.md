@@ -61,3 +61,11 @@ Base [2ed501b](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/2ed5
 - [Posizioni e orientamenti](static100/residents.js) · Invertiti orizzontalmente 44 dei 100 statici e 22 persone ferme del cast. Scelta stabile per ogni posa, con sguardi rivolti in direzioni diverse a Ramos Auto. Invariati appoggio dei piedi, coppie ai tavoli e direzioni di chi cammina. Spostati Hector presso Keys e due musicisti a Willow per evitare gli ingombri.
 - In WebKit, verificati i 150 personaggi, l’accesso in prossimità di ciascuno dei 100 statici e le tappe degli 11 passanti in 180 secondi simulati. Controllo visivo delle scene a 2×. Prova fisica su iPad da completare.
 - Vittorio, in MAPPA → VISTE → NPC verifica se a Ramos Auto gli sguardi risultano naturali e se a Cypress e Willow i gruppi restano leggibili. La selezione delle pose è da confermare.
+
+## 31/12/2026 · Master Control · Allineamento dei moduli
+
+[Regole comuni](../../AGENTS.md) · Design Bible v2.55 · Base verificata [7cd8b34](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/7cd8b34c404597dfafae22be0fcb47e2c28fae68) su `develop`. [Play 08.3](../../play08.html) in prova. La [08.2](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=025dd05) resta pubblicata.
+
+**Da approvare · Distribuzione e sguardi.** Verificati nei dati 50 personaggi del cast, di cui 11 in movimento, e 100 statici distinti. Le 66 pose riorientate nella 08.3 riguardano 44 statici e 22 persone ferme del cast. Otto passanti usano ancora la grafica semplificata.
+
+In MAPPA → VISTE → NPC controllare su iPad i tavoli di Cypress N03 e Willow N05, la densità di Handball N04 e gli sguardi a Ramos N08. Verificare gli appoggi vicino a sedute e aiuole con Environment e Props. Restano da confermare composizione e orientamenti.

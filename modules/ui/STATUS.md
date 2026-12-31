@@ -68,3 +68,11 @@ Vittorio ha chiesto di ridurre al minimo i passaggi dell’interfaccia. [Prova p
 ## 31/12/2026 · Walkman · Prossima build
 
 - [ ] Reintrodurre la schermata di selezione delle cassette del Walkman nella prossima build, come richiesto da Vittorio. [Riferimento LCD 01](https://fatlife-mott-haven-lcd01.chictoad4098.chatgpt.site/ui.html#cassette). La prova LCD 02 resta invariata.
+
+## 31/12/2026 · Master Control · Allineamento dei moduli
+
+[Regole comuni](../../AGENTS.md) · Design Bible v2.55 · Base verificata [7cd8b34](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/7cd8b34c404597dfafae22be0fcb47e2c28fae68) su `develop`. [Play 08.3](../../play08.html) in prova. La [08.2](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=025dd05) resta pubblicata.
+
+**In corso · Interfaccia minima.** Motion 02 con PRESS START è approvata e pubblicata nella 08.2. Helvetica è confermata per l’interfaccia. Le prove [LCD 01](lcd01/README.md) e [LCD 02](lcd02/build.cjs) applicano già la tipografia. La loro integrazione nella pagina comune resta da approvare. Verificare su iPad borsone, minimappa, percorso a piedi, scelta del colore alla porta e comandi di disegno.
+
+**Walkman · richiesta confermata.** Verificato nel codice che la 08.2 e la 08.3 condivisa mantengono EJECT e le cinque cassette. Il selettore è disponibile anche nella LCD 01. La variante ridotta LCD 02 lo sostituisce con lo scorrimento fra i nastri. Lasciare intatto il prototipo e reintrodurre la scelta visiva nella prossima build dell’interfaccia ridotta. Controllare che la scelta del nastro sia separata dall’apertura di NTS con Play.

@@ -106,3 +106,11 @@ Base [2ed501b](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/2ed5
 - [Distribuzione](v3/quartiere.js) · 167 ingombri su 294 elementi. Aggiunti quelli di tre radio, due skateboard e un pallone. I residui piatti restano percorribili. Ora anche lo scorrimento laterale del writer controlla tutto il tratto.
 - WebKit a 2× · 7.280 prove sui 364 ingombri complessivi, 23.585 controlli della griglia, 520 percorsi calcolati senza errori. Il comando ERBACCE mantiene il numero di ostacoli.
 - Vittorio, verifica su iPad se il carrello è pulito e se le basi di scatole e cassette poggiano sul pavimento. Confermare la resa prima di pubblicare.
+
+## 31/12/2026 · Master Control · Allineamento dei moduli
+
+[Regole comuni](../../AGENTS.md) · Design Bible v2.55 · Base verificata [7cd8b34](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/7cd8b34c404597dfafae22be0fcb47e2c28fae68) su `develop`. [Play 08.3](../../play08.html) in prova. La [08.2](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=025dd05) resta pubblicata.
+
+**Da approvare · Appoggi e passaggi.** Verificati nei dati i 294 elementi della distribuzione V3. Gli ingombri dei props passano da 161 a 167 nella 08.3 per tre radio, due skateboard e un pallone. I 364 ingombri citati nei test precedenti comprendono anche gli altri ostacoli del mondo.
+
+Su iPad controllare la trasparenza tra i montanti del carrello P36 da Big Sal’s, la base di cartoni e cassette da Rivera e il passaggio radente alle sedute con Environment e NPC. Restano da confermare la resa degli appoggi e la fluidità nelle zone dense.
