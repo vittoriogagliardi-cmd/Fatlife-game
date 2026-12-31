@@ -120,3 +120,8 @@ Su iPad controllare la trasparenza tra i montanti del carrello P36 da Big Sal’
 Aggiunti dieci WebP e un atlante in play084/. Il modulo props.js espone createPiazzali con geometria, punti di appoggio, ordinamento e dissolvenze. Alle dieci postazioni si aggiungono 12 personaggi, 12 accumuli, 12 cespugli e 24 ciuffi. Si passa da 364 a 398 ingombri. Nessuna sovrapposizione degli ingombri aggiunti. ERBACCE agisce sul verde, senza cambiare le collisioni. Gli asset sono statici. Provare gli sportelli di gelati ed edicola e il bordo del container su iPad.
 
 Prova integrata da develop c80d40a in play08.html, MAPPA → VISTE → PIAZZALI. Avvio diretto con ?zona=Q02. Verifica locale con node build.mjs e 510 tragitti calcolati dai dieci settori alle 43 viste e agli otto itinerari. La pubblicazione è autorizzata da Vittorio. La valutazione delle nuove scene su dispositivo resta aperta.
+
+
+## 31/12/2026 · Telefoni · Da approvare
+
+Q04 spostata da Bakery a Handball, Q11 Plumbing Supply, Q12 Public School. Singola P05 e dettagli Bakery invariati. Build locale 08.5, 400 ingombri, 590 tragitti su 590 (10 settori × 45 viste, 8 tour e 6 accessi telefonici), 11 percorsi NPC liberi. Preview privata Telefoni-2x.jpg. Master Control / UI: aggiornare il sottotitolo fisso 10 soste in play08.html usando piazze.views.length (ora 12) e versione cache di props.js alla prossima pubblicazione. Nessuna modifica a main.
