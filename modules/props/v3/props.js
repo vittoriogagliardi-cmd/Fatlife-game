@@ -285,18 +285,20 @@ function clipPropGround(q,id,dock){
 // separate writer landing point, a solid base, and independently sorted extras.
 function createPiazzali({sites,solids,pieces,coverage,behind,layer,curb,section,W,H}){
  const atlas=[[0,0,96,194],[200,0,63,173],[400,0,89,184],[600,0,82,192],[0,210,104,196],[200,210,89,192],[400,210,77,185],[600,210,82,173],[0,420,99,191],[200,420,68,181],[400,420,91,189],[600,420,83,193],[0,630,99,78],[160,630,68,94],[320,630,37,58],[480,630,130,79],[640,630,122,63]]
- const sizes={"metro":[2.1,4.36,480,360],"ice":[4.25,1.79,480,560],"news":[2.08,1.28,480,430],"phone":[1.55,0.63,480,430],"van":[1.64,4.02,480,430],"piragua":[1.12,0.58,480,430],"hotdog":[1.33,0.68,480,430],"fruit":[2.16,0.93,480,430],"photo":[1.44,0.86,480,430],"cargo":[1.703125,4.0234375,480,512]}
+ const sizes={"metro":[2.1,4.36,480,360],"ice":[4.25,1.79,480,560],"news":[2.08,1.28,480,430],"phone":[0.63,1.55,480,430],"van":[1.64,4.02,480,430],"piragua":[1.12,0.58,480,430],"hotdog":[1.33,0.68,480,430],"fruit":[2.16,0.93,480,430],"photo":[1.44,0.86,480,430],"cargo":[1.703125,4.0234375,480,512]}
  const stops=[
 ["metro","3 Av – 138 St",8,19.47,-2.15,19.05,1.34,[[10,19.94,0.97],[12,21.24,-4.49,0.86],[13,20.88,-4.08,0.72],[14,20.79,-3.69,0.67],[14,18.22,-1.04,0.74]]],
 ["ice","Gelati · Willow",4,20.89,-2.85,19.09,-0.5,[[3,21.21,-0.95],[15,18.13,-2.45,0.84],[13,18.27,-3.44,1.09],[14,18.38,-2.99],[14,18.13,-3.88,0.8],[14,23.24,-3.85,0.85]]],
 ["news","Edicola · Cypress Court",2,18.31,0.07,16.9,1.05,[[2,17.86,1.42],[12,19.58,-1.23,0.81],[13,17.03,-0.73,0.78],[14,16.91,-0.38,0.88],[14,19.59,-0.57,0.82]]],
-["phone","Telefoni · Bakery",1,0.15,-4.52,2.25,-3.25,[[12,-1.19,-5,0.85],[13,-0.78,-5.27,0.72],[14,-1.3,-4.62,0.76],[14,0.89,-5.02,0.92]]],
+["phone","Telefoni · Cypress Court",2,18.42,-11.2,19.47,-11.08,[]],
 ["van","Furgone · Ramos Auto",7,20.78,-3.25,19.48,-1.62,[[11,21.27,-0.55],[16,19.24,-4.18,1.15],[12,19.26,-5.49,1.06],[13,19.67,-4.94,1.35],[13,19.75,-2.9,0.85],[14,19.6,-2.44],[14,19.73,-3.5],[14,21.73,-1.45,0.88]]],
 ["piragua","Piragua · Handball",3,18.25,0.25,17.26,1.42,[[0,18.56,-0.72],[1,18.37,1.18],[15,19.38,-0.54,0.74],[13,19.49,-1.08,0.85],[14,19.54,-1.4],[14,17.38,-0.19,0.67]]],
 ["hotdog","Hot dog · Big Sal’s",0,18,-0.34,16.81,0.93,[[4,18.56,-1.39],[5,18.24,0.81],[12,19.54,-1.48,0.9],[13,19.59,-0.95],[14,19.48,-0.59,0.78],[14,17.02,-0.88,0.69]]],
 ["fruit","Frutta · Willow",4,20.38,-11.65,19.25,-10.03,[[6,22.13,-11.76],[7,20.77,-10.48],[15,18.65,-11.72,0.92],[13,18.67,-12.43,0.97],[14,18.6,-12.04,0.8],[14,21.6,-12.43,0.91]]],
 ["photo","Fototessera · Sound Avenue",6,19.26,-7.12,18.75,-4.32,[[8,18.72,-5.65],[9,19.64,-5.5],[12,19.46,-8.32,0.78],[14,18.43,-6.85],[13,18.41,-6.28,0.72],[14,18.45,-6.05,0.61]]],
-["cargo","Container · Freight Yard",9,21.14,-9.1,20.56,-6.29,[[16,21.25,-6.35,1.15],[13,20.51,-6.85,1.27],[14,20.24,-7.36,0.94],[14,20.34,-7.69,0.91],[14,21.86,-6.95],[12,20.7,-11.78],[13,21.64,-11.71,1.04],[14,21.37,-11.42,0.97]]]
+["cargo","Container · Freight Yard",9,21.14,-9.1,20.56,-6.29,[[16,21.25,-6.35,1.15],[13,20.51,-6.85,1.27],[14,20.24,-7.36,0.94],[14,20.34,-7.69,0.91],[14,21.86,-6.95],[12,20.7,-11.78],[13,21.64,-11.71,1.04],[14,21.37,-11.42,0.97]]],
+["phone","Telefoni · Plumbing Supply",0,18.42,-12.6,19.47,-12.48,[]],
+["phone","Telefoni · Ramos Auto",7,18.42,-10.65,19.47,-10.53,[]]
 ]
  const views=stops.map(([,name,site,,,x,y],i)=>({id:'Q'+String(i+1).padStart(2,'0'),site,name,start:[x,y]}))
  const images={},rows=[]
@@ -304,10 +306,34 @@ function createPiazzali({sites,solids,pieces,coverage,behind,layer,curb,section,
    const im=images[key]=new Image()
    im.src='play084/'+key+'.webp'
  }
+ // Rotate the double stand to face +X. Cache the same cutout for rendering and occlusion.
+ let sidePhone
+ function phoneArt(){
+   if(sidePhone)return sidePhone
+   const c=layer(960,800),q=c.getContext('2d')
+   q.translate(960,0);q.scale(-1,1)
+   q.drawImage(images.phone,0,0)
+   // Keep the metal plinths, discard the baked soft shadow below each stand.
+   const pixels=q.getImageData(370,372,222,140),d=pixels.data
+   for(let j=3;j<d.length;j+=4)d[j]=Math.max(0,Math.min(255,(d[j]-219)*8))
+   q.putImageData(pixels,370,372)
+   // Counter-reflect the two enamel labels in the plane of the face.
+   for(const [x,y] of [[395,191],[494,245]]){
+     q.save()
+     q.translate(x,y);q.transform(1,.31,0,1,0,0)
+     q.fillStyle='#242338';q.fillRect(0,0,51,17)
+     q.translate(51,0);q.scale(-1,1)
+     q.fillStyle='#e3c9b2';q.font='bold 14px Helvetica,Arial,sans-serif'
+     q.textAlign='center';q.fillText('Phone',25.5,13,48)
+     q.restore()
+   }
+   sidePhone=c
+   return c
+ }
  function init(){
    rows.length=0
-   for(const [key,,i,cx,cy,,,details] of stops){
-     const site=sites[i], [a,b,u,v]=sizes[key]
+   for(const [key,,i,cx,cy,,,details] of [...stops,[null,null,1,0,0,0,0,[[12,-1.19,-5,0.85],[13,-0.78,-5.27,0.72],[14,-1.3,-4.62,0.76],[14,0.89,-5.02,0.92]]]]){
+     const site=sites[i], [a,b,u,v]=sizes[key]||[]
      function place(id,l,t,k=1){
        const x=site.x+l,y=site.y+t,base=id<0,grass=id===13||id===14
        const sx=Math.round(128*(x-y)),sy=Math.round(64*(x+y)+curb(x,y)*4/3)
@@ -319,7 +345,7 @@ function createPiazzali({sites,solids,pieces,coverage,behind,layer,curb,section,
        const cover=pieces.filter(o=>o.p!==9&&behind(o,x,y)&&coverage(o,X*.75,Y*.75,(X+w)*.75,(Y+h)*.75,true))
        rows.push({id,key,x,y,z:x+y,base,A,B,rect,w,h,X,Y,sx,sy,grass,cover})
      }
-     place(-1,cx,cy)
+     if(key)place(-1,cx,cy)
      for(const detail of details)place(...detail)
    }
  }
@@ -349,7 +375,7 @@ function createPiazzali({sites,solids,pieces,coverage,behind,layer,curb,section,
          // Sample a 1:8 occupancy mask built once from the decoded image.
          if(!p.alpha){
            const probe=layer(w/8,h/8),ink=probe.getContext('2d')
-           ink.drawImage(images[key],0,0,w/8,h/8)
+           ink.drawImage(key==="phone"?phoneArt():images[key],0,0,w/8,h/8)
            p.alpha=ink.getImageData(0,0,w/8,h/8).data
          }
          const margin=p.goal?61:47
@@ -372,7 +398,7 @@ function createPiazzali({sites,solids,pieces,coverage,behind,layer,curb,section,
        }
        const person=!base&&id<12&&Math.abs(sx-hx)<72&&sy>hy&&sy-hy<176
        if(person){q.save();q.globalAlpha=.38}
-       q.drawImage(images[base?key:'extras'],...rect,dx,dy,w,h)
+       q.drawImage(base&&key==='phone'?phoneArt():images[base?key:'extras'],...rect,dx,dy,w,h)
        if(person)q.restore()
        if(!clip)return
        q.save();q.globalCompositeOperation='destination-out'
