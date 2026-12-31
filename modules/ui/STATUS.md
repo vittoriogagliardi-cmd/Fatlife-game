@@ -98,3 +98,9 @@ Vittorio ha chiesto di integrare tutte le modifiche di interfaccia nella pagina 
 La porta di Big Sal’s apre la striscia di colori. Il Blackbook conserva la pagina durante la sessione. Annulla e Fine sono comuni ai due editor. Pulisci è disponibile sul Blackbook. La serranda non offre l’importazione di foto. Il Walkman conserva i comandi grandi e recupera EJECT con tutte e cinque le etichette della LCD 01. Selezionare un nastro e avviare Play restano azioni distinte. I prototipi storici sono separati.
 
 Assemblare con node build.mjs dalla radice di develop. Il pacchetto contiene 55 file, inclusa la scocca in modules/ui/lcd01/case.png. Si conservano gli identificatori di salvataggio, i piazzali e le 26 facciate. Verificati in Chromium touch PRESS START, mappa, percorso, accesso a Q02, scelta della cassetta e del colore, Blackbook, annullamento, salvataggio su serranda e ripresa in verticale. Resta la prova su iPad fisico. Controllare la leggibilità del quadrante durante il movimento e l’accesso agli strumenti con una mano.
+
+## 31/12/2026 · Skyline 02 + Electric Yard · Approvato
+
+Vittorio ha approvato la splash con treno e attacco al climax di Electric Yard. Integrazione per la prossima build dalla base `022be3f`, in [dafIntro](../../play08.html), [modulo](uncle-daf/) e [assemblatore](../../build.mjs). La musica ripete quattro battute fino a PRESS START. Il titolo si compone una volta e rimane visibile. Il tocco ferma subito la musica anche se la strada non è pronta. Se il browser richiede un gesto per riprodurre il suono, Attiva audio è facoltativo. Walkman e salvataggi invariati.
+
+Verificati i 61 file della build, avvio touch in Chromium, due ripetizioni, pausa e ripresa, rotazione, blocco audio simulato, partenza silenziosa e attesa degli asset. Resta la prova su Safari iPad fisico alla prossima release. La versione pubblica resta invariata.

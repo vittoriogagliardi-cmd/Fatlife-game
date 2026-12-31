@@ -43,18 +43,19 @@ if (ids.length !== 100 || ids.some((id, i) => id !== 'S' + String(i + 1).padStar
     views.length !== 10 || views.some(([, id, site], i) => Number(id) !== i + 1 || Number(site) !== i)) {
   throw new Error('Play 08.5: verificare gli NPC S001–S100 e le viste N01–N10')
 }
-const introSheet = 'modules/ui/uncle-daf/motion02.png'
-const intro = readFileSync(new URL('modules/ui/uncle-daf/splash.html', source), 'utf8')
-  .replace('data:image/png;base64,%%ATLAS%%', introSheet)
-if (!html.includes(intro.trim()) || !html.includes('dafIntro.loaded(start85)')) {
-  throw new Error('Play 08.5: verificare la sequenza di avvio Motion 02')
+const introRoot = 'modules/ui/uncle-daf/'
+const intro = readFileSync(new URL(introRoot + 'splash.html', source), 'utf8')
+const introAssets = ['haven.webp','title0.webp','title1.webp','title2.webp','start.png','train.webp','electric-yard.wav']
+if (!html.includes(intro.trim()) || !html.includes('dafIntro.loaded(start85)') ||
+    !introAssets.every(file => intro.includes("'"+file+"'"))) {
+  throw new Error('Play 08.5: verificare Skyline 02 e Electric Yard')
 }
 const squares = ['metro','ice','news','phone','van','piragua','hotdog','fruit','photo','cargo','extras'].map(n=>'play084/'+n+'.webp')
 const lcdCase = 'modules/ui/lcd01/case.png'
 if (!html.includes("shell.src='"+lcdCase+"'") || !html.includes("const syncLCD=mountLCD()")) {
   throw Error('Play 08.5: controllare scocca e avvio della minimappa')
 }
-const paths = [lcdCase, ...squares, ...scripts, ...images, ...propImages, castRoot + 'residents.webp', introSheet]
+const paths = [lcdCase, ...squares, ...scripts, ...images, ...propImages, castRoot + 'residents.webp', ...introAssets.map(name=>introRoot+'skyline/'+name)]
 for (const path of paths) {
   const stat = statSync(new URL(path, source))
   if (!stat.isFile() || !stat.size) throw new Error('Play 08: risorsa non valida ' + path)
@@ -65,4 +66,4 @@ for (const path of paths) {
   copyFileSync(new URL(path, source), target)
 }
 copyFileSync(source, new URL('index.html', output))
-console.log('Play 08.5 · dist/index.html ·', scripts.length, 'script ·', images.length, 'livelli HD ·', propImages.length, 'immagini Props V3 · 1 atlante NPC · 11 immagini piazzali · minimappa LCD · Motion 02')
+console.log('Play 08.5 · dist/index.html ·', scripts.length, 'script ·', images.length, 'livelli HD ·', propImages.length, 'immagini Props V3 · 1 atlante NPC · 11 immagini piazzali · minimappa LCD · Skyline 02 + Electric Yard')

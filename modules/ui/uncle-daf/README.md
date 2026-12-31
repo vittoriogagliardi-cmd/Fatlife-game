@@ -1,25 +1,17 @@
-# Uncle DAF’s Graffiti Simulator · Splash V3 Motion 02
+# Uncle DAF’s Graffiti Simulator · Skyline 02 + Electric Yard
 
-Versione approvata il 30 dicembre 2026 per la prova separata su Play 08.1 e inserita nella Play 08.2 su richiesta di Vittorio. Nessuna traccia audio. Il gioco mantiene i propri controlli e salvataggi.
+Approvata da Vittorio il 31 dicembre 2026 per la prossima build. Il punto di ingresso è `dafIntro` in `play08.html`. Il gioco si prepara durante la sequenza e parte con `dafIntro.loaded(start85)`. Il Walkman è indipendente.
 
-## Asset
+## Sequenza
 
-`motion02.png` contiene 81 celle di 320 × 180 px su una griglia di 9 × 9. Il PNG indicizzato usa 16 colori e conserva i pixel originali. Leggere le celle da sinistra a destra e dall’alto in basso, con indice da zero. Usare il campionamento nearest-neighbor.
+- Il canvas 1920 × 1080 segue l’orientamento della strada. Il fondale è `skyline/haven.webp`. Il treno passa una volta a 24 fps con i palazzi in primo piano.
+- I tre atlanti `title0.webp`, `title1.webp` e `title2.webp` contengono le 81 celle di Motion 02 ricomposte a 576 × 390. Disegnare a 2× senza interpolazione. Il file `motion02.png` rimane il riferimento storico.
+- Il titolo parte dall’esplosione a 12 fps. Dopo il riflesso rimane visibile. PRESS START usa `start.png` dal fotogramma 63 (5,25 s) con nove fotogrammi accesi e tre spenti. Anche durante il lampeggio accetta tocco, Invio o barra spaziatrice.
+- `skyline/electric-yard.wav` è il passaggio approvato da 19,237 s, quattro battute stereo a 48 kHz, 411426 campioni per canale. L’ultimo tratto di 5 ms raccorda la coda all’attacco. Un solo AudioBufferSourceNode ripete il brano senza riavviare la grafica.
+- Se il browser sospende l’audio, toccare la scena o Attiva audio per sbloccarlo. PRESS START entra direttamente in strada anche in silenzio. Il primo tocco arresta la sorgente e chiude il contesto audio anche se le risorse della strada stanno ancora caricando. In background la sequenza va in pausa.
 
-| Celle | Funzione |
-| --- | --- |
-| 0–62 | Esplosione e composizione del titolo a 12 fps |
-| 63–79 | Ingresso di PRESS START e riflesso finale. Il pulsante è attivo dal fotogramma 63. |
-| 79 e 80 | Titolo fermo con pulsante visibile o spento. Continuare la cadenza di 9 fotogrammi accesi e 3 spenti, con origine al fotogramma 63. |
+## Verifica
 
-## Generazione
+Dalla radice eseguire `node build.mjs` e servire `dist/` via HTTP. Il comando verifica che la pagina contenga il frammento di `splash.html` e copia i sette asset. Per la prova separata, `node modules/ui/uncle-daf/build.mjs` crea `play08-uncle-daf.html` con i soli asset dell’apertura incorporati. Servirla dalla radice.
 
-Dalla radice del progetto con Node 18 o successivo eseguire `node build.mjs`. La build comune controlla che `play08.html` includa la sequenza di `splash.html` e copia `motion02.png` in `dist/modules/ui/uncle-daf/`.
-
-Per una prova separata eseguire `node modules/ui/uncle-daf/build.mjs` e servire `play08-uncle-daf.html` dalla radice con le risorse della build di partenza. Sulla 08.2 il generatore incorpora solo l’atlante nel file di prova. Sulla 08.1 aggiunge anche la sequenza. Non modifica gli ingressi ufficiali.
-
-La pagina carica il gioco durante la splash. Il primo clic, tocco sul pulsante o Invio conferma l’avvio. Il codice attende la preparazione delle risorse prima di chiamare `start85` una sola volta. Per ripetere la sequenza ricaricare la pagina.
-
-## Verifica su iPad
-
-Controllare il formato in orizzontale e dopo una rotazione. Lasciare la pagina aperta oltre dieci secondi e verificare che il titolo resti visibile. Toccare PRESS START, controllare 2× e 18:30, aprire MAPPA e tornare in strada. Passare a un’altra scheda durante la presentazione e riprendere la prova.
+Attendere almeno 18 secondi, cambiare scheda, tornare, ruotare il telefono, toccare PRESS START. Verificare che il titolo non si ripeta, che la musica si interrompa e che ci sia un solo ingresso in strada. Ripetere con riproduzione automatica bloccata e su rete lenta.

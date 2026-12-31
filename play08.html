@@ -18,17 +18,19 @@
 <main><canvas width="960" height="540" id="screen1"></canvas><div id="district05"><div id="buildings05"></div><canvas id="streetHD"></canvas></div></main>
 <style>
 #boot{display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:#070210;letter-spacing:normal;font:700 15px Helvetica, "Helvetica Neue", Arial, sans-serif;z-index:100}
-#daf-stage{position:absolute;transform-origin:center;background:#0000bd;overflow:hidden}
+#daf-stage{position:absolute;transform-origin:center;background:#231122;overflow:hidden}
 #daf-frame{cursor:default;image-rendering:pixelated;image-rendering:crisp-edges}
 #daf-start{position:absolute;left:30%;bottom:0;width:40%;height:9%;min-height:44px;background:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #daf-start:focus-visible{outline:2px solid #fff94b;outline-offset:-3px}
-#daf-status{position:absolute;bottom:0;left:0;right:0;color:#fff94b;background:#0000bd;font-size:clamp(10px,1.35vw,22px);line-height:1.55}
+#daf-status{position:absolute;bottom:0;left:0;right:0;color:#fff94b;background:#231122;font-size:clamp(10px,1.35vw,22px);line-height:1.55}
 #daf-retry{position:absolute;inset:30% 10%;background:#070210;color:#fff94b;border:2px solid currentColor;font:inherit;cursor:pointer}
+#daf-sound{position:absolute;bottom:0;right:1%;min-height:44px;padding:0 10px;font:inherit;font-size:clamp(11px,1.3vw,16px);background:transparent;color:#ffe4ad;border:0;text-shadow:1px 1px 2px #070210;cursor:pointer}
 </style>
 <div id="boot">
  <div id="daf-stage">
-  <canvas id="daf-frame" role="img" aria-label="Uncle DAF’s Graffiti Simulator" width="320" height="180"></canvas>
+  <canvas id="daf-frame" role="img" aria-label="Uncle DAF’s Graffiti Simulator" width="1920" height="1080"></canvas>
   <button type="button" id="daf-start" aria-label="Press Start · Avvia il gioco" hidden></button>
+  <button type="button" id="daf-sound" hidden>Attiva audio</button>
   <div id="daf-status" role="status" hidden></div>
   <button type="button" id="daf-retry" hidden>Caricamento interrotto · Tocca per riprovare</button>
  </div>
@@ -38,8 +40,58 @@ const dafIntro=(()=>{
   const root=document.getElementById('boot'),stage=document.getElementById('daf-stage')
   const canvas=document.getElementById('daf-frame'),ctx=canvas.getContext('2d',{alpha:false})
   const button=document.getElementById('daf-start'),retry=document.getElementById('daf-retry'),status=document.getElementById('daf-status')
-  const sheet=new Image(),fps=12
+  const folder='modules/ui/uncle-daf/skyline/'
+  const files=['haven.webp','title0.webp','title1.webp','title2.webp','start.png','train.webp']
+  const [sky,...pages]=files.map(()=>new Image())
+  let available=false
   let elapsed=0,previousTick=null,drawn=-1,timer,ready=false,accepted=false,failed=false,gameStart=null
+  // Dedicated context. The game and Walkman never inherit a playing source.
+  const sound=document.getElementById('daf-sound')
+  let audio,track,source
+  function soundHint(){
+    sound.hidden=!available||!audio||audio.state==='running'||document.hidden||accepted||failed
+  }
+  function stopMusic(){
+    sound.hidden=true
+    if(!audio)return
+    audio.onstatechange=null
+    if(source){source.stop();source.disconnect()}
+    audio.close().catch(()=>{})
+    audio=source=track=null
+  }
+  function playMusic(){
+    if(!audio||accepted||failed||document.hidden)return
+    if(audio.state!=='running')audio.resume().catch(soundHint)
+    if(available&&track&&!source){
+      source=audio.createBufferSource()
+      source.buffer=track
+      source.loop=true
+      source.connect(audio.destination)
+      source.start(0)
+    }
+    soundHint()
+  }
+  async function loadMusic(){
+    try{
+      const Context=window.AudioContext||window.webkitAudioContext
+      if(!Context)return
+      const context=audio=new Context()
+      context.onstatechange=soundHint
+      const response=await fetch(folder+'electric-yard.wav')
+      if(!response.ok)throw Error('Electric Yard '+response.status)
+      const buffer=await context.decodeAudioData(await response.arrayBuffer())
+      if(audio!==context)return
+      track=buffer
+      if(available)playMusic()
+    }catch(error){
+      if(!accepted&&!failed)console.warn('Musica iniziale non disponibile',error)
+      stopMusic()
+    }
+  }
+  // An optional gesture unlocks sound. Never consume a tap on PRESS START.
+  stage.addEventListener('click',e=>{
+    if(e.target!==button&&audio?.state!=='running')playMusic()
+  })
   // Match fitScreen() in landscapePlay, including phones locked in portrait.
   function fit(){
     const v=window.visualViewport
@@ -69,31 +121,57 @@ const dafIntro=(()=>{
     [window.visualViewport,'resize'],[window.visualViewport,'scroll'],
     [document,'fullscreenchange'],[document,'webkitfullscreenchange']
   ]
-  function draw(n){
-    if(n===drawn)return
+  let trainFrame=-1
+  function draw(n,rail){
     ctx.imageSmoothingEnabled=false
-    ctx.drawImage(sheet,(n%9)*320,Math.floor(n/9)*180,320,180,0,0,320,180)
-    drawn=n
+    if(n!==drawn){
+      if(drawn<0)ctx.drawImage(sky,0,0)
+      else if(n<79||drawn<79)ctx.drawImage(sky,384,0,1152,780,384,0,1152,780)
+      if(n<79||drawn<79){
+        const page=pages[Math.floor(n/30)]
+        ctx.drawImage(page,n%6*576,Math.floor(n%30/6)*390,576,390,384,0,1152,780)
+      }
+      ctx.drawImage(sky,696,980,528,84,696,980,528,84)
+      if(n>=63&&n!==80)ctx.drawImage(pages[3],0,n<65?0:42,264,42,696,980,528,84)
+      drawn=n
+    }
+    if(rail===trainFrame)return
+    trainFrame=rail
+    // Restore only the viaduct. Mask the roofs on the left and the brick wall on the right.
+    ctx.drawImage(sky,517,800,1128,80,517,800,1128,80)
+    if(rail>=240)return
+    const dx=8*(rail-141)
+    ctx.save()
+    ctx.beginPath()
+    ctx.rect(517,800,137,23)
+    ctx.rect(654,800,19,18)
+    ctx.rect(673,800,972,80)
+    ctx.clip()
+    ctx.drawImage(pages[4],985+dx,813+Math.round(dx*.009))
+    ctx.restore()
   }
   function tick(){
     if(document.hidden||accepted||failed)return
     const now=performance.now()
-    if(previousTick!==null)elapsed+=Math.min(elapsed>=6600?1000:150,now-previousTick)
+    if(previousTick!==null)elapsed+=now-previousTick
     previousTick=now
-    const frame=Math.floor(elapsed*fps/1000)
-    // 0..79 contain the complete animation. Only the prompt changes after that.
-    draw(frame<80?frame:((frame-63)%12>=9?80:79))
+    const rail=Math.floor(elapsed*24/1000),frame=Math.floor(rail/2)
+    const phase=(frame-63)%12
+    draw(frame<80?frame:(phase>=9?80:79),Math.min(rail,240))
     if(frame>=63&&!ready){ready=true;button.hidden=false}
-    const delay=frame<80?1:((frame-63)%12>=9?12:9)-(frame-63)%12
-    timer=setTimeout(tick,Math.max(4,Math.ceil((frame+delay)*1000/fps-elapsed)))
+    // One train pass. After ten seconds only wake up for the blinking prompt.
+    const next=rail<240?(rail+1)/24:(frame+(phase>=9?12:9)-phase)/12
+    timer=setTimeout(tick,Math.max(4,Math.ceil(next*1000-elapsed)))
   }
   function resume(){
-    if(!document.hidden)refit()
+    if(document.hidden){
+      if(audio?.state==='running')audio.suspend().catch(()=>{})
+    }else refit()
     clearTimeout(timer);previousTick=null
-    if(!document.hidden&&sheet.naturalWidth&&!failed){
-      drawn=-1
-      if(accepted)draw(80)
-      else tick()
+    if(!document.hidden&&available&&!failed){
+      drawn=trainFrame=-1
+      if(accepted)draw(80,240)
+      else {playMusic();tick()}
     }
   }
   function cleanup(){
@@ -108,25 +186,26 @@ const dafIntro=(()=>{
   }
   function fail(error){
     if(failed)return
-    console.error(error);failed=true;clearTimeout(timer)
+    console.error(error);failed=true;stopMusic();clearTimeout(timer)
     button.hidden=status.hidden=true;retry.hidden=false
     retry.onclick=()=>location.reload()
   }
   function launch(){
     if(!accepted||!gameStart||failed)return
-    try{gameStart();cleanup();sheet.removeAttribute('src');gameStart=null}
+    try{gameStart();cleanup();[sky,...pages].forEach(img=>img.removeAttribute('src'));gameStart=null}
     catch(error){fail(error)}
   }
   function enter(){
     if(!ready||accepted||failed)return
-    accepted=true;clearTimeout(timer);button.hidden=true
-    draw(80)
+    accepted=true;stopMusic();clearTimeout(timer);button.hidden=true
+    draw(80,trainFrame)
     if(!gameStart){status.textContent='MOTT HAVEN · CARICAMENTO…';status.hidden=false}
     launch()
   }
   function key(e){
     if(failed)return
     e.stopImmediatePropagation()
+    if(e.target===sound)return
     if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)enter()}
   }
   button.addEventListener('click',enter)
@@ -136,9 +215,15 @@ const dafIntro=(()=>{
   document.addEventListener('visibilitychange',resume)
   canvas.addEventListener('contextrestored',resume)
   fit()
-  sheet.onload=resume
-  sheet.onerror=()=>fail(new Error('Motion 02'))
-  sheet.src='modules/ui/uncle-daf/motion02.png'
+  const music=loadMusic()
+  const images=Promise.all([sky,...pages].map((img,i)=>new Promise((resolve,reject)=>{
+    img.onload=resolve
+    img.onerror=()=>reject(new Error(files[i]))
+    img.src=folder+files[i]
+  })))
+  // A slow or unavailable soundtrack must never lock the start screen.
+  images.then(()=>Promise.race([music,new Promise(resolve=>setTimeout(resolve,900))]))
+    .then(()=>{available=true;resume()}).catch(fail)
   return {loaded(fn){gameStart=fn;launch()},fail}
 })()
 </script>
