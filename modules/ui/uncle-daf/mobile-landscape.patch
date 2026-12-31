@@ -1,0 +1,169 @@
+--- a/modules/ui/uncle-daf/splash.html
++++ b/modules/ui/uncle-daf/splash.html
+@@ -1,6 +1,6 @@
+ <style>
+ #boot{display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:#070210;letter-spacing:normal;font:700 15px monospace;z-index:100}
+-#daf-stage{position:relative;background:#0000bd;overflow:hidden}
++#daf-stage{position:absolute;transform-origin:center;background:#0000bd;overflow:hidden}
+ #daf-frame{cursor:default;image-rendering:pixelated;image-rendering:crisp-edges}
+ #daf-start{position:absolute;left:30%;bottom:0;width:40%;height:9%;min-height:44px;background:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ #daf-start:focus-visible{outline:2px solid #fff94b;outline-offset:-3px}
+@@ -22,14 +22,35 @@
+   const button=document.getElementById('daf-start'),retry=document.getElementById('daf-retry'),status=document.getElementById('daf-status')
+   const sheet=new Image(),fps=12
+   let elapsed=0,previousTick=null,drawn=-1,timer,ready=false,accepted=false,failed=false,gameStart=null
++  // Match fitScreen() in landscapePlay, including phones locked in portrait.
+   function fit(){
+-    const css=getComputedStyle(root)
+-    const w=root.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight)
+-    const h=root.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom)
+-    const k=Math.min(w/320,h/180)
+-    stage.style.width=(320*k)+'px'
+-    stage.style.height=(180*k)+'px'
+-  }
++    const v=window.visualViewport
++    const css=getComputedStyle(root),pad=side=>parseFloat(css['padding'+side])||0
++    const w=(v?.width||innerWidth)-pad('Left')-pad('Right')
++    const h=(v?.height||innerHeight)-pad('Top')-pad('Bottom')
++    if(w<=0||h<=0)return
++    const rotate=h>w
++    const scale=Math.min((rotate?h:w)/320,(rotate?w:h)/180)
++    Object.assign(stage.style,{
++      width:(320*scale)+'px',height:(180*scale)+'px',
++      left:(pad('Left')+w/2+(v?.offsetLeft||0))+'px',
++      top:(pad('Top')+h/2+(v?.offsetTop||0))+'px',
++      transform:'translate(-50%,-50%) rotate('+(rotate?90:0)+'deg)'
++    })
++  }
++  let layoutFrame,layoutTimer
++  function refit(){
++    fit()
++    cancelAnimationFrame(layoutFrame)
++    clearTimeout(layoutTimer)
++    layoutFrame=requestAnimationFrame(fit)
++    layoutTimer=setTimeout(fit,260)
++  }
++  const layoutEvents=[
++    [window,'resize'],[window,'orientationchange'],[window.screen?.orientation,'change'],
++    [window.visualViewport,'resize'],[window.visualViewport,'scroll'],
++    [document,'fullscreenchange'],[document,'webkitfullscreenchange']
++  ]
+   function draw(n){
+     if(n===drawn)return
+     ctx.imageSmoothingEnabled=false
+@@ -49,6 +70,7 @@
+     timer=setTimeout(tick,Math.max(4,Math.ceil((frame+delay)*1000/fps-elapsed)))
+   }
+   function resume(){
++    if(!document.hidden)refit()
+     clearTimeout(timer);previousTick=null
+     if(!document.hidden&&sheet.naturalWidth&&!failed){
+       drawn=-1
+@@ -59,9 +81,10 @@
+   function cleanup(){
+     clearTimeout(timer)
+     window.removeEventListener('keydown',key,true)
+-    window.removeEventListener('resize',fit)
++    cancelAnimationFrame(layoutFrame)
++    clearTimeout(layoutTimer)
++    for(const [target,event] of layoutEvents)target?.removeEventListener(event,refit)
+     window.removeEventListener('pageshow',resume)
+-    window.visualViewport?.removeEventListener('resize',fit)
+     document.removeEventListener('visibilitychange',resume)
+     canvas.removeEventListener('contextrestored',resume)
+   }
+@@ -90,8 +113,7 @@
+   }
+   button.addEventListener('click',enter)
+   window.addEventListener('keydown',key,true)
+-  window.addEventListener('resize',fit)
+-  window.visualViewport?.addEventListener('resize',fit)
++  for(const [target,event] of layoutEvents)target?.addEventListener(event,refit)
+   window.addEventListener('pageshow',resume)
+   document.addEventListener('visibilitychange',resume)
+   canvas.addEventListener('contextrestored',resume)
+--- a/play08.html
++++ b/play08.html
+@@ -18,7 +18,7 @@
+ <main><canvas width="960" height="540" id="screen1"></canvas><div id="district05"><div id="buildings05"></div><canvas id="streetHD"></canvas></div></main>
+ <style>
+ #boot{display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:#070210;letter-spacing:normal;font:700 15px monospace;z-index:100}
+-#daf-stage{position:relative;background:#0000bd;overflow:hidden}
++#daf-stage{position:absolute;transform-origin:center;background:#0000bd;overflow:hidden}
+ #daf-frame{cursor:default;image-rendering:pixelated;image-rendering:crisp-edges}
+ #daf-start{position:absolute;left:30%;bottom:0;width:40%;height:9%;min-height:44px;background:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ #daf-start:focus-visible{outline:2px solid #fff94b;outline-offset:-3px}
+@@ -40,14 +40,35 @@
+   const button=document.getElementById('daf-start'),retry=document.getElementById('daf-retry'),status=document.getElementById('daf-status')
+   const sheet=new Image(),fps=12
+   let elapsed=0,previousTick=null,drawn=-1,timer,ready=false,accepted=false,failed=false,gameStart=null
++  // Match fitScreen() in landscapePlay, including phones locked in portrait.
+   function fit(){
+-    const css=getComputedStyle(root)
+-    const w=root.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight)
+-    const h=root.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom)
+-    const k=Math.min(w/320,h/180)
+-    stage.style.width=(320*k)+'px'
+-    stage.style.height=(180*k)+'px'
+-  }
++    const v=window.visualViewport
++    const css=getComputedStyle(root),pad=side=>parseFloat(css['padding'+side])||0
++    const w=(v?.width||innerWidth)-pad('Left')-pad('Right')
++    const h=(v?.height||innerHeight)-pad('Top')-pad('Bottom')
++    if(w<=0||h<=0)return
++    const rotate=h>w
++    const scale=Math.min((rotate?h:w)/320,(rotate?w:h)/180)
++    Object.assign(stage.style,{
++      width:(320*scale)+'px',height:(180*scale)+'px',
++      left:(pad('Left')+w/2+(v?.offsetLeft||0))+'px',
++      top:(pad('Top')+h/2+(v?.offsetTop||0))+'px',
++      transform:'translate(-50%,-50%) rotate('+(rotate?90:0)+'deg)'
++    })
++  }
++  let layoutFrame,layoutTimer
++  function refit(){
++    fit()
++    cancelAnimationFrame(layoutFrame)
++    clearTimeout(layoutTimer)
++    layoutFrame=requestAnimationFrame(fit)
++    layoutTimer=setTimeout(fit,260)
++  }
++  const layoutEvents=[
++    [window,'resize'],[window,'orientationchange'],[window.screen?.orientation,'change'],
++    [window.visualViewport,'resize'],[window.visualViewport,'scroll'],
++    [document,'fullscreenchange'],[document,'webkitfullscreenchange']
++  ]
+   function draw(n){
+     if(n===drawn)return
+     ctx.imageSmoothingEnabled=false
+@@ -67,6 +88,7 @@
+     timer=setTimeout(tick,Math.max(4,Math.ceil((frame+delay)*1000/fps-elapsed)))
+   }
+   function resume(){
++    if(!document.hidden)refit()
+     clearTimeout(timer);previousTick=null
+     if(!document.hidden&&sheet.naturalWidth&&!failed){
+       drawn=-1
+@@ -77,9 +99,10 @@
+   function cleanup(){
+     clearTimeout(timer)
+     window.removeEventListener('keydown',key,true)
+-    window.removeEventListener('resize',fit)
++    cancelAnimationFrame(layoutFrame)
++    clearTimeout(layoutTimer)
++    for(const [target,event] of layoutEvents)target?.removeEventListener(event,refit)
+     window.removeEventListener('pageshow',resume)
+-    window.visualViewport?.removeEventListener('resize',fit)
+     document.removeEventListener('visibilitychange',resume)
+     canvas.removeEventListener('contextrestored',resume)
+   }
+@@ -108,8 +131,7 @@
+   }
+   button.addEventListener('click',enter)
+   window.addEventListener('keydown',key,true)
+-  window.addEventListener('resize',fit)
+-  window.visualViewport?.addEventListener('resize',fit)
++  for(const [target,event] of layoutEvents)target?.addEventListener(event,refit)
+   window.addEventListener('pageshow',resume)
+   document.addEventListener('visibilitychange',resume)
+   canvas.addEventListener('contextrestored',resume)

@@ -76,3 +76,11 @@ Vittorio ha chiesto di ridurre al minimo i passaggi dell’interfaccia. [Prova p
 **In corso · Interfaccia minima.** Motion 02 con PRESS START è approvata e pubblicata nella 08.2. Helvetica è confermata per l’interfaccia. Le prove [LCD 01](lcd01/README.md) e [LCD 02](lcd02/build.cjs) applicano già la tipografia. La loro integrazione nella pagina comune resta da approvare. Verificare su iPad borsone, minimappa, percorso a piedi, scelta del colore alla porta e comandi di disegno.
 
 **Walkman · richiesta confermata.** Verificato nel codice che la 08.2 e la 08.3 condivisa mantengono EJECT e le cinque cassette. Il selettore è disponibile anche nella LCD 01. La variante ridotta LCD 02 lo sostituisce con lo scorrimento fra i nastri. Lasciare intatto il prototipo e reintrodurre la scelta visiva nella prossima build dell’interfaccia ridotta. Controllare che la scelta del nastro sia separata dall’apertura di NTS con Play.
+
+## 31/12/2026 · Motion 02 · Rotazione su telefono · Da approvare
+
+Vittorio ha chiesto che apertura e gioco mantengano lo stesso orientamento. La prova privata Uncle-DAF_Play08.3_Mobile.html applica la [correzione mobile](uncle-daf/mobile-landscape.patch) alla Play 08.3 di [b709561](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/b709561fbfc7e79bf10ac240fb3fe4fe956f9c00). In verticale la splash ruota di 90° come la strada. In orizzontale rimane dritta. Titolo, pulsante e messaggi condividono il contenitore. Il ricalcolo usa area sicura e visualViewport anche dopo la ripresa. Fotogrammi, tempi e logica di gioco restano invariati.
+
+Per Master Control, dopo il via libera applicare dalla radice `git apply modules/ui/uncle-daf/mobile-landscape.patch`. Aggiorna insieme il modello e la sua copia in play08.html, che devono coincidere per il controllo di build. Lasciare intatta la 08.2 pubblicata fino alla release autorizzata.
+
+Verificati applicazione della patch, build con 42 dipendenze, confronto geometrico con fitScreen in verticale e orizzontale ed eventi simulati di rotazione, ripresa, tocco singolo e doppio durante il caricamento. Resta la prova su telefono fisico, compresa la rotazione durante PRESS START.
