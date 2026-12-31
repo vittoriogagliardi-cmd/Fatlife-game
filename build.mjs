@@ -5,7 +5,7 @@ import { copyFileSync, mkdirSync, readFileSync, statSync } from 'node:fs'
 const source = new URL('./play08.html', import.meta.url)
 const output = new URL('./dist/', import.meta.url)
 const html = readFileSync(source, 'utf8')
-const scripts = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(m => m[1])
+const scripts = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(m => m[1].split('?')[0])
 const required = ['art0', 'art1', 'art2', 'walls', 'bases'].map(name => 'play08/' + name + '.js')
 const castRoot = 'modules/characters/static100/'
 required.push(castRoot + 'residents.js')
@@ -37,19 +37,20 @@ const images = layers.map(({ tag, phase, rd }) => {
 
 // Validate the full dependency set before changing an existing dist.
 const residents = readFileSync(new URL(castRoot + 'residents.js', source), 'utf8')
-const ids = [...residents.matchAll(/\["(S\d{3})",/g)].map(m => m[1]).sort()
+const ids = [...residents.matchAll(/\["(S\d{3})",/g)].map(m => m[1].split('?')[0]).sort()
 const views = [...residents.matchAll(/"id":"N(\d{2})","site":(\d+),/g)]
 if (ids.length !== 100 || ids.some((id, i) => id !== 'S' + String(i + 1).padStart(3, '0')) ||
     views.length !== 10 || views.some(([, id, site], i) => Number(id) !== i + 1 || Number(site) !== i)) {
-  throw new Error('Play 08.3: verificare gli NPC S001–S100 e le viste N01–N10')
+  throw new Error('Play 08.4: verificare gli NPC S001–S100 e le viste N01–N10')
 }
 const introSheet = 'modules/ui/uncle-daf/motion02.png'
 const intro = readFileSync(new URL('modules/ui/uncle-daf/splash.html', source), 'utf8')
   .replace('data:image/png;base64,%%ATLAS%%', introSheet)
 if (!html.includes(intro.trim()) || !html.includes('dafIntro.loaded(start85)')) {
-  throw new Error('Play 08.3: verificare la sequenza di avvio Motion 02')
+  throw new Error('Play 08.4: verificare la sequenza di avvio Motion 02')
 }
-const paths = [...scripts, ...images, ...propImages, castRoot + 'residents.webp', introSheet]
+const squares = ['metro','ice','news','phone','van','piragua','hotdog','fruit','photo','cargo','extras'].map(n=>'play084/'+n+'.webp')
+const paths = [...squares, ...scripts, ...images, ...propImages, castRoot + 'residents.webp', introSheet]
 for (const path of paths) {
   const stat = statSync(new URL(path, source))
   if (!stat.isFile() || !stat.size) throw new Error('Play 08: risorsa non valida ' + path)
@@ -60,4 +61,4 @@ for (const path of paths) {
   copyFileSync(new URL(path, source), target)
 }
 copyFileSync(source, new URL('index.html', output))
-console.log('Play 08.3 · dist/index.html ·', scripts.length, 'script ·', images.length, 'livelli HD ·', propImages.length, 'immagini Props V3 · 1 atlante NPC · Motion 02')
+console.log('Play 08.4 · dist/index.html ·', scripts.length, 'script ·', images.length, 'livelli HD ·', propImages.length, 'immagini Props V3 · 1 atlante NPC · 11 immagini piazzali · Motion 02')

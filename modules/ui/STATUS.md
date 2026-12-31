@@ -84,3 +84,9 @@ Vittorio ha chiesto che apertura e gioco mantengano lo stesso orientamento. La p
 Per Master Control, dopo il via libera applicare dalla radice `git apply modules/ui/uncle-daf/mobile-landscape.patch`. Aggiorna insieme il modello e la sua copia in play08.html, che devono coincidere per il controllo di build. Lasciare intatta la 08.2 pubblicata fino alla release autorizzata.
 
 Verificati applicazione della patch, build con 42 dipendenze, confronto geometrico con fitScreen in verticale e orizzontale ed eventi simulati di rotazione, ripresa, tocco singolo e doppio durante il caricamento. Resta la prova su telefono fisico, compresa la rotazione durante PRESS START.
+
+## 31/12/2026 · Play 08.4 · Piazzali
+
+Applicata la correzione di orientamento mobile a splash e gioco e lo stack Helvetica del modulo tipografico. Le 33 viste esistenti sono affiancate dalle dieci Q01–Q10 nella scheda PIAZZALI. Conservati PRESS START, VAI SUBITO, A PIEDI, ERBACCE ed EJECT con cinque cassette. Le prove LCD restano separate. In Chromium touch sono stati provati avvio, cammino, mappa e cambio vista. In verticale 390 × 844 i due riquadri hanno identica geometria. Resta la prova su telefono e iPad fisici.
+
+Prova integrata da develop c80d40a in play08.html, MAPPA → VISTE → PIAZZALI. Avvio diretto con ?zona=Q02. Verifica locale con node build.mjs e 510 tragitti calcolati dai dieci settori alle 43 viste e agli otto itinerari. La pubblicazione è autorizzata da Vittorio. La valutazione delle nuove scene su dispositivo resta aperta.

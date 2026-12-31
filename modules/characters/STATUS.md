@@ -69,3 +69,9 @@ Base [2ed501b](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/2ed5
 **Da approvare · Distribuzione e sguardi.** Verificati nei dati 50 personaggi del cast, di cui 11 in movimento, e 100 statici distinti. Le 66 pose riorientate nella 08.3 riguardano 44 statici e 22 persone ferme del cast. Otto passanti usano ancora la grafica semplificata.
 
 In MAPPA → VISTE → NPC controllare su iPad i tavoli di Cypress N03 e Willow N05, la densità di Handball N04 e gli sguardi a Ramos N08. Verificare gli appoggi vicino a sedute e aiuole con Environment e Props. Restano da confermare composizione e orientamenti.
+
+## 31/12/2026 · Play 08.4 · Piazzali
+
+Le pose S001–S100 della 08.3 mantengono le correzioni di orientamento. Dodici nuove figure statiche nel passaggio di disegno di Props portano il totale a 162 NPC. Le coppie completano piragua, hot dog, frutta e fototessera. Le altre figure presidiano metro, edicola, furgone dei gelati e veicolo in disuso. Verificati i segmenti degli undici passanti. Restano gli otto passanti con animazione semplificata della base. Verificare su iPad la densità di Q03 e Q06.
+
+Prova integrata da develop c80d40a in play08.html, MAPPA → VISTE → PIAZZALI. Avvio diretto con ?zona=Q02. Verifica locale con node build.mjs e 510 tragitti calcolati dai dieci settori alle 43 viste e agli otto itinerari. La pubblicazione è autorizzata da Vittorio. La valutazione delle nuove scene su dispositivo resta aperta.

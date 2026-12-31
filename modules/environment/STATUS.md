@@ -128,3 +128,9 @@ Base [2ed501b](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/2ed5
 **Da approvare · Panchine e giochi.** Le due panchine di Cypress Court, quella di Willow e quella di Public School usano la posizione dei piedi per coprire le gambe dietro lo schienale. Verificare su iPad il passaggio anche alle estremità e alle aiuole di Willow, insieme a Props e NPC. La sezione dinamica degli edifici resta approvata.
 
 I 26 livelli HD coincidono con quelli della 08.2. Restano da valutare gli esterni di Handball e Willow, separatamente dal padiglione approvato. Clothing con Tony’s resta provvisorio e Sound City V1.1 in prova.
+
+## 31/12/2026 · Play 08.4 · Piazzali
+
+La metro V1 della linea 6 è collocata nel piazzale della Public School (Q01). I gelati usano la sosta B a Willow (Q02). Dieci postazioni con sezione visiva temporanea quando ostacolano il writer. Restano invariati i 26 livelli HD, D2 con strade da quattro moduli, marciapiedi da due e luce delle 18:30. Verificare su iPad la lettura delle soglie e il container sul bordo est del Freight Yard. Le nuove superfici sono riservate a possibili spot futuri.
+
+Prova integrata da develop c80d40a in play08.html, MAPPA → VISTE → PIAZZALI. Avvio diretto con ?zona=Q02. Verifica locale con node build.mjs e 510 tragitti calcolati dai dieci settori alle 43 viste e agli otto itinerari. La pubblicazione è autorizzata da Vittorio. La valutazione delle nuove scene su dispositivo resta aperta.

@@ -114,3 +114,9 @@ Base [2ed501b](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/2ed5
 **Da approvare · Appoggi e passaggi.** Verificati nei dati i 294 elementi della distribuzione V3. Gli ingombri dei props passano da 161 a 167 nella 08.3 per tre radio, due skateboard e un pallone. I 364 ingombri citati nei test precedenti comprendono anche gli altri ostacoli del mondo.
 
 Su iPad controllare la trasparenza tra i montanti del carrello P36 da Big Sal’s, la base di cartoni e cassette da Rivera e il passaggio radente alle sedute con Environment e NPC. Restano da confermare la resa degli appoggi e la fluidità nelle zone dense.
+
+## 31/12/2026 · Play 08.4 · Piazzali
+
+Aggiunti dieci WebP e un atlante in play084/. Il modulo props.js espone createPiazzali con geometria, punti di appoggio, ordinamento e dissolvenze. Alle dieci postazioni si aggiungono 12 personaggi, 12 accumuli, 12 cespugli e 24 ciuffi. Si passa da 364 a 398 ingombri. Nessuna sovrapposizione degli ingombri aggiunti. ERBACCE agisce sul verde, senza cambiare le collisioni. Gli asset sono statici. Provare gli sportelli di gelati ed edicola e il bordo del container su iPad.
+
+Prova integrata da develop c80d40a in play08.html, MAPPA → VISTE → PIAZZALI. Avvio diretto con ?zona=Q02. Verifica locale con node build.mjs e 510 tragitti calcolati dai dieci settori alle 43 viste e agli otto itinerari. La pubblicazione è autorizzata da Vittorio. La valutazione delle nuove scene su dispositivo resta aperta.
