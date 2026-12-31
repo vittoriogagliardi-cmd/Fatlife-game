@@ -1,5 +1,5 @@
 <!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>FAT LIFE · PLAY 08.4 · Mott Haven · 2× · 18:30</title>
+<title>FAT LIFE · PLAY 08.5 · Mott Haven · 2×</title>
 <style>:root{--fl-system-font:Helvetica, "Helvetica Neue", Arial, sans-serif}button,select,input,textarea{font-family:var(--fl-system-font)}*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#100c1e;color:#ffe4ad;font:700 14px Helvetica, "Helvetica Neue", Arial, sans-serif;text-align:center}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}main{position:fixed;transform-origin:center}canvas{width:100%;height:100%;display:block;cursor:pointer}aside{position:fixed;top:76%;left:5%;width:90%;pointer-events:none;line-height:1.6}
 #screen1{position:relative;z-index:2;-webkit-touch-callout:none}
 #district05{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict;background:#1a1626}
@@ -174,7 +174,7 @@ let data=fresh(),persistent=true
 
 function save(){if(trial)return;try{localStorage.setItem('fatlife.play08.base',JSON.stringify(data))}catch{persistent=false}}
 let marks=data.marks.map(m=>load(m.src)),mode='title',x=278,y=457,cam=0,dir=1,walk=0,time=0,keys={},held={},msg='',until=0,muted=false,fast=false,alarm=0,chase=0,police=926,rival=-60,woman=650,face=-1,sel=0,auto=null,goal=null,previous=performance.now(),night=false,override=0
-function go(s){document.getElementById('district05').hidden=s!=='pilot';if(s==='pilot'&&mode!=='pilot')scene04.invalidate();mode=s;held={};keys={};auto=goal=null;msg='';taps=[]}
+function go(s){document.getElementById('district05').hidden=s!=='pilot';if(s!=='pilot')document.getElementById('fl-map').hidden=true;if(s==='pilot'&&mode!=='pilot')scene04.invalidate();mode=s;held={};keys={};auto=goal=null;msg='';taps=[]}
 function say(s){msg=s;until=time+2.6}
 function play(){}
 function start(){landscapePlay=true;refit();play();go(data.ready?'street':'room')}
@@ -900,10 +900,12 @@ function makePouch(){
 }
 function floating(){return !overview85&&!shop85&&pilot&&!stamp&&(mode==='pilot'||mode==='paint')}
 function pouchRect(){
- const w=pouch.open?262:220,h=pouch.open?145:144
+ const w=pouch.open?262:184,h=pouch.open?145:120
  const reserve=radio.open?167:2
  const left=radio.side<0?reserve:2,right=radio.side>0?reserve:2
- return {x:clamp(pouch.x-w/2,left,960-right-w),y:clamp(pouch.y,2,cv.height-h-2),w,h}
+ const y=clamp(pouch.y+(pouch.open?0:20),mode==="paint"?46:2,cv.height-h-2)
+ const guard=mode==='pilot'&&(radio.open||y+h>400)?136:0
+ return {x:clamp(pouch.x-w/2,left,960-right-w-guard),y,w,h}
 }
 function showPouch(){
  const {x,y,w,h}=pouchRect()
@@ -943,7 +945,7 @@ function movePouch(e){
  if(Math.hypot(dx,dy)>5)t.moved=true
  if(t.moved){
   pouch.x=clamp(t.x+t.w/2+dx,2+t.w/2,958-t.w/2)
-  pouch.y=clamp(t.y+dy,2,cv.height-2-t.h)
+  pouch.y=clamp(t.y+dy,2,cv.height-2-t.h)-(pouch.open?0:20)
  }
 }
 function releasePouch(e){
@@ -964,9 +966,9 @@ function releasePouch(e){
  }else if(b>=95&&b<124&&a>=75&&a<155){pouch.caps=true;return}
  else if(b>=99&&a>=24&&a<71){
   if(mode==='pilot'){scene04.preparePaint('book');return}
-  if(practice){go('pilot');return}
+  if(practice){finish('done');return}
   say('Apri il Blackbook dalla strada');return
- }else{pouch.open=false;return}
+ }else{pouch.open=radio.open=radio.eject=false;return}
  msg=''
  if(mode==='paint'){brushColor=chosen();brush=data.tool;resetMist()}
 }
@@ -1042,10 +1044,10 @@ function radioArt(){
 function radioLayout(){
  const r=pouchRect(),s=radio.open?1:.32,w=172*s,h=183*s
  const x=radio.side<0?r.x-w+7:r.x+r.w-7
- const y=clamp(r.y+(r.h-h)*.5,2,cv.height-h-33)
+ const y=clamp(r.y+(r.h-h)*.5,mode==='paint'?46:2,cv.height-h-33)
  const tw=450,th=83
- let tray={x:clamp((r.x+r.w/2)-tw/2,4,956-tw),y:y+h+28+th<cv.height?y+h+25:Math.max(3,Math.min(y,r.y)-th-8),w:tw,h:th}
- return {x,y,w,h,tab:{x,y:y+h,w,h:30},tray}
+ let tray={x:clamp((r.x+r.w/2)-tw/2,4,(mode==="pilot"?798:956)-tw),y:y+h+42+th<cv.height?y+h+39:Math.max(mode==="paint"?46:3,Math.min(y,r.y)-th-8),w:tw,h:th}
+ return {x,y,w,h,tab:{x,y:y+h,w,h:33},tray}
 }
 function radioToggle(){
  radio.open=!radio.open;guide85=false
@@ -1065,17 +1067,25 @@ function drawRadio(){
  tapeImage(radio.index,x+w*.24,y+h*.32,w*.51,h*.26)
  function ctl(u,v,ww,hh,caption,fn){
  const a=x+w*u,b=y+h*v,c=w*ww,d=h*hh
- box(a,b,c,d,'#181622');box(a+1,b+1,c-2,d-2,'#b8aa8d');txt(caption,a+c/2,b+d/2,12,'#201b2b')
- hit(a-2,b-6,c+4,d+12,fn)
+ box(a,b,c,d,'#181622');box(a+1,b+1,c-2,d-2,'#b8aa8d');g.save();g.translate(Math.round(a+c/2),Math.round(b+d/2));g.fillStyle='#211c28'
+ if(caption==='×'){g.rotate(Math.PI/4);g.fillRect(-7,-1,14,2);g.fillRect(-1,-7,2,14)}
+ else{
+  if(caption==='◀◀')g.scale(-1,1)
+  for(const off of (caption==='▶'?[0]:[-4,4])){
+   g.beginPath();g.moveTo(off-3.5,-5);g.lineTo(off+4,0);g.lineTo(off-3.5,5);g.fill()
+  }
  }
- ctl(.20,.724,.139,.088,'◀◀',()=>selectTape(radio.index-1))
- ctl(.36,.724,.139,.088,'▶',listenNTS)
- ctl(.52,.724,.139,.088,'×',radioToggle)
- ctl(.68,.724,.139,.088,'▶▶',()=>selectTape(radio.index+1))
+ g.restore()
+ hit(a-2,b-9,c+4,d+18,fn)
+ }
+ ctl(.06,.746,.20,.14,'◀◀',()=>selectTape(radio.index-1))
+ ctl(.285,.746,.20,.14,'▶',listenNTS)
+ ctl(.735,.746,.20,.14,'×',radioToggle)
+ ctl(.51,.746,.20,.14,'▶▶',()=>selectTape(radio.index+1))
  // Main body folds back independently from the bag.
  hit(x,y,w,h,radioToggle)
- panel(tab.x+4,tab.y,tab.w-8,25,'#141222','#7e786b')
- txt(radio.eject?'CHIUDI ▴':'EJECT ▾',tab.x+tab.w/2,tab.y+12,13,gold)
+ box(tab.x+3,tab.y,tab.w-6,32,'#12111aee')
+ txt(radio.eject?'Chiudi':'EJECT',tab.x+tab.w/2,tab.y+16,15,paper)
  hit(tab.x,tab.y,tab.w,tab.h,()=>radio.eject=!radio.eject)
  if(radio.eject){
  panel(tray.x,tray.y,tray.w,tray.h,'#181323','#978975')
@@ -1083,14 +1093,14 @@ function drawRadio(){
  let a=tray.x+7+i*88,b=tray.y+7
  if(i===radio.index)box(a-2,b-2,86,63,gold)
  tapeImage(i,a,b,82,59)
- // The tape artwork is the selector. A second press of NTS opens the episode.
+ // Loading a cassette never opens NTS. Only Play does.
  hit(a-1,b-2,85,64,()=>{selectTape(i);radio.eject=false})
  }
  txt('SCEGLI UNA CASSETTA',tray.x+tray.w/2,tray.y+74,11,paper)
  hit(tray.x,tray.y,tray.w,tray.h,()=>{})
  }else{
  const line=tapeList[radio.index].genre+' · NTS'
- txt(line,x+w/2,Math.max(8,y-7),12,paper)
+ if(y>=(mode==='paint'?70:24)){box(x+3,y-23,w-6,23,'#12111aeb');txt(line,x+w/2,y-11,13,paper)}
  }
  if(radio.until>time){
  let s=radio.notice;box(174,cv.height-34,612,28,'#100c1eeb');txt(s,480,cv.height-20,14,paper)
@@ -1098,13 +1108,14 @@ function drawRadio(){
  g.restore()
 }
 function besideTool(){
+ if(radio.eject||(!pouch.open&&mode==='pilot'))return
  if(data.tool!=='spray'&&data.tool!=='marker')return
  const r=pouchRect(),d=radioLayout(),spray=data.tool==='spray'
  const left=radio.open?Math.min(r.x,d.x):r.x,right=radio.open?Math.max(r.x+r.w,d.x+d.w):r.x+r.w
  const w=60,h=154
  let x=left>=w+10?left-w-8:right+8
  if(right+w+10<=960&&radio.open&&radio.side<0)x=right+8
- const y=clamp(r.y+(r.h-h)/2,4,cv.height-h-4)
+ const y=clamp(r.y+(r.h-h)/2,mode==='paint'?46:4,cv.height-h-4)
  g.save();g.resetTransform();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high'
  if(spray)g.drawImage(render(data.hue,data.hue,false),x+6,y+3,48,147)
  else markerSprite(data.nib,x+30,y+77,134,[33,23,18][data.nib])
@@ -1132,20 +1143,27 @@ function remember85(){
 }
 
 const colors85=['#ffbe07','#ff2786','#00cbbd','#bcbad1','#171024','#ff720f','#fcf8df','#ea2824','#6282fd','#8edd39','#ae59d4','#804632']
+
+function dot02(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+function cross02(x,y,c){
+ g.save();g.strokeStyle=c;g.lineWidth=2.4;g.beginPath()
+ g.moveTo(x-8,y-8);g.lineTo(x+8,y+8);g.moveTo(x+8,y-8);g.lineTo(x-8,y+8);g.stroke();g.restore()
+}
 function counter85(){
- box(0,0,960,540,'#0f0b1c99');panel(192,104,576,332,'#171426',gold)
- txt('BIG SAL’S HARDWARE',480,148,24,gold)
- txt('Scegli un colore per la tua bombola',480,190,17,paper)
+ const y=467
+ box(143,y-34,674,68,'#12111af5')
  colors85.forEach((c,i)=>{
- let x=246+(i%6)*82,y=218+Math.floor(i/6)*72
- panel(x,y,58,50,c,c===palette[data.hue]?gold:'#554c60')
- touch(x-7,y-7,72,64,()=>{
- let j=palette.indexOf(c)
- if(j<0){j=data.hue;tint85(j,c);cache.clear();pouch.pack=null}
- data.hue=j;data.tool='spray';shop85=false;remember85();notify85('Colore pronto · Mappa / Serranda')
+  const x=178+i*50
+  if(c===palette[data.hue])dot02(x,y,21,'#fff8df')
+  dot02(x,y,18,'#12111a');dot02(x,y,16,c)
+  touch(x-24,y-31,48,62,()=>{
+   let j=palette.indexOf(c)
+   if(j<0){j=data.hue;tint85(j,c);cache.clear();pouch.pack=null}
+   data.hue=j;data.tool='spray';shop85=false;remember85()
+  })
  })
- })
- btn('Torna in strada',344,368,272,()=>shop85=false,mint,46,18)
+ cross02(782,y,'#fff8df')
+ touch(0,0,960,540,()=>{shop85=false})
 }
 function tint85(i,c){
  palette[i]=c;rgb[i]=c.slice(1).match(/../g).map(a=>parseInt(a,16))
@@ -1161,7 +1179,7 @@ function start85(){
  data.marks=saved.marks;marks=saved.marks.map(m=>load(m.src))
  }
  }catch{}
- pouch.x=119;pouch.y=390;pouch.open=false;data.tool="none";scene04.start();document.querySelector("#boot").remove()
+ pouch.x=103;pouch.y=390;pouch.open=false;data.tool="none";scene04.start();document.querySelector("#boot").remove()
 
 
  previous=performance.now();requestAnimationFrame(frame)
@@ -1205,7 +1223,7 @@ function shutterBoard(bg){
  bg.restore();historyInk=[]
 }
 function captureStroke(){
- if(!shutter||!pilot)return
+ if((!shutter&&!practice)||!pilot)return
  const c=canvas(area.w,area.h);c.getContext('2d').drawImage(layer,0,0)
  historyInk.push({c,usage,len,begun,colors:{...colors}})
  if(historyInk.length>9){historyInk.shift().c.width=1}
@@ -1394,10 +1412,11 @@ if(shutter){({x:a,y:b,w,h}=shutterRect)}else if(type==='marker'&&sel===3){w=137;
 rect={x:a,y:b,w,h}
 let ratio=Math.min(865/w,368/h),W=Math.round(w*ratio),H=Math.round(h*ratio)
 area={x:Math.round((960-W)/2),y:Math.round((532-H)/2),w:W,h:H}
+if(practice&&pilot)area.y=12;
 if(shutter){W=900;H=522;area={x:29,y:10,w:W,h:H}}
 layer=canvas(W,H);ctx=layer.getContext('2d',{willReadFrequently:true})
 board=canvas(960,540);let bg=board.getContext('2d')
-if(shutter)shutterBoard(bg);else if(practice&&!lab){bg.fillStyle='#774027';bg.fillRect(0,0,960,540);bg.fillStyle='#ffedc5';bg.fillRect(area.x,area.y,W,H)}
+if(shutter)shutterBoard(bg);else if(practice&&!lab){bg.fillStyle='#27242d';bg.fillRect(0,0,960,540);bg.fillStyle='#fff4d8';bg.fillRect(area.x,area.y,W,H);historyInk=[];if(book02)ctx.drawImage(book02,0,0,W,H)}
 else{
 bg.fillStyle=dark;bg.fillRect(0,0,960,540)
 bg.imageSmoothingEnabled=false;bg.translate(area.x-a*ratio,area.y-b*ratio);bg.scale(ratio,ratio)
@@ -1450,13 +1469,28 @@ colors[brushColor]=(colors[brushColor]||0)+dist
 if(data.tool==='spray'){lastMove=performance.now();mist(u,v,dist,down,lastMove);return}
 marker(u,v,dist,down)
 }
+
+let book02=null
+function drawBar02(){
+ box(0,-44,960,44,'#14131b')
+ if(historyInk.length){
+  txt('Annulla',57,-22,16,'#fff6dc')
+  touch(0,-44,114,44,undoStroke)
+ }
+ if(practice){
+  txt('Pulisci',165,-22,16,'#fff6dc')
+  touch(115,-44,100,44,()=>{captureStroke();resetMist();ctx.clearRect(0,0,area.w,area.h);dirty03=true})
+ }
+ txt('Fine',914,-22,16,'#fff6dc')
+ touch(863,-44,97,44,()=>finish('done'))
+}
 function paintUI(){aerosolFrame();
 g.drawImage(board,0,0)
 let {x:a,y:b,w,h}=area
-if(!shutter){for(let r of [[0,0,960,b],[0,b,a,h],[a+w,b,a,h],[0,b+h,960,540-b-h]])box(...r,'#110e23ad')
+if(!shutter&&!pilot){for(let r of [[0,0,960,b],[0,b,a,h],[a+w,b,a,h],[0,b+h,960,540-b-h]])box(...r,'#110e23ad')
 g.strokeStyle=gold;g.lineWidth=2;g.strokeRect(a-2,b-2,w+4,h+4)}
 g.globalAlpha=.98;g.drawImage(ink03(),a,b);g.globalAlpha=1
-if(shutter)return shutterControls();
+if(pilot&&(shutter||practice))return drawBar02();if(shutter)return shutterControls();
 if(lab){btn('TITOLO',14,12,140,labExit,paper,53);btn('FAT!',809,12,136,sample03,mint,53);btn(compareOld?'016 → NUOVO':'NUOVO → 016',350,12,260,()=>{compareOld=!compareOld;sample03()},mint,53,19);label(labSample?(compareOld?'016':'018')+' • Il primo tratto sostituisce FAT!':(compareOld?'016':'018')+' / METALLO • PROVA LIBERA',15,498,gold)}else if(practice)label(data.tool==='spray'?['SKINNY  /  DETTAGLI','ORIGINAL  /  GETTO SPORCO','NEW YORK  /  TONDO','FAT ROSA  /  MORBIDO','ASTRO  /  COPRENTE'][data.cap]:['DIY MOP  /  SPUGNA','PENTEL N60  /  SCALPELLO','SHARPIE  /  TONDO'][data.nib],14,560)
 else if(policeEnabled){
 let left=begun?Math.max(0,(deadline-performance.now())/1000):duration
@@ -1477,7 +1511,7 @@ else label(brush==='marker'?nib[data.nib]+'  '+Math.max(0,Math.floor(level()-usa
 if(msg&&until>time)label(msg,385,490,red)
 }
 function finish(how){
- if(pilot&&practice){pen=null;go('pilot');scene04.restoreBag();return}
+ if(pilot&&practice){book02=layer;pen=null;historyInk=[];go('pilot');scene04.restoreBag();return}
  if(shutter&&pilot){pen=null;if(how==='done')storeShutter();historyInk=[];go('pilot');scene04.restoreBag();return}
  if(shutter&&how==='run'){pen=null;historyInk=[];street();return}
  if(lab){inspect03();return}
@@ -1532,7 +1566,7 @@ function frame(now){
  if(document.hidden){previous=now;requestAnimationFrame(frame);return}
 let dt=Math.max(0,Math.min(.08,(now-previous)/1000));previous=now;clock85=dt;time+=dt;if(mode==="pilot"&&!shop85)move85(dt);taps=[]
 // The shutter keeps its 960 x 540 coordinate system. The toolbar gets its own rows.
-const topInset=mode==='paint'&&shutter?44:0
+const topInset=mode==='paint'&&(shutter||pilot&&practice)?44:0
 if(cv.height!==540+topInset){cv.height=540+topInset;fitScreen()}
 if(floating()&&pouch.open&&!pouch.pack)makePouch()
 g.setTransform(1,0,0,1,0,topInset)
@@ -1574,9 +1608,10 @@ cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{if(grab?.id===e.po
 window.onkeydown=e=>{
 if(stamp){if(e.key==='Escape')endPhoto(false);else if(e.key==='Enter')endPhoto(true);return}
 if(e.repeat)return;let k=e.key;keys[k]=true
+if(pilot&&mode==='paint'&&k==='Escape'){finish('done');return}
 if(pilot&&mode==='pilot'){
  if(scene04.key(k))return
- if(k==='Escape'){if(overview85)overview85=false;else if(radio.eject)radio.eject=false;else if(radio.open)radio.open=false;else shop85=false;}else if(!shop85&&k==='Enter'){overview85=false;scene04.action('shop')}else if(k==='b')pouch.open=!pouch.open;return}
+ if(k==='Escape'){if(overview85)scene04.key('m');else if(radio.eject)radio.eject=false;else if(radio.open)radio.open=false;else if(pouch.open)pouch.open=pouch.caps=false;else shop85=false;}else if(!shop85&&overview85&&k==='Enter'){scene04.key('m')}else if(!shop85&&!overview85&&k==='b'){pouch.open=!pouch.open;if(!pouch.open)pouch.caps=radio.open=radio.eject=false}return}
 if(k.startsWith('Arrow')||k===' ')e.preventDefault()
 if(mode==='select'&&k.startsWith('Arrow'))select((sel+(k==='ArrowLeft'?spots.length-1:1))%spots.length)
 if(mode==='street'&&policeEnabled&&k==='h'&&cover[zone]){if(hidden)hide();else approach(cover[zone][0],hide);return}
@@ -2095,7 +2130,7 @@ function action(name){
 
  function preparePaint(type){
    stop();currentBag={x:pouch.x,y:pouch.y}
-   pouch.x=122;pouch.y=type==='book'?63:414
+   pouch.x=106;pouch.y=437
    pouch.open=false;pouch.caps=false;radio.eject=radio.open=false
    if(data.tool==='none')data.tool='spray'
    openPaint(type==='book'?type:data.tool)
@@ -2162,7 +2197,7 @@ function action(name){
      if(!path.length){
        h.walking=false
        const job=task;task='';walkTo=''
-       if(job==='shop'){h.dir=5;shop85=true}
+       if(job==='shop'){h.dir=5;shop85=true;radio.open=radio.eject=pouch.open=pouch.caps=false}
        if(job==='paint'){h.dir=7;preparePaint('spray')}
      }
    }
@@ -2972,40 +3007,64 @@ function target(a,b){
  }
  route(x,y)
 }
+
+// A single LCD sheet. Building geometry and walkable destinations come from the live scene.
 function mapContent(){
- const X=x=>84+(x+LX)*6,Y=y=>111+(y+LY)*6
- box(84,111,792,264,'#292337')
+ const step=6.25, X=x=>480+(x-10)*step, Y=y=>291+(y+18)*step
+ const ink='#22291a',screenColor='#d6dca5'
+ hud.clearRect(0,0,960,540)
+ box(0,0,960,540,'#110f1b85')
+ box(46,84,868,372,'#141610')
+ box(49,87,862,366,screenColor)
+ hud.save();hud.textAlign='left';hud.textBaseline='middle'
+ hud.font='bold 27px Helvetica,"Helvetica Neue",Arial,sans-serif'
+ hud.fillStyle=ink;hud.fillText('Mott Haven',72,121)
+ function mapLink(x,w,label,fn){
+   hud.font='bold 15px Helvetica,"Helvetica Neue",Arial,sans-serif'
+   hud.textAlign='center'
+   hud.fillStyle=ink
+   hud.fillText(label,x+w/2,120,w-6)
+   controls.push([x,94,w,50,fn])
+ }
+ if(trial08&&!path.length)mapLink(239,93,trial08.back?'Ripeti':'Rientra',()=>{mapToggle();reverse08()})
+ else if(path.length)mapLink(239,93,'Ferma',stop)
+ mapLink(336,91,'Viste',()=>{viewMenu=true;peoplePage=piazzaPage=false;edgePage=true})
+ mapLink(433,142,'Vicoli e cortili',()=>routeMenu=true)
+ mapLink(580,111,'Serranda',()=>action('paint'))
+ mapLink(696,146,full()?'Riduci':'Schermo intero',toggleFull)
+ cross02(878,119,ink)
+ controls.push([846,87,66,65,mapToggle])
+ box(71,148,818,2,ink)
  for(const a of lots){
-  box(X(a.x-2),Y(a.y-16),a.w*6,108,'#baa692')
-  box(X(a.x),Y(a.y-14),(a.w-4)*6,84,a.x<0&&a.y<0?'#49685f':'#5f4b52')
+  box(X(a.x-2),Y(a.y-16),a.w*step,18*step,'#aab47b')
+  box(X(a.x),Y(a.y-14),(a.w-4)*step,14*step,'#9da970')
  }
  for(const a of sites)for(const [j,[x,y,w,d]] of blocks[a.i][5].entries()){
   const [dx,dy]=shifts[a.i+'-'+j]||[0,0]
-  box(X(a.x+x+dx),Y(a.y+y-14+dy),w*6,d*6,'#c3845f')
+  box(X(a.x+x+dx),Y(a.y+y-14+dy),w*step,d*step,'#535f3b')
  }
+ box(X(0),Y(-13),12*step,2.1*step,'#535f3b')
  if(path.length){
-   hud.beginPath();hud.moveTo(X(h.x),Y(h.y))
-   for(let [a,b] of path)hud.lineTo(X(a),Y(b))
-   hud.lineWidth=2;hud.strokeStyle=gold;hud.stroke()
+  hud.beginPath();hud.moveTo(X(h.x),Y(h.y))
+  for(const [a,b] of path)hud.lineTo(X(a),Y(b))
+  hud.lineWidth=2.5;hud.strokeStyle='#e14324';hud.stroke()
  }
- for(let a of sites){
-   const i=a.i,x=X(a.x-2),y=Y(a.y-16)
-   const go=()=>{active=true;quick?jump(i):visit(i)}
-   tag(x,y,124,32,titles[i],go,closest()===a?accent:ivory,14,'#171423ed')
-   controls.push([x,y+32,124,76,go])
-   box(X(stops[i][0])-3,Y(stops[i][1])-3,6,6,'#ffeac7')
+ hud.font='bold 14px Helvetica,"Helvetica Neue",Arial,sans-serif'
+ hud.textAlign='center'
+ for(const a of sites){
+  const i=a.i,x=X(a.x+9),y=Y(a.y-7),w=Math.min(129,hud.measureText(titles[i]).width+14)
+  const ly=y+(Math.abs(x-X(h.x))<w/2+11&&Math.abs(y-Y(h.y))<22?31:0)
+  box(x-w/2,ly-13,w,26,screenColor)
+  hud.fillStyle=ink;hud.fillText(titles[i],x,ly+1,w-9)
+  const bounds=lots.find(l=>l.y===a.y&&a.x>=l.x&&a.x<l.x+l.w-2)
+  const left=i===6?a.x-1:bounds.x-2, right=i===5?sites[6].x-1:bounds.x+bounds.w-2
+  controls.push([X(left),Y(a.y-16),(right-left)*step,18*step,()=>{active=true;visit(i)}])
  }
- hud.beginPath();hud.arc(X(h.x),Y(h.y),7,0,Math.PI*2);hud.fillStyle='#ff5832';hud.fill();hud.strokeStyle='#fff5db';hud.lineWidth=2;hud.stroke()
- tag(49,407,155,46,'VAI SUBITO',()=>quick=true,quick?deep:ivory,16,quick?accent:'#302638')
- tag(207,407,155,46,'A PIEDI',()=>quick=false,quick?ivory:deep,16,quick?'#302638':accent)
- txt(quick?'Tocca un isolato per arrivare subito':'Tocca un isolato per seguire il percorso',658,430,16,ivory)
- tag(49,466,210,48,'BIG SAL’S',front,ivory,16,'#352b40')
- tag(266,466,210,48,'NEGOZIO',()=>{if(quick)front();action('shop')},ivory,16,'#352b40')
- tag(483,466,210,48,'VICOLO',()=>{if(quick)front();action('alley')},ivory,16,'#352b40')
- tag(700,466,210,48,'SERRANDA',()=>{if(quick)front();action('paint')},ivory,16,'#352b40')
- tag(586,20,206,45,'VICOLI E CORTILI',()=>routeMenu=true,deep,16,accent)
+ for(let y=89;y<452;y+=3)box(50,y,860,1,'#24330f0a')
+ dot02(X(h.x),Y(h.y),9,'#fffce3');dot02(X(h.x),Y(h.y),7,'#ef2612')
+ hud.restore()
+ controls.push([0,0,960,540,()=>{if(overview85)mapToggle()}])
 }
-
 function suspendControls(){
  pointer85=null;keys={};held={};grab=null;releaseAction=null;bagPress=null
  if(stamp)stamp.fingers.clear()
@@ -3061,19 +3120,25 @@ function reverse08(){
  route(...(q.back?q.begin:q.end),'tour08')
  walkTo=q.back?'il punto di partenza':q.name
 }
+function lcdLabel(text,x,y,size,color,align='center'){
+ hud.save()
+ hud.font='bold '+size+'px Helvetica, "Helvetica Neue", Arial, sans-serif'
+ hud.textAlign=align;hud.textBaseline='middle';hud.fillStyle=color
+ hud.fillText(text,x,y);hud.restore()
+}
 function trialMenu(){
- box(0,0,960,540,'#141222')
- txt('VICOLI E CORTILI',48,49,28,ivory,'left')
- tag(690,24,110,44,'MAPPA',()=>routeMenu=false,ivory,16,'#352b40')
- tag(810,24,106,44,'CHIUDI',mapToggle,ivory,16,'#352b40')
- txt('Scegli un percorso. Tocca la strada per riprendere il controllo.',48,95,16,accent,'left')
+ box(0,0,960,540,'#d6dca5')
+ lcdLabel('VICOLI E CORTILI',48,49,28,lcdInk,'left')
+ tag(690,24,110,44,'MAPPA',()=>routeMenu=false,lcdInk,16,'#bdc78e')
+ tag(810,24,106,44,'CHIUDI',mapToggle,lcdInk,16,'#bdc78e')
+ lcdLabel('Scegli un percorso. Tocca la strada per riprendere il controllo.',48,95,16,lcdDark,'left')
  trials08.forEach((v,i)=>{
    const x=48+440*(i%2),y=125+98*Math.floor(i/2)
-   box(x,y,422,84,'#302638')
-   txt('0'+(i+1),x+18,y+42,19,accent,'left')
-   txt(v[1],x+67,y+28,21,ivory,'left')
-   txt(v[5],x+67,y+57,15,'#dec4aa','left')
-   txt('›',x+396,y+42,28,accent)
+   box(x,y,422,84,'#c4ce94')
+   lcdLabel('0'+(i+1),x+18,y+42,19,lcdDark,'left')
+   lcdLabel(v[1],x+67,y+28,21,lcdInk,'left')
+   lcdLabel(v[5],x+67,y+57,15,'#404b29','left')
+   lcdLabel('›',x+396,y+42,28,lcdDark)
    controls.push([x,y,422,84,()=>try08(v)])
  })
 }
@@ -3097,79 +3162,133 @@ function trialMenu(){
   active=true
  }
  function showViews(){
-  box(0,0,960,540,'#141222')
-  txt('VISTE',48,43,27,ivory,'left')
+  box(0,0,960,540,'#d6dca5')
+  lcdLabel('VISTE',48,43,27,lcdInk,'left')
   function tab(x,w,label,selected,fn){
-    tag(x,20,w,44,label,fn,selected?deep:ivory,15,selected?accent:'#352b40')
+    tag(x,20,w,44,label,fn,selected?lcdPaper:lcdInk,15,selected?lcdDark:'#bdc78e')
   }
   tab(153,154,'STRADE E RETRI',!piazzaPage&&!peoplePage&&edgePage,()=>{piazzaPage=peoplePage=false;edgePage=true})
   tab(313,154,'FRONTI E CORTI',!piazzaPage&&!peoplePage&&!edgePage,()=>{piazzaPage=peoplePage=edgePage=false})
   tab(473,78,'NPC',peoplePage,()=>{piazzaPage=false;peoplePage=true})
   tab(557,126,'PIAZZALI',piazzaPage,()=>{piazzaPage=true;peoplePage=false})
-  tag(690,20,110,44,'MAPPA',()=>viewMenu=false,ivory,16,'#352b40')
-  tag(810,20,106,44,'CHIUDI',mapToggle,ivory,16,'#352b40')
-  txt(piazzaPage?'10 soste a Mott Haven':peoplePage?'100 persone in 10 zone':edgePage?'12 punti fra strade e vicoli':'11 punti fra facciate e cortili',48,95,16,ivory,'left')
-  if(dressing.mode===3)tag(418,76,185,39,dressing.green?'ERBACCE   ON':'ERBACCE   OFF',()=>{dressing.toggleGrass();invalidate()},ivory,15,'#352b40')
+  tag(690,20,110,44,'MAPPA',()=>viewMenu=false,lcdInk,16,'#bdc78e')
+  tag(810,20,106,44,'CHIUDI',mapToggle,lcdInk,16,'#bdc78e')
+  lcdLabel(piazzaPage?'10 soste a Mott Haven':peoplePage?'100 persone in 10 zone':edgePage?'12 punti fra strade e vicoli':'11 punti fra facciate e cortili',48,95,16,lcdInk,'left')
+  if(dressing.mode===3)tag(418,76,185,39,dressing.green?'ERBACCE   ON':'ERBACCE   OFF',()=>{dressing.toggleGrass();invalidate()},lcdInk,15,'#bdc78e')
   const labels=['VAI SUBITO','A PIEDI']
-  labels.forEach((label,i)=>tag(634+i*144,76,138,39,label,()=>quick=!i,quick===!i?deep:ivory,14,quick===!i?accent:'#302638'))
+  labels.forEach((label,i)=>tag(634+i*144,76,138,39,label,()=>quick=!i,quick===!i?lcdPaper:lcdInk,14,quick===!i?lcdDark:'#c4ce94'))
   const views=piazzaPage?piazze.views:peoplePage?residentViews:edgePage?edgeViews:propZones
   views.forEach((z,i)=>{
    const x=48+440*(i%2),y=132+65*Math.floor(i/2)
-   box(x,y,428,58,'#302638')
-   txt(z.id,x+18,y+29,17,accent,'left')
-   txt(z.name||dressing.names[i],x+77,y+29,19,ivory,'left')
-   txt('›',x+398,y+28,28,accent)
+   box(x,y,428,58,'#c4ce94')
+   lcdLabel(z.id,x+18,y+29,17,lcdDark,'left')
+   hud.save();hud.font='bold 18px Helvetica, "Helvetica Neue",Arial,sans-serif'
+   hud.textBaseline='middle';hud.textAlign='left';hud.fillStyle=lcdInk
+   hud.fillText(z.name||dressing.names[i],x+74,y+29,300);hud.restore()
+   lcdLabel('›',x+398,y+28,28,lcdDark)
    controls.push([x,y,428,58,()=>focusProps(z)])
   })
  }
 
- function mapToggle(){viewMenu=routeMenu=false;pointer85=null;overview85=!overview85;active=true;radio.eject=false;guide85=false}
- const ivory='#ffebc1',accent='#ff9762',deep='#181324ef'
- function tag(x,y,w,b,s,fn,color=ivory,n=15,bg=deep){
-   hud.save();box(x,y+3,w,b,'#140c1850')
+ function mapToggle(){viewMenu=routeMenu=false;pointer85=null;overview85=!overview85;active=true;radio.open=radio.eject=pouch.open=pouch.caps=false;guide85=false}
+ const lcdInk='#212918',lcdDark='#364020',lcdPaper='#f3f5cb'
+ function tag(x,y,w,b,s,fn,color=lcdInk,n=15,bg=lcdPaper){
+   hud.save();box(x,y+3,w,b,'#414c2928')
    box(x,y,w,b,bg)
-   box(x,y,w,2,'#ffffff14')
+   box(x,y,w,2,'#ffffff22')
    hud.textBaseline='middle';hud.textAlign='center';hud.fillStyle=color;hud.font='bold '+n+'px Helvetica, "Helvetica Neue", Arial, sans-serif'
    hud.fillText(s,x+w/2,y+b/2+1,w-12);hud.restore()
    if(fn)controls.push([x,y,w,b,fn])
  }
+// Instantiated inside scene04. Screen coordinates use the unscaled 960 x 540 HUD.
+function mountLCD(){
+ const button=document.createElement('button')
+ button.id='fl-map';button.type='button';button.hidden=true
+ button.setAttribute('aria-label','Apri la mappa di Mott Haven')
+ const face=document.createElement('canvas'),p=face.getContext('2d')
+ face.width=face.height=320;button.append(face)
+ const shell=document.createElement('img');shell.alt='';shell.draggable=false
+ shell.src='modules/ui/lcd01/case.png';button.append(shell)
+ document.querySelector('main').append(button)
+ const size=116,margin=12
+ Object.assign(button.style,{position:'absolute',bottom:100*margin/540+'%',right:100*margin/960+'%',width:100*size/960+'%',height:100*size/540+'%',border:'none',padding:0,margin:0,background:'transparent',zIndex:3,cursor:'pointer',touchAction:'manipulation',borderRadius:'40%',webkitTapHighlightColor:'transparent'})
+ for(const item of [shell,face])Object.assign(item.style,{width:'100%',height:'100%',position:'absolute',inset:'0',pointerEvents:'none'})
+ const prevent=e=>{e.stopPropagation();pointer85=null}
+ button.addEventListener('pointerdown',prevent)
+ button.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')e.stopPropagation()})
+ button.addEventListener('click',e=>{
+  prevent(e)
+  if(!button.hidden&&mode==='pilot'&&!shop85&&!overview85&&!grab){
+   button.blur();button.hidden=true;mapToggle()
+  }
+ })
+ // Cache the map at twelve pixels per tile, using the same lot shifts as collision geometry.
+ const unit=12,x0=-84,y0=-70,atlas=document.createElement('canvas')
+ atlas.width=188*unit;atlas.height=104*unit
+ const q=atlas.getContext('2d')
+ q.setTransform(unit,0,0,unit,-x0*unit,-y0*unit)
+ function fill(x,y,w,b,col){q.fillStyle=col;q.fillRect(x,y,w,b)}
+ fill(x0,y0,188,104,'#969b6b')
+ q.beginPath()
+ for(let x=-186;x<106;x+=1.2){q.moveTo(x,y0);q.lineTo(x+104,y0+104)}
+ q.strokeStyle='#7d8059';q.lineWidth=.11;q.stroke()
+ fill(-LX-2,-LY-2,LX+RX+4,LY+8,'#d4d7a4')
+ for(const a of lots){
+  fill(a.x-2,a.y-16,a.w,18,'#575b3d')
+  fill(a.x-1.83,a.y-15.83,a.w-.34,17.66,'#b3b886')
+  fill(a.x,a.y-14,a.w-4,14,'#939969')
+ }
+ for(const a of sites){
+  for(const [j,[x,y,w,d]] of blocks[a.i][5].entries()){
+   const [dx,dy]=shifts[a.i+'-'+j]||[0,0]
+   fill(a.x+x+dx,a.y+y-14+dy,w,d,'#333724')
+  }
+ }
+ fill(sites[0].x,sites[0].y-13,12,2.1,'#333724')
+ const shade=p.createRadialGradient(160,160,50,160,160,122)
+ shade.addColorStop(0,'rgba(8,12,4,0)');shade.addColorStop(.85,'rgba(8,12,4,.09)');shade.addColorStop(1,'rgba(8,12,4,.63)')
+ let lastX,lastY,lastEnd
+ function dot(r,color){p.fillStyle=color;p.beginPath();p.arc(160,160,r,0,Math.PI*2);p.fill()}
+ function update(){
+  const show=mode==='pilot'&&!overview85&&!shop85
+  if(!show){if(!button.hidden)button.hidden=true;return}
+  if(!button.hidden&&h.x===lastX&&h.y===lastY&&lastEnd===path[path.length-1])return
+  lastEnd=path[path.length-1]
+  lastX=h.x;lastY=h.y;button.hidden=false
+  p.save()
+  dot(122,'#bfc58c');p.clip()
+  p.save()
+  // Same orientation as project(), omitting height, curb and camera lag.
+  p.translate(160,160);p.transform(6.6,3.3,-6.6,3.3,0,0)
+  p.imageSmoothingEnabled=true
+  p.drawImage(atlas,(h.x-29-x0)*unit,(h.y-29-y0)*unit,58*unit,58*unit,-29,-29,58,58)
+  if(path.length){
+   p.beginPath();p.moveTo(0,0)
+   for(const [a,b] of path)p.lineTo(a-h.x,b-h.y)
+   p.strokeStyle='#df421d';p.lineWidth=.68;p.lineJoin='round';p.stroke()
+  }
+  p.restore()
+  p.fillStyle=shade;p.fillRect(38,38,244,244)
+  p.fillStyle='#19290f10'
+  for(let i=40;i<281;i+=3)p.fillRect(38,i,244,1)
+  dot(10,'#4d2619');dot(8.7,'#fff7ce');dot(6.6,'#ef2612')
+  p.restore()
+ }
+ face.addEventListener('contextrestored',()=>{lastX=null})
+ window.addEventListener('pageshow',()=>{lastX=null})
+ return update
+}
+const syncLCD=mountLCD()
+
  function showMap(){
    if(viewMenu){showViews();return}
    if(routeMenu){trialMenu();return}
-   box(0,0,960,540,'#141222')
-   txt('MOTT HAVEN',42,45,30,ivory,'left')
-   txt('SOUTH BRONX  /  1985',263,48,15,accent,'left')
-   tag(798,20,125,45,'CHIUDI',mapToggle,ivory,16,'#302638')
-   tag(474,20,105,45,'VISTE',()=>{viewMenu=true;piazzaPage=false;edgePage=true;peoplePage=false},ivory,16,'#352b40')
    mapContent()
- }
- function overlay04(){
-   const rear=h.y< -5.05
-   tag(13,13,116,43,'    MAPPA',mapToggle,ivory,17)
-   hud.save();hud.translate(27,25);hud.strokeStyle=accent;hud.lineWidth=1.8
-   hud.beginPath();hud.moveTo(0,3);hud.lineTo(7,0);hud.lineTo(14,3);hud.lineTo(21,0);hud.lineTo(21,16);hud.lineTo(14,19);hud.lineTo(7,16);hud.lineTo(0,19);hud.closePath();hud.moveTo(7,0);hud.lineTo(7,16);hud.moveTo(14,3);hud.lineTo(14,19);hud.stroke();hud.restore()
-   const name=currentName()
-   tag(131,13,Math.max(143,36+name.length*10),43,name,null,ivory,16)
-   tag(675,13,128,43,'08.4  /  2×',null,ivory,16)
-   tag(806,13,84,43,'18:30',()=>{},accent,17)
-   if(auraTest&&!wide&&!pouch.open&&!radio.open)tag(418,13,154,43,task==='aura'?'FERMA PROVA':'PROVA AURA',testPass,task==='aura'?accent:ivory,16)
-   tag(893,13,54,43,'',toggleFull)
-   hud.save();hud.translate(920,34);hud.lineWidth=2;hud.strokeStyle=ivory
-   for(let i=0;i<4;i++){hud.rotate(Math.PI/2);hud.beginPath();hud.moveTo(-10,-3);hud.lineTo(-10,-10);hud.lineTo(-3,-10);hud.stroke()}
-   hud.restore()
-   if(trial08&&!path.length&&!pouch.open&&!radio.open)tag(358,472,244,46,trial08.back?'RIPETI':'RIENTRA',reverse08,deep,16,accent)
-   else if(!active&&time-started<5.5&&!pouch.open&&data.tool==='none')tag(271,472,418,46,'Tocca la strada o tieni premuto per muoverti',null,ivory,15)
-   else if(time<expiry85&&notice85)tag(316,472,382,46,notice85,null,ivory,15)
-   else if(path.length&&walkTo)tag(327,475,306,44,'Verso '+walkTo,stop,ivory,15)
-   if(!path.length&&nearSal()&&!wide){
-    if(rear)tag(760,472,184,46,'DIPINGI',()=>action('paint'),'#211624',16,accent)
-    else if(h.x>8.6)tag(760,472,184,46,'SERRANDA',()=>action('paint'),ivory,16)
-    else if(Math.abs(h.x-4.5)<2&&h.y<2.6&&h.y>0)tag(760,472,184,46,'NEGOZIO',()=>action('shop'),ivory,16)
-   }
  }
  let lastHUD=null,hudDraws=0
  function render(){
-   if(viewport.hidden!==overview85)viewport.hidden=overview85
+   syncLCD()
+   if(viewport.hidden)viewport.hidden=false
    if(overview85){controls=[];lastHUD=null;showMap();return true}
    renderHD()
    if(!shop85){
@@ -3182,15 +3301,15 @@ function trialMenu(){
     lastHUD=next
    }else lastHUD=null
    controls=[];hud.clearRect(0,0,960,540);hudDraws++
-   if(shop85)counter85();else overlay04()
+   if(shop85)counter85()
    return true
  }
  function nowNotice(){return performance.now()<noteEnds?displayNote:''}
  function key(k){
    if(k==='m'||k==='M'){if(!shop85)mapToggle();return true}
    if(overview85||shop85)return false
-   if(k==='Enter'&&hd){action(nearSal()&&h.y< -5?'paint':'shop');return true}
-   if(k==='Escape'&&hd&&path.length){stop();return true}
+   if(k==='Enter'&&hd){if(nearSal())action(h.y< -5?'paint':'shop');return true}
+   if(k==='Escape'&&hd&&path.length&&!radio.open&&!pouch.open){stop();return true}
    if(k==='Home'){front();return true}
    return false
  }

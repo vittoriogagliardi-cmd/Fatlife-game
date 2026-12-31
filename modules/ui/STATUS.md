@@ -67,7 +67,7 @@ Vittorio ha chiesto di ridurre al minimo i passaggi dell’interfaccia. [Prova p
 
 ## 31/12/2026 · Walkman · Prossima build
 
-- [ ] Reintrodurre la schermata di selezione delle cassette del Walkman nella prossima build, come richiesto da Vittorio. [Riferimento LCD 01](https://fatlife-mott-haven-lcd01.chictoad4098.chatgpt.site/ui.html#cassette). La prova LCD 02 resta invariata.
+- [x] Reintrodurre la schermata di selezione delle cassette del Walkman nella prossima build, come richiesto da Vittorio. [Riferimento LCD 01](https://fatlife-mott-haven-lcd01.chictoad4098.chatgpt.site/ui.html#cassette). La prova LCD 02 resta invariata.
 
 ## 31/12/2026 · Master Control · Allineamento dei moduli
 
@@ -90,3 +90,11 @@ Verificati applicazione della patch, build con 42 dipendenze, confronto geometri
 Applicata la correzione di orientamento mobile a splash e gioco e lo stack Helvetica del modulo tipografico. Le 33 viste esistenti sono affiancate dalle dieci Q01–Q10 nella scheda PIAZZALI. Conservati PRESS START, VAI SUBITO, A PIEDI, ERBACCE ed EJECT con cinque cassette. Le prove LCD restano separate. In Chromium touch sono stati provati avvio, cammino, mappa e cambio vista. In verticale 390 × 844 i due riquadri hanno identica geometria. Resta la prova su telefono e iPad fisici.
 
 Prova integrata da develop c80d40a in play08.html, MAPPA → VISTE → PIAZZALI. Avvio diretto con ?zona=Q02. Verifica locale con node build.mjs e 510 tragitti calcolati dai dieci settori alle 43 viste e agli otto itinerari. La pubblicazione è autorizzata da Vittorio. La valutazione delle nuove scene su dispositivo resta aperta.
+
+## 31/12/2026 · Play 08.5 · LCD e Walkman · Da verificare su iPad
+
+Vittorio ha chiesto di integrare tutte le modifiche di interfaccia nella pagina ufficiale. L’interfaccia minima della LCD 02 è ora in play08.html, a partire dalla 08.4 (3ab7b09). In strada rimangono il borsone e la minimappa ridotti. Il tocco sul quadrante apre la mappa. Il tocco su un settore avvia il percorso a piedi, visibile sul quadrante. La mappa mantiene Viste, Vicoli e cortili, accesso alla serranda e schermo intero. Viste comprende le dieci soste Q01–Q10.
+
+La porta di Big Sal’s apre la striscia di colori. Il Blackbook conserva la pagina durante la sessione. Annulla e Fine sono comuni ai due editor. Pulisci è disponibile sul Blackbook. La serranda non offre l’importazione di foto. Il Walkman conserva i comandi grandi e recupera EJECT con tutte e cinque le etichette della LCD 01. Selezionare un nastro e avviare Play restano azioni distinte. I prototipi storici sono separati.
+
+Assemblare con node build.mjs dalla radice di develop. Il pacchetto contiene 55 file, inclusa la scocca in modules/ui/lcd01/case.png. Si conservano gli identificatori di salvataggio, i piazzali e le 26 facciate. Verificati in Chromium touch PRESS START, mappa, percorso, accesso a Q02, scelta della cassetta e del colore, Blackbook, annullamento, salvataggio su serranda e ripresa in verticale. Resta la prova su iPad fisico. Controllare la leggibilità del quadrante durante il movimento e l’accesso agli strumenti con una mano.
