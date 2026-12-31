@@ -130,3 +130,8 @@ Q04 spostata da Bakery a Handball, Q11 Plumbing Supply, Q12 Public School. Singo
 ## 31/12/2026 · Telefoni perimetrali · Da approvare
 
 Supera le tre posizioni precedenti. Coppie lungo i muri esterni di Cypress Court Q04, Plumbing Supply Q11 e Ramos Auto Q12. Retro a parete, ombra eliminata, ingombro ruotato. Telefono singolo invariato. Build 08.5 locale, verificati 590 tragitti e 11 percorsi dei passanti. Telefoni-Perimetro-2x.jpg in chat Props. Verifica finale su iPad alla prossima pubblicazione.
+
+
+## 31/12/2026 · Telefoni perimetrali · Approvato
+
+Vittorio approva le tre posizioni Q04, Q11, Q12 della prova a 2× senza ombre alla base. Design Bible v2.59. Integrazione d48fd61 su develop, conteggio dinamico di 12 soste e versione a5eac61 del modulo. Build locale e 590 tragitti verificati. Pubblicare con la prossima release insieme al modulo aggiornato. Nessuna modifica a main.
