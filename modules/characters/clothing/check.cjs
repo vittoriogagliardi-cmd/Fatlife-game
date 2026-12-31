@@ -1,0 +1,28 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
+const {createCanvas,Image:Native,Path2D,ImageData}=require('@napi-rs/canvas')
+const dir='dist/',html=fs.readFileSync(dir+'index.html','utf8'),nodes={},records={}
+function el(m={}){
+ return Object.assign(m,{style:{},hidden:false,append(){},insertBefore(){},appendChild(){},replaceChildren(){},remove(){},setAttribute(){},addEventListener(){},removeEventListener(){},classList:{add(){},remove(){},toggle(){}},getBoundingClientRect:()=>({width:960,height:540,left:0,top:0}),setPointerCapture(){}})
+}
+const document=el({body:el(),createElement(t){return t==='canvas'?el(createCanvas(300,150)):t==='img'?new Image():el()},getElementById(id){return nodes[id]??=id==='screen1'?el(createCanvas(960,540)):id==='streetHD'?el(createCanvas(1920,1080)):el()},querySelector(id){return this.getElementById(id.replace(/^#/,''))}})
+function Image(){
+ const i=el(new Native()),base=Object.getOwnPropertyDescriptor(Native.prototype,'src')
+ if(!base)throw Error('image source')
+ let src
+ Object.defineProperty(i,'src',{get(){return src},set(s){
+  src=s;const b=s.startsWith('data:')?Buffer.from(s.split(',')[1],'base64'):fs.readFileSync(dir+s.split('?')[0])
+  base.set.call(i,b[0]==137?png(b):b)
+ }})
+ return i
+}
+const storage={getItem:k=>records[k]??null,setItem:(k,v)=>records[k]=v}
+const ctx=vm.createContext(el({console,performance,location:{search:process.argv[2]||''},innerHeight:540,innerWidth:960,navigator:{maxTouchPoints:5},requestAnimationFrame(){},cancelAnimationFrame(){},requestIdleCallback(){},getComputedStyle(){return {}},setTimeout,clearTimeout,document,Image,ImageData,Path2D,URL,URLSearchParams,localStorage:storage,sessionStorage:storage,Audio:class {play(){return Promise.resolve()}pause(){}},devicePixelRatio:1,assert,dumpPNG(){}}))
+ctx.HTMLCanvasElement=createCanvas(1,1).constructor;ctx.HTMLImageElement=Native;ctx.window=ctx;ctx.screen={}
+const run=(s,file='verify')=>vm.runInContext(s,ctx,{filename:file})
+ctx.dafIntro={fail(e){console.error(e.stack.slice(0,1700));process.exit(1)},loaded(start){start();run(fs.readFileSync(__dirname+'/steps.js','utf8'))}}
+for(let [,path,body] of html.matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g)){
+ if(body.includes('const dafIntro')||body.includes('let audio,track')){new vm.Script(body);continue}
+ const s=path?fs.readFileSync(dir+path.split('?')[0],'utf8'):body
+ run(s,path||'play08.html')
+}
+function png(b){const out=[b.subarray(0,8)];for(let i=8;i<b.length;){let len=b.readUInt32BE(i)+12;if(['IHDR','IDAT','IEND'].includes(b.toString('ascii',i+4,i+8)))out.push(b.subarray(i,i+len));i+=len}return Buffer.concat(out)}

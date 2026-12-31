@@ -12,8 +12,11 @@ required.push(castRoot + 'residents.js')
 const propRoot = 'modules/props/v3/'
 required.push(...['quartiere.js', 'margini.js', 'props.js'].map(file => propRoot + file))
 const propImages = ['arredi.webp', 'volumi.webp', 'resti.webp', 'suolo.webp', 'erbe.png'].map(file => propRoot + file)
+const clothingRoot='modules/characters/clothing/'
+required.push(...['catalog','tailor','motion','shop'].map(n=>clothingRoot+n+'.js'))
+const wardrobe=['a','b','c','d','e','bags','room','bag0','bag1','bag2','bag3','bag4','bag5'].map(n=>clothingRoot+n+'.webp')
 if (scripts.length !== required.length || !required.every((path, i) => scripts[i] === path)) {
-  throw new Error('Play 08: controllare i nove script e il loro ordine in play08.html')
+  throw new Error('Play 08: controllare i tredici script e il loro ordine in play08.html')
 }
 
 // Read the JSON data without executing the browser script.
@@ -41,21 +44,21 @@ const ids = [...residents.matchAll(/\["(S\d{3})",/g)].map(m => m[1].split('?')[0
 const views = [...residents.matchAll(/"id":"N(\d{2})","site":(\d+),/g)]
 if (ids.length !== 100 || ids.some((id, i) => id !== 'S' + String(i + 1).padStart(3, '0')) ||
     views.length !== 10 || views.some(([, id, site], i) => Number(id) !== i + 1 || Number(site) !== i)) {
-  throw new Error('Play 08.5: verificare gli NPC S001–S100 e le viste N01–N10')
+  throw new Error('Play 08.6: verificare gli NPC S001–S100 e le viste N01–N10')
 }
 const introRoot = 'modules/ui/uncle-daf/'
 const intro = readFileSync(new URL(introRoot + 'splash.html', source), 'utf8')
 const introAssets = ['haven.webp','title0.webp','title1.webp','title2.webp','start.png','train.webp','electric-yard.wav']
 if (!html.includes(intro.trim()) || !html.includes('dafIntro.loaded(start85)') ||
     !introAssets.every(file => intro.includes("'"+file+"'"))) {
-  throw new Error('Play 08.5: verificare Skyline 02 e Electric Yard')
+  throw new Error('Play 08.6: verificare Skyline 02 e Electric Yard')
 }
 const squares = ['metro','ice','news','phone','van','piragua','hotdog','fruit','photo','cargo','extras'].map(n=>'play084/'+n+'.webp')
 const lcdCase = 'modules/ui/lcd01/case.png'
 if (!html.includes("shell.src='"+lcdCase+"'") || !html.includes("const syncLCD=mountLCD()")) {
-  throw Error('Play 08.5: controllare scocca e avvio della minimappa')
+  throw Error('Play 08.6: controllare scocca e avvio della minimappa')
 }
-const paths = [lcdCase, ...squares, ...scripts, ...images, ...propImages, castRoot + 'residents.webp', ...introAssets.map(name=>introRoot+'skyline/'+name)]
+const paths = [...wardrobe, lcdCase, ...squares, ...scripts, ...images, ...propImages, castRoot + 'residents.webp', ...introAssets.map(name=>introRoot+'skyline/'+name)]
 for (const path of paths) {
   const stat = statSync(new URL(path, source))
   if (!stat.isFile() || !stat.size) throw new Error('Play 08: risorsa non valida ' + path)
@@ -66,4 +69,4 @@ for (const path of paths) {
   copyFileSync(new URL(path, source), target)
 }
 copyFileSync(source, new URL('index.html', output))
-console.log('Play 08.5 · dist/index.html ·', scripts.length, 'script ·', images.length, 'livelli HD ·', propImages.length, 'immagini Props V3 · 1 atlante NPC · 11 immagini piazzali · minimappa LCD · Skyline 02 + Electric Yard')
+console.log('Play 08.6 · dist/index.html ·', scripts.length, 'script ·', images.length, 'livelli HD ·', propImages.length, 'immagini Props V3 · 1 atlante NPC · 11 immagini piazzali · minimappa LCD · Skyline 02 + Electric Yard · Clothing')

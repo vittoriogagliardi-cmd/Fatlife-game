@@ -1,5 +1,5 @@
 <!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>FAT LIFE · PLAY 08.5 · Mott Haven · 2×</title>
+<title>FAT LIFE · PLAY 08.6 · Mott Haven · 2×</title>
 <style>:root{--fl-system-font:Helvetica, "Helvetica Neue", Arial, sans-serif}button,select,input,textarea{font-family:var(--fl-system-font)}*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#100c1e;color:#ffe4ad;font:700 14px Helvetica, "Helvetica Neue", Arial, sans-serif;text-align:center}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}main{position:fixed;transform-origin:center}canvas{width:100%;height:100%;display:block;cursor:pointer}aside{position:fixed;top:76%;left:5%;width:90%;pointer-events:none;line-height:1.6}
 #screen1{position:relative;z-index:2;-webkit-touch-callout:none}
 #district05{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict;background:#1a1626}
@@ -236,7 +236,11 @@ const dafIntro=(()=>{
 <script src="modules/characters/static100/residents.js?v=084"></script>
 <script src="modules/props/v3/quartiere.js?v=084"></script>
 <script src="modules/props/v3/margini.js"></script>
-<script src="modules/props/v3/props.js?v=a5eac61"></script>
+<script src="modules/props/v3/props.js?v=d48fd61"></script>
+<script src="modules/characters/clothing/catalog.js?v=086"></script>
+<script src="modules/characters/clothing/tailor.js?v=086"></script>
+<script src="modules/characters/clothing/motion.js?v=086"></script>
+<script src="modules/characters/clothing/shop.js?v=086"></script>
 <script>
 
 const policeEnabled=false
@@ -961,6 +965,43 @@ let svg=document.createElementNS('http://www.w3.org/2000/svg','path')
 // The saved transparent ink uses the same UV domain as the metal curtain.
 const shutterRect={x:519,y:201,w:333,h:220}
 let pilot=false,shutter=false,historyInk=[],shadeMap,priorLight
+// Play 08.5 · inventory skins. All coordinates in logical HUD pixels.
+const flBags=(()=>{
+ const art=["modules/characters/clothing/bag0.webp","modules/characters/clothing/bag1.webp","modules/characters/clothing/bag2.webp","modules/characters/clothing/bag3.webp","modules/characters/clothing/bag4.webp","modules/characters/clothing/bag5.webp"].map(src=>{let i=new Image();i.src=src;return i})
+ const names=['Sport','Workwear','Military'], prices=[0,5,5]
+ const state={owned:[0],active:0}
+ function restore(v){
+  state.owned=[0,1,2].filter(i=>!i||v?.owned?.includes?.(i))
+  state.active=state.owned.includes(v?.active)?v.active:0
+  if(Number.isFinite(v?.cash)&&v.cash>=0)data.cash=v.cash
+ }
+ const rows=[[59,84],[66,90],[54,77]]
+ function paint(x,y,w,h){
+  const i=state.active
+  if(!pouch.open){g.drawImage(art[i],x,y,w,h);return}
+  g.drawImage(art[i+3],x,y,w,h)
+  const [a,b]=rows[i], ox=[54,56,55][i]
+  for(let n=0;n<6;n++){
+   const cx=x+ox+22*(n%3),cy=y+(n<3?a:b)-12
+   g.fillStyle='#160f17';g.beginPath();g.arc(cx,cy,11,0,7);g.fill()
+   if(data.slots.includes(n)&&!(data.tool==='spray'&&data.hue===n))g.drawImage(render(n,n,true),cx-10,cy-10,20,20)
+  }
+  if(data.tool==='marker')box(x+113+data.nib*7.5,y+a-19,7.5,50,'#17121a')
+  if(radio.open)box(x+172,y+a-19,51,60,'#16121a')
+ }
+ function hit(a,b){
+  const [top,bottom]=rows[state.active]
+  if(a>=42&&a<109&&b>=top-26&&b<bottom+1)
+   return [52+31*Math.floor((a-42)/22.34),b<top+1?45:77]
+  if(a>=109&&a<136&&b>=top-22&&b<bottom+1)return [137+13*Math.floor((a-109)/9),55]
+  if(a>=136&&a<172&&b>=top-22&&b<bottom+1)return [48,111]
+  if(a>=75&&a<175&&b>=bottom+1&&b<bottom+24)return [105,112]
+  return [0,0]
+ }
+ return {state,restore,paint,hit,ready:Promise.all(art.map(i=>i.decode()))}
+})()
+
+const clothing=mountClothing(flBags)
 let pouch,grab
 function floatReset(){
  pouch={x:480,y:6,open:true,caps:false};grab=null
@@ -995,18 +1036,8 @@ function pouchRect(){
 function showPouch(){
  const {x,y,w,h}=pouchRect()
  g.save();g.resetTransform();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high'
- if(!pouch.open){g.drawImage(art[14],x,y,w,h);g.restore();return}
- g.drawImage(radio.open?pouch.empty:pouch.pack,x,y,w,h)
- g.save();g.translate(x,y);g.scale(w/1688,h/932)
- if(data.tool==='spray'){
-  const i=data.hue
-  g.fillStyle='#160c1d';g.beginPath();g.arc([350,542,735][i%3],i<3?299:493,102,0,Math.PI*2);g.fill()
- }else if(data.tool==='marker'){
-  const i=data.nib,l=[842,938,1014][i],rw=[95,76,78][i]
-  g.fillStyle='#150c1a';g.fillRect(l,189,rw,442)
-  g.drawImage(pouch.pack,l*.5,146.5,rw*.5,27.5,l,293,rw,55)
- }
- g.restore()
+ flBags.paint(x,y,w,h)
+ if(!pouch.open){g.restore();return}
  if(pouch.caps){
   for(let i=0;i<5;i++){
    let l=x+3+i*51
@@ -1038,7 +1069,7 @@ function releasePouch(e){
  if(t.moved||e.type!=='pointerup'||!floating()||mode!==t.mode)return
  if(t.radioAction){t.radioAction();return}
  if(!pouch.open){pouch.open=true;return}
- const a=t.a-t.x,b=t.b-t.y
+ const [a,b]=pouch.caps?[t.a-t.x,t.b-t.y]:flBags.hit(t.a-t.x,t.b-t.y)
  if(pouch.caps){
   if(b>=34&&b<=92){data.cap=clamp(Math.floor((a-3)/51),0,4);data.tool='spray'}
   pouch.caps=false
@@ -1145,7 +1176,7 @@ function drawRadio(){
  g.save();g.resetTransform();g.imageSmoothingEnabled=false
  if(radio.open)g.drawImage(radioArt(),x,y,w,h)
  if(!radio.open){
- if(pouch.open&&!pouch.caps){const r=pouchRect();hit(r.x+171,r.y+28,61,83,radioToggle)}
+ if(pouch.open&&!pouch.caps){const r=pouchRect();hit(r.x+172,r.y+29,54,67,radioToggle)}
  g.restore();return
  }
  // Match the real cassette window to the selected handwritten label.
@@ -1223,7 +1254,8 @@ const isoKey='fatlife.test.play08', hero85={x:680,y:582,row:2,flip:false,cycle:0
 let route85=[],job85='',shop85=false,guide85=true,notice85='',expiry85=0,grid85,tiles85,clock85=0
 function notify85(s){notice85=s;expiry85=time+3.4}
 function remember85(){
- try{localStorage.setItem(isoKey,JSON.stringify({marks:data.marks,brands:data.brands,palette,cap:data.cap,hue:data.hue}))}
+ if(clothing.fitting)return
+ try{localStorage.setItem(isoKey,JSON.stringify({clothing:flCloset.state,bags:{...flBags.state,cash:data.cash},marks:data.marks,brands:data.brands,palette,cap:data.cap,hue:data.hue}))}
  catch{notify85('Memoria piena · disegno solo in sessione')}
 }
 
@@ -1259,12 +1291,12 @@ function start85(){
  try{
  let saved=JSON.parse(localStorage.getItem(isoKey))
  if(saved){
- data.brands=saved.brands;data.cap=saved.cap;data.hue=saved.hue
+ flBags.restore(saved.bags);clothing.restore(saved.clothing);data.brands=saved.brands;data.cap=saved.cap;data.hue=saved.hue
  saved.palette.forEach((c,i)=>tint85(i,c))
  data.marks=saved.marks;marks=saved.marks.map(m=>load(m.src))
  }
  }catch{}
- pouch.x=103;pouch.y=390;pouch.open=false;data.tool="none";scene04.start();document.querySelector("#boot").remove()
+ pouch.x=103;pouch.y=390;pouch.open=false;data.tool="none";scene04.start();clothing.warmUp();document.querySelector("#boot").remove()
 
 
  previous=performance.now();requestAnimationFrame(frame)
@@ -1657,7 +1689,7 @@ if(floating()&&pouch.open&&!pouch.pack)makePouch()
 g.setTransform(1,0,0,1,0,topInset)
 let refreshHUD=true;if(mode==='pilot')refreshHUD=pilotStreet();else if(mode==='bag')bag();else if(mode==='inspect')inspectUI();else if(mode==='title')title()
 else if(mode==='street'||mode==='select'){scene();mode==='select'?selectUI():streetUI()}
-else if(mode==='paint')paintUI();else menus();if(refreshHUD&&!topInset&&now<noteEnds)label(displayNote,118,630)
+else if(mode==='paint')paintUI();else menus();if(refreshHUD&&!topInset&&shop85!=='clothing'&&now<noteEnds)label(displayNote,118,630)
 if(refreshHUD&&floating()){showPouch();drawRadio();besideTool()}
 
 requestAnimationFrame(frame)}
@@ -1695,6 +1727,7 @@ if(stamp){if(e.key==='Escape')endPhoto(false);else if(e.key==='Enter')endPhoto(t
 if(e.repeat)return;let k=e.key;keys[k]=true
 if(pilot&&mode==='paint'&&k==='Escape'){finish('done');return}
 if(pilot&&mode==='pilot'){
+ if(shop85==='clothing'){e.preventDefault();clothing.key(k);return}
  if(scene04.key(k))return
  if(k==='Escape'){if(overview85)scene04.key('m');else if(radio.eject)radio.eject=false;else if(radio.open)radio.open=false;else if(pouch.open)pouch.open=pouch.caps=false;else shop85=false;}else if(!shop85&&overview85&&k==='Enter'){scene04.key('m')}else if(!shop85&&!overview85&&k==='b'){pouch.open=!pouch.open;if(!pouch.open)pouch.caps=radio.open=radio.eject=false}return}
 if(k.startsWith('Arrow')||k===' ')e.preventDefault()
@@ -2207,6 +2240,7 @@ function front(){jump(0)}
 function visit(i){closeUI();route(...stops[i]);walkTo=titles[i]}
 function action(name){
  closeUI()
+ if(name==='clothing'){route(19.45,-21,'clothing');walkTo='Clothing'}
  if(name==='shop'){route(4.5,.51,'shop');walkTo='il negozio'}
  if(name==='paint'){route(4.55,-9.6,'paint');walkTo='la serranda'}
  if(name==='front')visit(0)
@@ -2282,6 +2316,7 @@ function action(name){
      if(!path.length){
        h.walking=false
        const job=task;task='';walkTo=''
+       if(job==='clothing'){h.dir=5;clothing.open()}
        if(job==='shop'){h.dir=5;shop85=true;radio.open=radio.eject=pouch.open=pouch.caps=false}
        if(job==='paint'){h.dir=7;preparePaint('spray')}
      }
@@ -2317,7 +2352,9 @@ function start(){
  const params=new URLSearchParams(location.search),tour=params.get('tour'),zone=params.get('zona')?.toUpperCase()
  const item=trials08.find(v=>v[0]===tour)
  const personView=[...residentViews,...piazze.views].find(z=>z.id===zone)
- if(item)try08(item)
+ if(params.has('clothing')){
+  jump(5);h.x=19.45;h.y=-21;h.dir=5;center();clothing.open()
+ }else if(item)try08(item)
  else if(personView)focusProps(personView)
  else if(dressing.requested)focusProps(dressing.requested)
 }
@@ -2327,6 +2364,10 @@ function writer(g){
  const [l,t,w,b]=poses[index]
  const width=w*162/b
  shadow(g,x,y,3*k)
+ g.save();g.translate(x,y);g.scale(k,k)
+ try{clothing.draw(g,h);return}
+ catch(err){if(!useIdle)console.warn('Clothing: fallback',err)}
+ finally{g.restore()}
  g.save();g.translate(x,y);g.scale((h.dir>=3&&h.dir<=5)?-k:k,k)
  try{
    if(useIdle||!okSprite(writerSheet))throw Error('writer missing')
@@ -2946,7 +2987,7 @@ function drawMoving(visible,inFront,M){
  }
  const list=[h]
  const [hx,hy]=screen(h.x,h.y)
- bounds(hx,hy,24*k,59*k,9*k)
+ bounds(hx,hy,28*k,59*k,9*k)
  for(const n of actors){
    const a=M[0]*96*(n.x-n.y)+M[4],z=M[0]*48*(n.x+n.y)+M[5]
    if(a< -250||a>2170||z< -32||z>1480)continue
@@ -3073,6 +3114,9 @@ function target(a,b){
  if(overview85)return
  const [s,,,,tx,ty]=camera()
  let u=(2*a-tx)/s,v=(2*b-ty)/s
+ if(u>=38*96&&u<44*96&&v>u*.5-22*96-220&&v<=u*.5-22*96&&h.y>=-22){
+  action('clothing');return
+ }
  if(nearSal()&&h.y< -4.95&&u>=1330&&u<=1655&&v>u*.5-1307&&v<u*.5-1048){action('paint');return}
  if(h.y>-5&&u>362&&u<505&&v<u*.5&&v>u*.5-244){action('shop');return}
  let x=(2*v+u)/192,y=(2*v-u)/192,shift=curb(x,y)/96
@@ -3113,6 +3157,7 @@ function mapContent(){
  }
  if(trial08&&!path.length)mapLink(239,93,trial08.back?'Ripeti':'Rientra',()=>{mapToggle();reverse08()})
  else if(path.length)mapLink(239,93,'Ferma',stop)
+ else mapLink(239,93,'Clothing',()=>action('clothing'))
  mapLink(336,91,'Viste',()=>{viewMenu=true;peoplePage=piazzaPage=false;edgePage=true})
  mapLink(433,142,'Vicoli e cortili',()=>routeMenu=true)
  mapLink(580,111,'Serranda',()=>action('paint'))
@@ -3385,8 +3430,8 @@ const syncLCD=mountLCD()
     if(lastHUD===next&&!grab)return false
     lastHUD=next
    }else lastHUD=null
-   controls=[];hud.clearRect(0,0,960,540);hudDraws++
-   if(shop85)counter85()
+   controls=[];if(shop85!=='clothing')hud.clearRect(0,0,960,540);hudDraws++
+   if(shop85==='clothing')clothing.paint();else if(shop85)counter85()
    return true
  }
  function nowNotice(){return performance.now()<noteEnds?displayNote:''}
@@ -3410,5 +3455,5 @@ function pilotStreet(){return scene04.render()}
 function move85(dt){scene04.move(dt)}
 function target85(a,b){scene04.target(a,b)}
 
-Promise.all([scene04.prepareWriter(),...art.filter(Boolean).concat(scene04.sources).map(i=>i.decode())]).then(()=>dafIntro.loaded(start85)).catch(dafIntro.fail)
+Promise.all([clothing.ready,flBags.ready,scene04.prepareWriter(),...art.filter(Boolean).concat(scene04.sources).map(i=>i.decode())]).then(()=>dafIntro.loaded(start85)).catch(dafIntro.fail)
 </script></html>

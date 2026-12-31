@@ -2,6 +2,7 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 const read=f=>readFileSync(new URL(f,import.meta.url),'utf8')
 export function integrate(html){
+ if(html.includes('const clothing=mountClothing(flBags)'))return html
  function edit(a,b){
   if(html.split(a).length!==2)throw Error('Play 08 · integrazione borse, controllare '+a)
   html=html.replace(a,()=>b)
