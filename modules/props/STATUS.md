@@ -125,3 +125,8 @@ Prova integrata da develop c80d40a in play08.html, MAPPA → VISTE → PIAZZALI.
 ## 31/12/2026 · Telefoni · Da approvare
 
 Q04 spostata da Bakery a Handball, Q11 Plumbing Supply, Q12 Public School. Singola P05 e dettagli Bakery invariati. Build locale 08.5, 400 ingombri, 590 tragitti su 590 (10 settori × 45 viste, 8 tour e 6 accessi telefonici), 11 percorsi NPC liberi. Preview privata Telefoni-2x.jpg. Master Control / UI: aggiornare il sottotitolo fisso 10 soste in play08.html usando piazze.views.length (ora 12) e versione cache di props.js alla prossima pubblicazione. Nessuna modifica a main.
+
+
+## 31/12/2026 · Telefoni perimetrali · Da approvare
+
+Supera le tre posizioni precedenti. Coppie lungo i muri esterni di Cypress Court Q04, Plumbing Supply Q11 e Ramos Auto Q12. Retro a parete, ombra eliminata, ingombro ruotato. Telefono singolo invariato. Build 08.5 locale, verificati 590 tragitti e 11 percorsi dei passanti. Telefoni-Perimetro-2x.jpg in chat Props. Verifica finale su iPad alla prossima pubblicazione.
