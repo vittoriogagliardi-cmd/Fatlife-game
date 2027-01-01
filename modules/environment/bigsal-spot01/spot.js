@@ -56,7 +56,7 @@ function createPaintSpot({key,background,editor,face,regions,cm,slope=.5,holes=[
   q.putImageData(pixels,0,0)
   return mask
  }
- function project(node,o,make){
+ function project(node,o,make,ink=saved){
   const W=node.width,H=node.height,q=node.getContext('2d')
   const texture=make(W,H),bg=texture.getContext('2d')
   const sx=W/box.w,sy=H/box.h
@@ -67,7 +67,7 @@ function createPaintSpot({key,background,editor,face,regions,cm,slope=.5,holes=[
   q.scale(sx,sy);q.transform(1,slope,0,1,0,-rise)
   q.imageSmoothingEnabled=true;q.imageSmoothingQuality='high'
   q.globalAlpha=coverBase?1:.91
-  q.drawImage(saved,0,0,face.w,face.h)
+  q.drawImage(ink,0,0,face.w,face.h)
   q.restore()
   q.save();q.globalCompositeOperation='source-atop'
   q.drawImage(relief,0,0);q.restore()

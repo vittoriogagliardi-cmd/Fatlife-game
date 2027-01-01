@@ -1,4 +1,4 @@
-FAT LIFE   /   PLAY 08.29   /   MOTT HAVEN   /   1 GENNAIO 2027
+FAT LIFE   /   PLAY 08.30   /   MOTT HAVEN   /   1 GENNAIO 2027
 
 Estrai tutta la cartella e apri play08.html in orizzontale. Alcuni browser
 limitano le risorse locali. In tal caso, dalla cartella estratta esegui
@@ -22,6 +22,14 @@ Spot 12     http://127.0.0.1:8080/play08.html?spot=keys&zona=b
 Spot 13     http://127.0.0.1:8080/play08.html?spot=plumbing&zona=b
 Spot 14     http://127.0.0.1:8080/play08.html?spot=loading&zona=b
 Spot 15     http://127.0.0.1:8080/play08.html?spot=boiler&zona=a
+Spot 16     http://127.0.0.1:8080/play08.html?spot=willow&zona=a
+
+SPOT 16   /   WILLOW PLAYGROUND
+Al padiglione del parco tocca i mattoni intorno alla targa (A) o la fascia
+sotto le vetrate sul fronte (B) e sul fianco (C). Puoi anche premere Invio
+vicino al punto di arrivo. La targa e la lampada restano libere. Premi
+Fine per salvare il disegno e rivederlo dal parco. Lo stesso browser
+conserva i tre pezzi separatamente. Per le fasce usa zona=b e zona=c.
 
 SPOT 15   /   ROSA’S BOILER ROOM
 Segui il vicolo tra la lavanderia e Clothing fino al locale caldaie.
