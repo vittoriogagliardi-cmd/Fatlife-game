@@ -1,4 +1,4 @@
-FAT LIFE   /   PLAY 08.25   /   MOTT HAVEN   /   1 GENNAIO 2027
+FAT LIFE   /   PLAY 08.26   /   MOTT HAVEN   /   1 GENNAIO 2027
 
 Estrai tutta la cartella e apri play08.html in orizzontale. Alcuni browser
 limitano le risorse locali. In tal caso, dalla cartella estratta esegui
@@ -18,6 +18,15 @@ Spot 08     http://127.0.0.1:8080/play08.html?spot=rosa&zona=d
 Spot 09     http://127.0.0.1:8080/play08.html?spot=handball
 Spot 10     http://127.0.0.1:8080/play08.html?spot=cypress&zona=c
 Spot 11     http://127.0.0.1:8080/play08.html?spot=bakery&zona=b
+Spot 12     http://127.0.0.1:8080/play08.html?spot=keys&zona=b
+
+SPOT 12   /   KEYS
+Tocca le doghe della serranda semiaperta (A) o i mattoni sul fianco (B).
+Puoi anche premere Invio vicino al punto di arrivo. Sul fianco dipingi
+un pezzo continuo sotto la lampada e la griglia. Fra le due puoi salire
+fino al cornicione. Premi Fine per rivedere il pezzo dalla strada.
+Il browser conserva i due disegni separatamente. Per aprire la serranda
+dopo PRESS START sostituisci zona=b con zona=a.
 
 SPOT 11   /   MOTT HAVEN BAKERY
 Tocca la serranda illuminata accanto alla vetrina (A). Entra nel vicolo
