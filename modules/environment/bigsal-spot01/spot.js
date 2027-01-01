@@ -1,6 +1,6 @@
 // The slope selects a front (+1/2) or side (-1/2) facade. The editor and
 // hit-test use the same union of rectangles in local ink coordinates.
-function createPaintSpot({key,background,editor,face,regions,cm,slope=.5,holes=[]}){
+function createPaintSpot({key,background,editor,face,regions,cm,slope=.5,holes=[],coverBase=false}){
  const art=new Image()
  art.src=background
  const rise=Math.min(0,slope*face.w)
@@ -48,7 +48,9 @@ function createPaintSpot({key,background,editor,face,regions,cm,slope=.5,holes=[
   const d=pixels.data
   for(let i=0;i<d.length;i+=4){
    const l=(d[i]+2*d[i+1]+d[i+2])/4
-   const a=Math.min(92,Math.abs(l-81)*1.12)
+   // On a painted sign keep only the deep mortar shadows. Do not copy
+   // the bright letters into an opaque coat of paint.
+   const a=coverBase?Math.max(0,44-l):Math.min(92,Math.abs(l-81)*1.12)
    d[i]=l<81?25:255;d[i+1]=l<81?12:198;d[i+2]=l<81?30:132;d[i+3]=a
   }
   q.putImageData(pixels,0,0)
@@ -64,7 +66,7 @@ function createPaintSpot({key,background,editor,face,regions,cm,slope=.5,holes=[
   q.save()
   q.scale(sx,sy);q.transform(1,slope,0,1,0,-rise)
   q.imageSmoothingEnabled=true;q.imageSmoothingQuality='high'
-  q.globalAlpha=.91
+  q.globalAlpha=coverBase?1:.91
   q.drawImage(saved,0,0,face.w,face.h)
   q.restore()
   q.save();q.globalCompositeOperation='source-atop'

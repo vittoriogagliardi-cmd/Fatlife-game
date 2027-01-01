@@ -247,3 +247,9 @@ Dopo PRESS START, play08.html?spot=clothing apre Tutta. Aggiungere &zona=a o &zo
 Design Bible v2.96. A e B sul fronte, C e D nel vicolo. D apre tre dettagli comunicanti, con Alto e Basso e una vista Tutta per il tratto continuo. Fine salva e torna in strada. Quattro PNG distinti nelle chiavi da fatlife.test.play08.rosa.08.a a .d, separati dal disegno di Clothing e dal camerino.
 
 Dopo PRESS START, play08.html?spot=rosa&zona=d apre la parete lunga. Aggiungere &parte=1, &parte=2 o &parte=3 per il dettaglio. In simulazione Canvas verificati l’accesso diretto alla seconda porzione, il tratto continuo, la riapertura delle quattro tele e il ritorno da Clothing. Safari su iPad da provare.
+
+## 01/01/2027 · Spot 09 Handball & Hoops · Approvato · Play 08.23
+
+Design Bible v2.97. Dal campo toccare MOTT per A, HAVEN per B o la stella e 1985 per C. Tutta permette un tratto senza interruzioni. A, B e C ingrandiscono la stessa tela. Fine conserva un PNG trasparente da 2984 × 353 px in fatlife.test.play08.handball.09 e torna al campo.
+
+Dopo PRESS START, play08.html?spot=handball apre Tutta. Aggiungere &zona=a, &zona=b o &zona=c per i dettagli. Verificati in simulazione Canvas l’accesso diretto a Tutta e C, il tocco sulle tre parti del muro, i cambi di vista e il ripristino. Resta la prova su Safari per iPad.

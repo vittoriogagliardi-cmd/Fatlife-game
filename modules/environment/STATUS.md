@@ -192,3 +192,9 @@ Dopo node build.mjs eseguire node modules/environment/clothing-spot07/check.cjs 
 Base e5b062c, Design Bible v2.96. Integrazione congiunta di Clothing (v5-1) e Rosa’s (v5-0). Sulla lavanderia, A corrisponde alla serranda a sinistra e B ai mattoni a destra della vetrina. C e D occupano il vicolo ai due lati del primo pluviale. La maschera di A protegge il lucchetto. Riproiettare i quattro lavori sullo stesso livello con pendenza +½ sul fronte e −½ sul fianco. Conservare la sezione dinamica di Clothing lungo il vicolo.
 
 Dopo node build.mjs eseguire node modules/environment/rosa-spot08/check.cjs e i sette controlli precedenti con @napi-rs/canvas. Verificati in simulazione tutti i sei punti di arrivo di Rosa’s, il tocco sulle pareti, il passaggio da Clothing a D e il ritorno alla serranda di Tony’s, la visibilità del vicolo e il ripristino dei cinque PNG dei due edifici. Da provare su iPad la selezione di A accanto ai sacchi e il passaggio in sezione lungo D.
+
+## 01/01/2027 · Spot 09 Handball & Hoops · Approvato · Play 08.23
+
+Base d884f91, Design Bible v2.97. Livello v3-0. Un solo fondale continuo per MOTT, HAVEN e stella con 1985. Le porzioni misurano 593, 654 e 742 px a 2× con altezza utile di 235 px. L’area dipingibile esclude i montanti, la copertina e lo zoccolo. Il parametro coverBase del motore di pittura permette di coprire la vecchia scritta conservando le ombre dei giunti. Solo il muro del campo attiva questa opzione.
+
+Dopo node build.mjs eseguire node modules/environment/handball-spot09/check.cjs e gli otto test precedenti con @napi-rs/canvas. Verificati in simulazione i tre accessi dal campo, le coordinate di confine, la copertura opaca, il disegno su Tutta, la riproiezione e la riapertura. Da provare su iPad la selezione delle estremità e la fluidità a tela piena.
