@@ -1,4 +1,4 @@
-FAT LIFE   /   PLAY 08.31   /   MOTT HAVEN   /   1 GENNAIO 2027
+FAT LIFE   /   PLAY 08.32   /   MOTT HAVEN   /   1 GENNAIO 2027
 
 Estrai tutta la cartella e apri play08.html in orizzontale. Alcuni browser
 limitano le risorse locali. In tal caso, dalla cartella estratta esegui
@@ -24,6 +24,14 @@ Spot 14     http://127.0.0.1:8080/play08.html?spot=loading&zona=b
 Spot 15     http://127.0.0.1:8080/play08.html?spot=boiler&zona=a
 Spot 16     http://127.0.0.1:8080/play08.html?spot=willow&zona=a
 Spot 17     http://127.0.0.1:8080/play08.html?spot=leon&zona=a
+Spot 18     http://127.0.0.1:8080/play08.html?spot=sound&zona=a
+
+SPOT 18   /   SOUND CITY RECORDS
+Su Sound Avenue tocca il legno sotto le copertine (A) o sotto i vinili (B).
+Puoi anche premere Invio vicino alla fascia. Se il borsone copre il legno
+trascinalo più in alto. Premi Fine per rivedere la tag in strada.
+I due pannelli si salvano separatamente nello stesso browser. Per aprire
+il pannello destro dopo PRESS START usa zona=b.
 
 SPOT 17   /   LEON’S BARBER SHOP
 Su Sound Avenue tocca le piastrelle blu sotto CUTS (A) o SHAVES (B).
