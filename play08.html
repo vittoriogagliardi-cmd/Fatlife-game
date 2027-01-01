@@ -1,5 +1,5 @@
 <!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>FAT LIFE · PLAY 08.34 · Mott Haven · 2×</title>
+<title>FAT LIFE · PLAY 08.35 · Mott Haven · 2×</title>
 <style>:root{--fl-system-font:Helvetica, "Helvetica Neue", Arial, sans-serif}button,select,input,textarea{font-family:var(--fl-system-font)}*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#100c1e;color:#ffe4ad;font:700 14px Helvetica, "Helvetica Neue", Arial, sans-serif;text-align:center}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}main{position:fixed;transform-origin:center}canvas{width:100%;height:100%;display:block;cursor:pointer}aside{position:fixed;top:76%;left:5%;width:90%;pointer-events:none;line-height:1.6}
 #screen1{position:relative;z-index:2;-webkit-touch-callout:none}
 #district05{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict;background:#1a1626}
@@ -245,7 +245,7 @@ const dafIntro=(()=>{
 <script src="modules/characters/clothing/play08.js?v=087"></script>
 <script src="modules/ui/spray24/reserve.js?v=0814"></script>
 <script src="modules/ui/spray24/counter.js?v=0814"></script>
-<script src="modules/environment/bigsal-spot01/spot.js?v=0834"></script><script src="modules/environment/rivera-spot02/spot.js?v=0816"></script>
+<script src="modules/environment/bigsal-spot01/spot.js?v=0835"></script><script src="modules/environment/rivera-spot02/spot.js?v=0816"></script>
 <script src="modules/environment/nino-spot03/spot.js?v=0817"></script>
 <script src="modules/environment/freight-spot04/spot.js?v=0819"></script>
 <script src="modules/environment/ramos-spot05/spot.js?v=0819"></script>
@@ -1226,6 +1226,21 @@ function radioDown(id,a,b){
 const isoKey='fatlife.test.play08', hero85={x:680,y:582,row:2,flip:false,cycle:0},view85={x:0,y:0}
 let route85=[],job85='',shop85=false,guide85=true,notice85='',expiry85=0,grid85,tiles85,clock85=0
 function notify85(s){notice85=s;expiry85=time+3.4}
+// Only commit the reset once all game assets are ready. The original 14B
+// shutter shares its record with the inventory and earlier purchases.
+function clearSpotInk85(){
+ if(!reloadedSpotKeys)return
+ for(const key of reloadedSpotKeys){
+  try{localStorage.removeItem(key)}catch{ /* storage may be disabled */ }
+ }
+ try{
+  const saved=JSON.parse(localStorage.getItem(isoKey))
+  if(Array.isArray(saved?.marks)&&saved.marks.length){
+   saved.marks=[]
+   localStorage.setItem(isoKey,JSON.stringify(saved))
+  }
+ }catch{ /* start with clean canvases even if the save is read-only */ }
+}
 // Keep 08.6 purchases and any future fields intact. Looks use a small separate save.
 function remember85(){
  if(clothing.fitting)return
@@ -1275,7 +1290,7 @@ function start85(){
   const valid=(index,count)=>Number.isInteger(index)&&index>=0&&index<count
   if(Number.isFinite(saved.bags?.cash)&&saved.bags.cash>=0)data.cash=saved.bags.cash
   if(valid(saved.cap,5))data.cap=saved.cap
-  if(Array.isArray(saved.marks)){
+  if(!reloadedSpotKeys&&Array.isArray(saved.marks)){
    data.marks=saved.marks.filter(m=>typeof m?.src==='string')
    marks=data.marks.map(m=>load(m.src))
   }
@@ -3856,5 +3871,8 @@ const images85=[markerAtlas,sprayFront,sprayTop,salBack,salStand,...art.filter(B
 Promise.all([
  ...backgrounds85.map(spot=>spot.ready),clothing.ready,flBags.ready,scene04.prepareWriter(),
  ...images85.map(waitForGameImage)
-]).then(()=>dafIntro.loaded(start85)).catch(dafIntro.fail)
+]).then(()=>{
+ clearSpotInk85()
+ dafIntro.loaded(start85)
+}).catch(dafIntro.fail)
 </script></html>

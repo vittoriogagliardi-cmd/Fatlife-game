@@ -15,6 +15,16 @@ function waitForGameImage(image){
  })
 }
 
+// Register just the active canvases on reload. A link, history navigation
+// or the isolated fitting room must not erase the player's work.
+const reloadedSpotKeys=(()=>{
+ const timing=globalThis.performance
+ const nav=timing?.getEntriesByType?.('navigation')?.[0]
+ const reload=nav?nav.type==='reload':timing?.navigation?.type===1
+ if(!reload||new URLSearchParams(location.search).get('clothing')==='test')return null
+ return new Set()
+})()
+
 // The slope selects a front (+1/2) or side (-1/2) facade. The editor and
 // hit-test use the same union of rectangles in local ink coordinates.
 function createPaintSpot({key,background,editor,face,regions,cm,slope=.5,holes=[],coverBase=false}){
@@ -24,6 +34,7 @@ function createPaintSpot({key,background,editor,face,regions,cm,slope=.5,holes=[
  const box={...face,y:face.y+rise,h:face.h+Math.abs(slope)*face.w}
  let saved=null
  async function restore(){
+  if(reloadedSpotKeys){reloadedSpotKeys.add(key);return}
   try{
    const src=localStorage.getItem(key)
    if(!src?.startsWith('data:image/png;base64,'))return
