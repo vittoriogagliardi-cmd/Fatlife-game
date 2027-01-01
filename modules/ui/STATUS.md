@@ -170,3 +170,32 @@ Per provare direttamente il negozio aprire play08.html?shop=sal.
 Verificati in Canvas il confronto con la preview 06 a 1920 × 1080,
 le 192 combinazioni di tinta e posto e i quattro marker. Resta la prova
 su iPad. Vedi Design Bible v2.87.
+
+### Play 08.14 · Consumo 01 · Approvato il 1 gennaio 2027
+
+Vittorio ha approvato gli anelli e le riserve indipendenti per ciascuna
+delle otto posizioni. Le borse Sport, Workwear e Military condividono la
+dotazione. Il tratto indica la vernice rimasta. È avorio dal 25% in su,
+arancione sotto il 25% e rosso sotto il 10%. Il vano si svuota a zero.
+Per lo spray in mano l’anello resta visibile attorno al vano di origine.
+
+Sulla serranda conta la pressione effettiva, anche da fermi. Skinny dura
+90 s, Original 60 s, Soft New York 50 s, Fat Pink 40 s e Astro Fat 30 s.
+I nuovi salvataggi partono con Original. I precedenti conservano il
+tappino e i colori. Annulla cancella il tratto e lascia invariata la
+quantità già consumata. I marker restano indipendenti dagli spray.
+
+A Big Sal’s scegliere una tinta e poi un posto sul banco, anche vuoto.
+Il nuovo spray è pieno. Si possono prendere più esemplari identici.
+Il registro sprayLevels di fatlife.test.play08 contiene otto frazioni
+allineate a sprayCodes. Uno zero rappresenta il vano libero, anche dopo
+aver riaperto il gioco. Il consumo si ferma al rilascio o all’interruzione.
+
+Prove locali dalla radice con Node e le dipendenze @napi-rs/canvas e pngjs
+
+    node build.mjs
+    node modules/ui/spray24/check-reserve.cjs
+    node modules/ui/spray24/check-wall.cjs
+    node modules/characters/clothing/check.cjs
+
+Restano i controlli tattili su iPad. La pagina pubblica è invariata.

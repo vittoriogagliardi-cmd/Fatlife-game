@@ -27,7 +27,8 @@ function Image(){
  return i
 }
 const storage={getItem:k=>records[k]??null,setItem:(k,v)=>records[k]=v}
-const ctx=vm.createContext(el({console,performance,batch,releaseMemory:()=>global.gc?.(),location:{search:process.argv[2]||''},innerHeight:540,innerWidth:960,navigator:{maxTouchPoints:5},requestAnimationFrame(){},cancelAnimationFrame(){},requestIdleCallback(){},getComputedStyle(){return {}},setTimeout,clearTimeout,document,Image,ImageData,Path2D,URL,URLSearchParams,localStorage:storage,sessionStorage:storage,Audio:class {play(){return Promise.resolve()}pause(){}},devicePixelRatio:1,assert,dumpPNG(){}}))
+let testTime
+const ctx=vm.createContext(el({console,performance:{now:()=>testTime??performance.now()},setTestTime:t=>testTime=t,batch,releaseMemory:()=>global.gc?.(),location:{search:process.argv[2]||''},innerHeight:540,innerWidth:960,navigator:{maxTouchPoints:5},requestAnimationFrame(){},cancelAnimationFrame(){},requestIdleCallback(){},getComputedStyle(){return {}},setTimeout,clearTimeout,document,Image,ImageData,Path2D,URL,URLSearchParams,localStorage:storage,sessionStorage:storage,Audio:class {play(){return Promise.resolve()}pause(){}},devicePixelRatio:1,assert,dumpPNG(){}}))
 ctx.HTMLCanvasElement=createCanvas(1,1).constructor;ctx.HTMLImageElement=Native;ctx.window=ctx;ctx.screen={}
 const run=(s,file='verify')=>vm.runInContext(s,ctx,{filename:file})
 ctx.dafIntro={fail(e){console.error(e.stack.slice(0,1700));process.exit(1)},loaded(start){start()

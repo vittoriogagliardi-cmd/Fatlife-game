@@ -30,7 +30,7 @@ const spray24 = (()=>{
  const byNumber=new Map(items.map(item=>[item.number,item]))
  // Saves with three columns retain the position of each existing can and the active ink.
  function valid(codes,n){
-  return Array.isArray(codes)&&codes.length===n&&new Set(codes).size===n&&codes.every(k=>byNumber.has(k))
+  return Array.isArray(codes)&&codes.length===n&&(n===8||new Set(codes).size===n)&&codes.every(k=>byNumber.has(k))
  }
  function restore(codes){
   if(valid(codes,8))return codes.slice()
@@ -67,6 +67,8 @@ const spray24 = (()=>{
   const rackX=18,rackY=337,rackW=256,rackH=172
   const mx=i=>rackX+rackW*(165+255*i)/1100
   let last=0
+  const level=i=>kit.levels?.[i]??1
+  const carried=n=>bag.findIndex((code,j)=>code===n&&level(j)>0)
   function corners(x,y,w,h,t){
    g.save();g.strokeStyle=gold;g.lineWidth=1.8
    for(const a of [-1,1])for(const b of [-1,1]){
@@ -116,15 +118,16 @@ const spray24 = (()=>{
    }
    g.drawImage(props.get(key),x,y,w,h)
   }
-  function bench(owned){
+  function bench(){
    prop(kit.current().marker,6,332,276,188,rack)
    fill(290,471,527,61,'#2a100994');fill(288,469,527,60,'#140c0b')
    fill(290,471,523,56,armed?gold:'#b38954');fill(292,473,519,52,'#23332f')
    for(let j=0;j<bag.length;j++){
     const cx=start+step*j,cy=499,id=byNumber.get(bag[j]).id
     oval(cx,cy+1,25,25,'#0c0b09')
-    oval(cx,cy,24,24,j===owned?gold:'#846e4b');oval(cx,cy,22,22,'#0e0a0a')
-    g.drawImage(top,id%6*226,Math.floor(id/6)*226,226,226,cx-21,cy-21,42,42)
+    const selectedSlot=!armed&&j===last&&level(j)>0
+    oval(cx,cy,24,24,selectedSlot?gold:'#846e4b')
+    sprayReserve.meter(g,cx,cy,1.06,level(j),p=>p.drawImage(top,id%6*226,Math.floor(id/6)*226,226,226,-17.35,-17.35,34.7,34.7))
     if(armed)corners(cx,cy,51,51,6)
    }
   }
@@ -149,13 +152,12 @@ const spray24 = (()=>{
    g.save();g.setTransform(canvas.width/960,0,0,canvas.height/540,0,0)
    g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high'
    g.drawImage(back,0,0,960,540)
-   const item=items[selected],owned=bag.indexOf(item.number)
    // Each shelf is a playable layer. Its geometry also drives pointer hit testing.
    for(const shelf of shelves){
     const y=shelf.bottom
     for(let j=0;j<12;j++){
      const i=shelf.index+j,x=left+(j+.5)*pitch
-     const here=i===selected,slot=bag.indexOf(items[i].number)
+     const here=i===selected,slot=carried(items[i].number)
      const w=36.5
      if(here){
       const warm=g.createLinearGradient(x,y-118,x,y)
@@ -174,13 +176,13 @@ const spray24 = (()=>{
     }
     metal(shelf)
    }
-   bench(owned)
+   bench()
    fill(903,13,43,43,'#130d0a');fill(905,15,39,39,'#edd5a0');fill(907,17,35,35,'#9b2516')
    g.lineWidth=3;g.strokeStyle=cream;g.beginPath();g.moveTo(916,26);g.lineTo(933,43);g.moveTo(933,26);g.lineTo(916,43);g.stroke()
    g.restore()
   }
   function show(i){
-   selected=i;armed=!bag.includes(items[i].number);if(!armed)last=bag.indexOf(items[i].number);dirty=true;render()
+   selected=i;armed=true;dirty=true;render()
   }
   function hit(x,y){
    if(x>=897&&y<63)return closeAction
@@ -195,17 +197,19 @@ const spray24 = (()=>{
    if(action===closeAction){gesture=null;exit();return}
    if(action>=33&&action<37){
     kit.selectMarker(action-33)
-    if(armed){armed=false;selected=byNumber.get(bag[last]).id}
+    if(armed){armed=false;selected=level(last)>0?byNumber.get(bag[last]).id:-1}
     dirty=true;render();return
    }
    if(action<0)return
    if(action<24){show(action);return}
    const target=action-24
-   if(armed&&!bag.includes(items[selected].number)){
+   // A shelf selection plus a slot always takes a fresh can, including a duplicate.
+   if(armed){
     bag[target]=items[selected].number
     change(target)
-   }
-   show(byNumber.get(bag[target]).id)
+   }else if(!level(target))return
+   last=target;armed=false;selected=byNumber.get(bag[target]).id
+   dirty=true;render()
   }
   function down(id,x,y){if(!gesture)gesture={id,action:hit(x,y)}}
   function up(id,x,y,cancel){
@@ -220,8 +224,13 @@ const spray24 = (()=>{
    else if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(k))
     show((selected+({ArrowRight:1,ArrowLeft:23,ArrowUp:12,ArrowDown:12})[k])%24)
   }
-  function open(slot){gesture=null;show(byNumber.get(bag[slot]??bag[0]).id)}
+  function open(slot){
+   gesture=null;armed=false
+   last=Number.isInteger(slot)&&level(slot)>0?slot:Math.max(0,bag.findIndex((_,j)=>level(j)>0))
+   selected=level(last)>0?byNumber.get(bag[last]).id:-1
+   dirty=true;render()
+  }
   return {open,render,down,up,key,refresh(){props.clear();dirty=true;render()}}
  }
- return {items,initial,byNumber,restore,restoreHue,shop}
+ return {items,initial,byNumber,valid,restore,restoreHue,shop}
 })()

@@ -17,7 +17,7 @@ required.push(...[
   'writer-00/wardrobe','writer-00/inventory','camerino-06g/portrait',
   'rivet-01/art','military-m65/art','play08'
 ].map(n=>clothingRoot+n+'.js'))
-required.push('modules/ui/spray24/counter.js')
+required.push('modules/ui/spray24/reserve.js','modules/ui/spray24/counter.js')
 const closedBags=['sport','workwear','military'].map(name=>'modules/ui/bags/'+name+'.png')
 for(const path of closedBags)if(!html.includes(path))throw Error('Play 08: borsone assente '+path)
 const wardrobe=[
@@ -29,10 +29,10 @@ const wardrobe=[
 const fitting=readFileSync(new URL(clothingRoot+'play08.js',source),'utf8')
 if (!fitting.includes('fatlife.play08.wardrobe.v1') || /__[A-Z]+__/.test(fitting) ||
     !html.includes('clothing.restore(saved)') || !html.includes('clothing.up(e)') ||
-    html.includes('flCloset') || !html.includes('PLAY 08.13')) throw Error('Play 08.13: verificare integrazione 06G')
+    html.includes('flCloset') || !html.includes('PLAY 08.14')) throw Error('Play 08.14: verificare integrazione 06G')
 for(const [,body] of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(body)
 if (scripts.length !== required.length || !required.every((path, i) => scripts[i] === path)) {
-  throw new Error('Play 08: controllare i sedici script e il loro ordine in play08.html')
+  throw new Error('Play 08: controllare i diciassette script e il loro ordine in play08.html')
 }
 
 // Read the JSON data without executing the browser script.
@@ -60,19 +60,19 @@ const ids = [...residents.matchAll(/\["(S\d{3})",/g)].map(m => m[1].split('?')[0
 const views = [...residents.matchAll(/"id":"N(\d{2})","site":(\d+),/g)]
 if (ids.length !== 100 || ids.some((id, i) => id !== 'S' + String(i + 1).padStart(3, '0')) ||
     views.length !== 10 || views.some(([, id, site], i) => Number(id) !== i + 1 || Number(site) !== i)) {
-  throw new Error('Play 08.13: verificare gli NPC S001–S100 e le viste N01–N10')
+  throw new Error('Play 08.14: verificare gli NPC S001–S100 e le viste N01–N10')
 }
 const introRoot = 'modules/ui/uncle-daf/'
 const intro = readFileSync(new URL(introRoot + 'splash.html', source), 'utf8')
 const introAssets = ['haven.webp','title0.webp','title1.webp','title2.webp','start.png','train.webp','electric-yard.wav']
 if (!html.includes(intro.trim()) || !html.includes('dafIntro.loaded(start85)') ||
     !introAssets.every(file => intro.includes("'"+file+"'"))) {
-  throw new Error('Play 08.13: verificare Skyline 02 e Electric Yard')
+  throw new Error('Play 08.14: verificare Skyline 02 e Electric Yard')
 }
 const squares = ['metro','ice','news','phone','van','piragua','hotdog','fruit','photo','cargo','extras'].map(n=>'play084/'+n+'.webp')
 const lcdCase = 'modules/ui/lcd01/case.png'
 if (!html.includes("shell.src='"+lcdCase+"'") || !html.includes("const syncLCD=mountLCD()")) {
-  throw Error('Play 08.13: controllare scocca e avvio della minimappa')
+  throw Error('Play 08.14: controllare scocca e avvio della minimappa')
 }
 const paths = ['modules/ui/marker/master.png',...['front','top','sal','stand'].map(n=>'modules/ui/spray24/'+n+'.png'),...closedBags, ...wardrobe, lcdCase, ...squares, ...scripts, ...images, ...propImages, castRoot + 'residents.webp', ...introAssets.map(name=>introRoot+'skyline/'+name)]
 for (const path of paths) {
@@ -85,4 +85,4 @@ for (const path of paths) {
   copyFileSync(new URL(path, source), target)
 }
 copyFileSync(source, new URL('index.html', output))
-console.log('Play 08.13 · dist/index.html ·', scripts.length, 'script ·', images.length, 'livelli HD ·', propImages.length, 'immagini Props V3 · 1 atlante NPC · 11 immagini piazzali · minimappa LCD · Skyline 02 + Electric Yard · Camerino 06G · 3 look · 17 risorse guardaroba · 3 borsoni frontali · 24 spray · otto posti · un marker · Big Sal’s 06')
+console.log('Play 08.14 · dist/index.html ·', scripts.length, 'script ·', images.length, 'livelli HD ·', propImages.length, 'immagini Props V3 · 1 atlante NPC · 11 immagini piazzali · minimappa LCD · Skyline 02 + Electric Yard · Camerino 06G · 3 look · 17 risorse guardaroba · 3 borsoni frontali · 24 spray · otto posti · un marker · Big Sal’s 06 · consumo per tappino')
