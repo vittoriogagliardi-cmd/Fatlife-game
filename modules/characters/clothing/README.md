@@ -1,6 +1,6 @@
-# FAT LIFE · Clothing · Play 08.34
+# FAT LIFE · Clothing · Play 08.35
 
-[Play 08.34](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f) · [Camerino 06G](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&clothing=06g) · [Stato dei look](STATUS.md) · Design Bible v2.108
+[Play 08.35](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96) · [Camerino 06G](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&clothing=06g) · [Stato dei look](STATUS.md) · Design Bible v2.109
 
 Dalla radice di `develop` eseguire `node build.mjs` e servire `dist/` tramite HTTP. Dopo PRESS START, aprire la mappa da fermo e scegliere Clothing o toccare la vetrina del settore 06. Il percorso termina nel magazzino. Con `?clothing=06g` si entra direttamente dopo l’avvio e si salva normalmente. Con `?clothing=test` la sessione di prova non scrive i progressi.
 

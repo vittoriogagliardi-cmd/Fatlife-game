@@ -1,6 +1,6 @@
 # FAT LIFE · Interfaccia · Registro del modulo
 
-**[Play 08.34](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f) · [Master Control](../../AGENTS.md) · Design Bible v2.108**
+**[Play 08.35](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96) · [Master Control](../../AGENTS.md) · Design Bible v2.109**
 
 Le indicazioni delle prove precedenti restano nello storico. Per riprendere il lavoro usare l’ultima voce di questo registro.
 
@@ -327,3 +327,13 @@ Registrate le viste e le interazioni degli spot dal 10 al 19. [Indice completo](
 Da [Big Sal’s 06](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&shop=sal) scegliere fra 12 Krylon e 12 Rust-Oleum, poi toccare uno degli otto posti. Ogni esemplare ha una riserva propria. Sono disponibili Pilot, Mini-Wide, Uni-Wide e Mop DIY. Lo spray si consuma finché si tiene premuto. Annulla non ricarica. Fine salva sul dispositivo e riporta in strada. Lo [spot 19](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=van) usa una tela sola per A, B e Tutta.
 
 Sulla pagina pubblica in Chromium touch verificati avvio, mappa, borsone, cambio di tinta, abito e borsa, apertura di Q09, tratto sul furgone e recupero del disegno e della riserva. Da riprovare su iPad audio, precisione dei tocchi, trascinamento e prestazioni sulle tele ampie.
+
+## 02/01/2027 · Play 08.35 · Pulizia al refresh
+
+[Pagina ufficiale](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96) · Sorgenti [8e77d4f](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/8e77d4fdada0c8101db30541ae1c2e015aad3e28) · Pubblicazione [6958b96](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/6958b962027bb132ff396dff17f9af24ea48a2c9) · [Pages](https://github.com/vittoriogagliardi-cmd/Fatlife-game/actions/runs/53214991451) · Design Bible v2.109
+
+Un refresh della pagina di gioco elimina i disegni da tutte le 49 tele nei 19 spot, compresa la serranda 14B. I disegni restano disponibili durante la partita e aprendo un link diretto. La vernice consumata, il borsone, gli strumenti, il look e il saldo restano invariati al refresh.
+
+**Fine** mantiene il pezzo nel quartiere. **Annulla** toglie l’ultimo tratto. Ricaricando la pagina si eliminano definitivamente anche i graffiti salvati prima della 08.35. Nessun comando aggiunto a schermo. La prova isolata del camerino `?clothing=test` resta esclusa.
+
+In Chromium verificate due ricariche effettive, dal furgone e dalla serranda. Controllati anche un posto vuoto, la riserva della bomboletta usata, il marker, il tappino, l’abbigliamento, il modello di borsone e la cassetta selezionata. Resta il riscontro su Safari per iPad.

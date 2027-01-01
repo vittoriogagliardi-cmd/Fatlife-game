@@ -1,8 +1,8 @@
 # Uncle DAF’s Graffiti Simulator · Skyline 02 + Electric Yard
 
-Design Bible v2.108 · [Stato dell’interfaccia](../STATUS.md) · [Master Control](../../../AGENTS.md)
+Design Bible v2.109 · [Stato dell’interfaccia](../STATUS.md) · [Master Control](../../../AGENTS.md)
 
-Approvata da Vittorio il 31 dicembre 2026 e integrata nella [Play 08.34](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f). Il punto di ingresso è `dafIntro` in `play08.html`. Il gioco si prepara durante la sequenza e parte con `dafIntro.loaded(start85)`. Il Walkman è indipendente.
+Approvata da Vittorio il 31 dicembre 2026 e integrata nella [Play 08.35](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96). Il punto di ingresso è `dafIntro` in `play08.html`. Il gioco si prepara durante la sequenza e parte con `dafIntro.loaded(start85)`. Il Walkman è indipendente.
 
 ## Sequenza
 

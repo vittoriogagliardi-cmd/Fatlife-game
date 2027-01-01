@@ -1,5 +1,9 @@
 # Clothing · Registro condiviso
 
+**[Play 08.35](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96) · [Camerino 06G](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&clothing=06g) · Design Bible v2.109**
+
+Il refresh pulisce i graffiti. Il guardaroba e il modello di borsone restano memorizzati. La prova `?clothing=test` resta separata.
+
 ## 01/01/2027 · Play 08.34 pubblicata
 
 Codice [55c7e2b](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/55c7e2b8871676b2ba555c473bb422533a32942d) su `develop` · Pubblicazione [714110f](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/714110f7226999ba9daf4ca19da27a474edb87a7) su `main` · [GitHub Pages](https://github.com/vittoriogagliardi-cmd/Fatlife-game/actions/runs/53210818869) · Design Bible v2.108

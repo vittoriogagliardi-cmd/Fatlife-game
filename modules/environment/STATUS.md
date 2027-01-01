@@ -1,6 +1,6 @@
 # Environment · Registro per Master Control
 
-**[Play 08.34](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f) · [Master Control](../../AGENTS.md) · Design Bible v2.108**
+**[Play 08.35](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96) · [Master Control](../../AGENTS.md) · Design Bible v2.109**
 
 Le indicazioni delle prove precedenti restano nello storico. Per riprendere il lavoro usare l’ultima voce di questo registro.
 
@@ -270,3 +270,13 @@ Codice [55c7e2b](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/55
 Ripristinate in questo registro le schede degli spot dal 10 al 19 incluse nella Play 08.33. La [lista dei 19 spot](../../AGENTS.md#spot-giocabili) permette di aprire ogni luogo direttamente. Il muro di Big Sal’s è lo spot 01. La serranda originale conserva i disegni nello spot 14B. Il cartellone di Ramos resta nel 05, la fiancata del furgone è il 19. A [Q09](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&zona=Q09) la fototessera si trova nel piazzale della Public School.
 
 Il gioco usa 26 livelli HD e 49 fondali per il disegno. Le immagini vengono controllate al caricamento senza forzare la decodifica simultanea. I test dei 19 spot e `node --expose-gc modules/characters/clothing/check.cjs --routes` hanno coperto 65 accessi, 1.300 percorsi e 9.886 segmenti senza errori. Su iPad verificare le pareti lunghe, le maschere sul cartellone e la fiancata del camioncino. Restano aperte le valutazioni artistiche già annotate.
+
+## 02/01/2027 · Play 08.35 · Pulizia al refresh
+
+[Pagina ufficiale](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96) · Sorgenti [8e77d4f](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/8e77d4fdada0c8101db30541ae1c2e015aad3e28) · Pubblicazione [6958b96](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/6958b962027bb132ff396dff17f9af24ea48a2c9) · [Pages](https://github.com/vittoriogagliardi-cmd/Fatlife-game/actions/runs/53214991451) · Design Bible v2.109
+
+Un refresh della pagina di gioco elimina i disegni da tutte le 49 tele nei 19 spot, compresa la serranda 14B. I disegni restano disponibili durante la partita e aprendo un link diretto. La vernice consumata, il borsone, gli strumenti, il look e il saldo restano invariati al refresh.
+
+All’avvio `createPaintSpot` registra le 48 chiavi PNG interessate e salta il ripristino in caso di refresh. Quando gli asset sono pronti, `clearSpotInk85` cancella soltanto quelle chiavi e svuota `marks` nel salvataggio della partita. La cartella degli asset e i fondali originali restano invariati.
+
+Verificati i 19 spot, i 65 accessi e 1.300 percorsi. In Chromium, il test `modules/environment/check-reload.cjs` ha verificato la pulizia delle 49 tele, la riapertura dello stesso spot e la possibilità di ricominciare a dipingere. Su iPad verificare la ricarica dal [furgone](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=van) e dalla [serranda](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=loading&zona=b).

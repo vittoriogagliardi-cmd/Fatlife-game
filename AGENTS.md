@@ -2,27 +2,27 @@
 
 Repository vittoriogagliardi-cmd/Fatlife-game. La base di sviluppo condivisa è develop. main è riservato alle release autorizzate da Vittorio. Non pubblicare né modificare main durante lo sviluppo dei moduli.
 
-All’inizio di ogni sessione, anche nelle chat già aperte, leggere l’ultima revisione della Design Bible nella cartella `Fat Life game` della Library. Al 1 gennaio 2027 il riferimento è `FAT-LIFE_Design-Bible_v2.108.md`. Le copie precedenti restano in archivio. Recuperare la testa attuale di `develop`, questo file e l’ultima voce dei registri interessati. Le chat si scambiano il lavoro salvato su GitHub e le decisioni nella Bible. I messaggi e le anteprime locali restano nelle singole conversazioni.
+All’inizio di ogni sessione, anche nelle chat già aperte, leggere l’ultima revisione della Design Bible nella cartella `Fat Life game` della Library. Al 2 gennaio 2027 il riferimento è `FAT-LIFE_Design-Bible_v2.109.md`. Le copie precedenti restano in archivio. Recuperare la testa attuale di `develop`, questo file e l’ultima voce dei registri interessati. Le chat si scambiano il lavoro salvato su GitHub e le decisioni nella Bible. I messaggi e le anteprime locali restano nelle singole conversazioni.
 
-## Master Control · 1 gennaio 2027
+## Master Control · 2 gennaio 2027
 
-**[Gioca a Play 08.34](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f) · [Big Sal’s 06](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&shop=sal) · [Camerino 06G](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&clothing=06g) · [Fototessera Q09](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&zona=Q09) · [Furgone Q05](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=van)**
+**[Gioca a Play 08.35](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96) · [Big Sal’s 06](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&shop=sal) · [Camerino 06G](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&clothing=06g) · [Fototessera Q09](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&zona=Q09) · [Furgone Q05](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=van)**
 
 | Uso | Riferimento | Stato |
 | --- | --- | --- |
-| Sviluppo comune | [play08.html](play08.html) su `develop` · [55c7e2b](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/55c7e2b8871676b2ba555c473bb422533a32942d) | Commit di integrazione. Riprendere dall’ultima testa del ramo, inclusi i registri successivi. |
-| Pagina ufficiale | [714110f](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/714110f7226999ba9daf4ca19da27a474edb87a7) su `main` · [Pages](https://github.com/vittoriogagliardi-cmd/Fatlife-game/actions/runs/53210818869) | Pubblicata e provata in Chromium con input touch. Tutti i 162 file online coincidono con la build locale. Conservare `play08.html`, i salvataggi e i collegamenti alle prove separate. |
+| Sviluppo comune | [play08.html](play08.html) su `develop` · [8e77d4f](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/8e77d4fdada0c8101db30541ae1c2e015aad3e28) | Commit di integrazione. Riprendere dall’ultima testa del ramo, inclusi i registri successivi. |
+| Pagina ufficiale | [6958b96](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/6958b962027bb132ff396dff17f9af24ea48a2c9) su `main` · [Pages](https://github.com/vittoriogagliardi-cmd/Fatlife-game/actions/runs/53214991451) | Pubblicata e provata in Chromium con input touch. Tutti i 162 file online coincidono con la build locale. Conservare `play08.html`, i salvataggi e i collegamenti alle prove separate. |
 | Camerino e look | [Guida e verifiche](modules/characters/clothing/README.md) · [registro](modules/characters/clothing/STATUS.md) | 06G integrato. Writer 00, Rivet 01 e Military M-65. Tre modelli di borsone, 192 combinazioni gratuite per look. |
-| Borsone e negozio | [Big Sal’s Hardware 06](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&shop=sal) · [Interfaccia](modules/ui/STATUS.md) | Otto spray, 24 tinte, quattro marker alternativi e cinque tappini con consumo differenziato. |
-| Graffiti | [Indice dei 19 spot](#spot-giocabili) · [Environment](modules/environment/STATUS.md) | 49 tele distinte, 65 accessi. Fine salva e riporta il pezzo nel quartiere. |
-| Piazzali | [Q05](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&zona=Q05) · [Q09](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&zona=Q09) · [Props](modules/props/STATUS.md) | Fiancata del furgone a Ramos Auto. Fototessera e coppia nel piazzale della Public School, posizione da valutare. |
-| Revisione su iPad | Design Bible v2.108, §§ 2.6, 5, 6 e 7.1 | Restano da verificare in Safari su iPad le parti indicate nei registri. La pubblicazione conserva le approvazioni artistiche già espresse. |
+| Borsone e negozio | [Big Sal’s Hardware 06](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&shop=sal) · [Interfaccia](modules/ui/STATUS.md) | Otto spray, 24 tinte, quattro marker alternativi e cinque tappini con consumo differenziato. |
+| Graffiti | [Indice dei 19 spot](#spot-giocabili) · [Environment](modules/environment/STATUS.md) | 49 tele distinte, 65 accessi. Fine riporta il pezzo in strada. Il refresh pulisce tutte le tele. |
+| Piazzali | [Q05](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&zona=Q05) · [Q09](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&zona=Q09) · [Props](modules/props/STATUS.md) | Fiancata del furgone a Ramos Auto. Fototessera e coppia nel piazzale della Public School, posizione da valutare. |
+| Revisione su iPad | Design Bible v2.109, §§ 2.6, 5, 6 e 7.1 | Restano da verificare in Safari su iPad le parti indicate nei registri. La pubblicazione conserva le approvazioni artistiche già espresse. |
 
 La prova autonoma `play-camerino-06g.html` è conservata. Per rivedere il catalogo della 08.6 usare il [sorgente storico](https://github.com/vittoriogagliardi-cmd/Fatlife-game/tree/64999e709a62a213fd5258f30a8476dd8310f2b0). Il parametro `build` rinnova la cache della pagina pubblica e segue l’ultima pubblicazione.
 
 La [Play 05D](play05d.html) e le immagini in [play05b/](play05b/) rimangono in archivio per confronto. Le prove 06 e 07 sono storiche. Le cartelle `play06/` e `play07/` contengono risorse ancora necessarie alla 08. La Bible v2.6 in `modules/environment/` è una copia storica.
 
-## Regole comuni a tutte le chat · Design Bible v2.108
+## Regole comuni a tutte le chat · Design Bible v2.109
 
 - **Camera e interfaccia (§ 2.1).** Unica vista di gioco con **zoom fisso a 2×** dall’avvio, anche dopo una pausa o un cambio di settore. Escludere 3× e selettore di zoom dai nuovi lavori. Conservare lo scorrimento della camera e la scala indipendente dell’interfaccia.
 - **Personaggi e props (§ 4).** Il writer è alto 48 px logici. Con viewport 960 × 540 e uscita 1920 × 1080, a 2× il writer è alto 192 px e la cella misura 256 × 128 px. Usare il writer come riferimento per NPC, arredi ed edifici. Applicare il fattore 48/54 una sola volta ai personaggi della vecchia scala, ombre comprese. Conservare gli appoggi ai piedi, le differenze di statura e le collisioni.
@@ -39,7 +39,7 @@ Marciapiede frontale di due moduli. A Big Sal conservare la facciata a Y = 0 e p
 
 Usare `project` e `screen` per proiezione e camera. Conservare impronte, soglie, pivot e appoggi in coordinate mondo. La griglia 44 × 44 appartiene al pilota storico. Verificare su quale versione di `sites`, `stops` e `solids` si basano le coordinate di ogni prova. Ricontrollare le posizioni ereditate dalla 05D sulla D2 Organic della 08 prima di collocare oggetti e persone.
 
-### Stato dei moduli al 1 gennaio 2027
+### Stato dei moduli al 2 gennaio 2027
 
 - **[Environment](modules/environment/STATUS.md)** · 26 livelli HD e dodici soste nei piazzali. Big Sal’s V4, Rivera e Luis V3 guidano il dettaglio a 2×. Controllare le quattro panchine. Valutare gli esterni di Willow e Handball separatamente dal padiglione approvato. Clothing V2 con Tony’s è provvisorio, Sound City V1.1 in prova.
 - **[NPC](modules/characters/STATUS.md)** · 50 nel cast, di cui 11 su percorso e 39 in zona, 100 statici S001–S100 e 12 figure dei piazzali. Otto passanti usano ancora la grafica semplificata. Verificare appoggi, gruppi e sguardi a N03, N05 e N08. Tenere libere le soglie.
@@ -51,32 +51,34 @@ Usare `project` e `screen` per proiezione e camera. Conservare impronte, soglie,
 
 ### Spot giocabili
 
-I link aprono il primo piano dopo PRESS START. Il borsone resta disponibile per cambiare strumento. **Annulla** toglie il tratto e lascia invariata la vernice residua. **Fine** salva sul dispositivo. Quando è disponibile **Tutta**, le viste di dettaglio condividono la stessa tela.
+I link aprono il primo piano dopo PRESS START. Il borsone resta disponibile per cambiare strumento. **Annulla** toglie il tratto e lascia invariata la vernice residua. **Fine** salva sul dispositivo fino al prossimo refresh. Quando è disponibile **Tutta**, le viste di dettaglio condividono la stessa tela.
 
 | N. | Apri dopo PRESS START | Tele | Dove dipingere |
 | ---: | --- | ---: | --- |
-| 01 | [Big Sal’s Hardware](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=sal) | 1 | Mattoni a destra della vetrina degli utensili |
-| 02 | [Rivera Grocery](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=rivera) | 1 | Serranda e mattoni su una tela continua |
-| 03 | [Nino’s Pizza](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=nino) | 1 | Fianco in mattoni con tre viste di dettaglio |
-| 04 | [Freight Yard](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=freight) | 6 | Quattro serrande e due pareti lungo i binari |
-| 05 | [Ramos Auto](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=ramos) | 3 | Serranda BRAKES, vicolo e cartellone sul tetto |
-| 06 | [Public School](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=school&zona=b) | 4 | Ala bassa, cortile, portale e fianco est |
-| 07 | [Clothing · Tony’s Shoe Repair](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=clothing) | 1 | Mattoni e serranda nel vicolo |
-| 08 | [Rosa’s Coin Laundry](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=rosa&zona=d) | 4 | Due superfici sul fronte e due nel vicolo |
-| 09 | [Handball & Hoops](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=handball) | 1 | MOTT, HAVEN e stella sullo stesso muro |
-| 10 | [Cypress Court](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=cypress&zona=c) | 6 | Tre pareti all’ingresso e tre nell’ala di fondo |
-| 11 | [Mott Haven Bakery](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=bakery&zona=b) | 4 | Serranda sul fronte e tre superfici nel vicolo |
-| 12 | [Keys](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=keys&zona=b) | 2 | Serranda semiaperta e mattoni sul fianco |
-| 13 | [Bronx Plumbing Supply](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=plumbing&zona=b) | 2 | WILL CALL e mattoni dietro i telefoni |
-| 14 | [Big Sal’s Loading Yard](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=loading&zona=b) | 3 | Due muri e la serranda verde del cortile |
-| 15 | [Rosa’s Boiler Room](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=boiler&zona=a) | 2 | Fronte imbiancato e fascia sotto la griglia |
-| 16 | [Willow Playground](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=willow&zona=a) | 3 | Targa e due fasce sotto le vetrate del padiglione |
-| 17 | [Leon’s Barber Shop](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=leon&zona=a) | 2 | Piastrelle blu sotto CUTS e SHAVES |
-| 18 | [Sound City Records](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=sound&zona=a) | 2 | Legno sotto le copertine e i vinili |
-| 19 | [Furgone di Ramos Auto · Q05](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=van) | 1 | Portiera e vano di carico sulla stessa fiancata |
+| 01 | [Big Sal’s Hardware](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=sal) | 1 | Mattoni a destra della vetrina degli utensili |
+| 02 | [Rivera Grocery](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=rivera) | 1 | Serranda e mattoni su una tela continua |
+| 03 | [Nino’s Pizza](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=nino) | 1 | Fianco in mattoni con tre viste di dettaglio |
+| 04 | [Freight Yard](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=freight) | 6 | Quattro serrande e due pareti lungo i binari |
+| 05 | [Ramos Auto](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=ramos) | 3 | Serranda BRAKES, vicolo e cartellone sul tetto |
+| 06 | [Public School](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=school&zona=b) | 4 | Ala bassa, cortile, portale e fianco est |
+| 07 | [Clothing · Tony’s Shoe Repair](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=clothing) | 1 | Mattoni e serranda nel vicolo |
+| 08 | [Rosa’s Coin Laundry](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=rosa&zona=d) | 4 | Due superfici sul fronte e due nel vicolo |
+| 09 | [Handball & Hoops](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=handball) | 1 | MOTT, HAVEN e stella sullo stesso muro |
+| 10 | [Cypress Court](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=cypress&zona=c) | 6 | Tre pareti all’ingresso e tre nell’ala di fondo |
+| 11 | [Mott Haven Bakery](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=bakery&zona=b) | 4 | Serranda sul fronte e tre superfici nel vicolo |
+| 12 | [Keys](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=keys&zona=b) | 2 | Serranda semiaperta e mattoni sul fianco |
+| 13 | [Bronx Plumbing Supply](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=plumbing&zona=b) | 2 | WILL CALL e mattoni dietro i telefoni |
+| 14 | [Big Sal’s Loading Yard](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=loading&zona=b) | 3 | Due muri e la serranda verde del cortile |
+| 15 | [Rosa’s Boiler Room](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=boiler&zona=a) | 2 | Fronte imbiancato e fascia sotto la griglia |
+| 16 | [Willow Playground](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=willow&zona=a) | 3 | Targa e due fasce sotto le vetrate del padiglione |
+| 17 | [Leon’s Barber Shop](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=leon&zona=a) | 2 | Piastrelle blu sotto CUTS e SHAVES |
+| 18 | [Sound City Records](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=sound&zona=a) | 2 | Legno sotto le copertine e i vinili |
+| 19 | [Furgone di Ramos Auto · Q05](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=6958b96&spot=van) | 1 | Portiera e vano di carico sulla stessa fiancata |
 | | **Totale** | **49** | **65 punti di accesso nei dieci settori** |
 
-Per riprendere la partita usare lo stesso sito e lo stesso browser. Conservare `fatlife.test.play08`, i disegni per superficie e `fatlife.play08.wardrobe.v1`. I salvataggi di una prova locale restano separati. I vecchi sei codici validi passano a otto. Senza codici compatibili si usa la dotazione iniziale.
+**Ricarica pagina** · Un refresh della pagina di gioco elimina i disegni da tutte le 49 tele nei 19 spot, compresa la serranda 14B. I disegni restano disponibili durante la partita e aprendo un link diretto. La vernice consumata, il borsone, gli strumenti, il look e il saldo restano invariati al refresh.
+
+Il gioco elimina solo le 48 chiavi PNG attive e la raccolta `marks` di `fatlife.test.play08` per la serranda. Conservare gli altri campi della partita e `fatlife.play08.wardrobe.v1`. La prova `?clothing=test` resta isolata. I salvataggi di una prova locale restano separati. I vecchi sei codici validi passano a otto. Senza codici compatibili si usa la dotazione iniziale.
 
 ### Responsabilità dei moduli
 
@@ -105,13 +107,13 @@ Master Control raccoglie i resoconti per Vittorio. Proseguire con le attività i
 
 ## Build comune
 
-**Verifiche comuni (§ 6).** Controllare a 2× l’avvio, la ripresa, i dieci settori in entrambi i sensi e il passaggio sotto le tende. Verificare che ora e zoom restino fissi. Confrontare ingresso e ritorno con MAPPA → VICOLI E CORTILI della Play 08. A [Rosa’s](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?tour=rosa&build=714110f) controllare porta e muro, a Sound Avenue i due volumi, a Cypress Court il fronte integro, a Freight Yard la maschera residua. In MAPPA → VISTE → NPC verificare VAI SUBITO e A PIEDI, compresi i tavoli di Cypress e Willow. A Big Sal’s controllare basamento e cortile, ripristino della facciata, tenda, ingresso e riproiezione sulla serranda.
+**Verifiche comuni (§ 6).** Controllare a 2× l’avvio, la ripresa, i dieci settori in entrambi i sensi e il passaggio sotto le tende. Verificare che ora e zoom restino fissi. Confrontare ingresso e ritorno con MAPPA → VICOLI E CORTILI della Play 08. A [Rosa’s](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?tour=rosa&build=6958b96) controllare porta e muro, a Sound Avenue i due volumi, a Cypress Court il fronte integro, a Freight Yard la maschera residua. In MAPPA → VISTE → NPC verificare VAI SUBITO e A PIEDI, compresi i tavoli di Cypress e Willow. A Big Sal’s controllare basamento e cortile, ripristino della facciata, tenda, ingresso e riproiezione sulla serranda.
 
-### Verifica della Play 08.34
+### Verifica della Play 08.35
 
 Dalla radice di `develop` con Node 18 o superiore, `node build.mjs` prepara `dist/index.html` e 161 dipendenze, inclusi 36 script. Non occorre concatenare gli assemblatori delle prove. Conservare i percorsi di `loadFacade` per i 26 livelli HD in `play06/` (9), `play07/` (8) e `play08/` (9). Servire la cartella con `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist` e aprire [la build locale](http://127.0.0.1:8000/). Le [prove del guardaroba](modules/characters/clothing/README.md) richiedono anche `@napi-rs/canvas`.
 
-La 08.34 controlla il caricamento delle immagini e le loro dimensioni prima di avviare il gioco. Lascia al browser la decodifica dei fondali al momento del disegno. Questo evita il blocco all’avvio osservato in Chromium con la 08.33.
+Dalla 08.34 il gioco controlla il caricamento delle immagini e le loro dimensioni prima di avviare il gioco. Lascia al browser la decodifica dei fondali al momento del disegno. Questo evita il blocco all’avvio osservato in Chromium con la 08.33.
 
 Con `@napi-rs/canvas` e `pngjs` disponibili, dopo la build eseguire dalla radice
 
@@ -124,7 +126,7 @@ for testfile in modules/environment/*-spot*/check.cjs; do node "$testfile" || ex
 ```
 
 - **Simulazione Canvas.** Verificati 576 abbinamenti HD e 18.432 fotogrammi in strada, 192 combinazioni di tinta e posto, cinque tappini, i 19 spot e tutti i 65 accessi all’editor. Dai dieci settori sono riusciti 1.300 percorsi su 9.886 segmenti. Controllati anche otto itinerari di andata e ritorno e 11 percorsi mobili.
-- **Sito pubblico.** In Chromium con input touch a 1180 × 820 verificati PRESS START, borsone, mappa, rifornimento, 06G, scelta del look e della borsa, Q09 e furgone Q05. Verificati salvataggio e ripristino del tratto e della vernice residua.
+- **Sito pubblico.** In Chromium con input touch sono stati verificati il passaggio da un link all’altro, due refresh reali, la pulizia delle 49 tele sia dal furgone sia dalla serranda, la possibilità di ridipingere e la conservazione di scorte e look. Per ripetere il controllo con Playwright e Chromium sul server locale eseguire `node modules/environment/check-reload.cjs http://127.0.0.1:8000/`. Il test usa un profilo temporaneo.
 - **Da verificare su iPad fisico.** Primo avvio, audio, comandi tattili, leggibilità dei passaggi, presa sul borsone, Q09 e fluidità delle tele più ampie in Safari.
 
 ### Archivio ISO
