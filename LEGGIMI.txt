@@ -1,0 +1,164 @@
+FAT LIFE   /   PLAY 08.24   /   MOTT HAVEN   /   1 GENNAIO 2027
+
+Estrai tutta la cartella e apri play08.html in orizzontale. Alcuni browser
+limitano le risorse locali. In tal caso, dalla cartella estratta esegui
+
+    python3 -m http.server 8080 --bind 127.0.0.1
+
+Partita     http://127.0.0.1:8080/play08.html
+Big Sal     http://127.0.0.1:8080/play08.html?shop=sal
+Spot 01     http://127.0.0.1:8080/play08.html?spot=sal
+Spot 02     http://127.0.0.1:8080/play08.html?spot=rivera
+Spot 03     http://127.0.0.1:8080/play08.html?spot=nino
+Spot 04     http://127.0.0.1:8080/play08.html?spot=freight
+Spot 05     http://127.0.0.1:8080/play08.html?spot=ramos
+Spot 06     http://127.0.0.1:8080/play08.html?spot=school&zona=b
+Spot 07     http://127.0.0.1:8080/play08.html?spot=clothing
+Spot 08     http://127.0.0.1:8080/play08.html?spot=rosa&zona=d
+Spot 09     http://127.0.0.1:8080/play08.html?spot=handball
+Spot 10     http://127.0.0.1:8080/play08.html?spot=cypress&zona=c
+
+SPOT 10   /   CYPRESS COURT
+Sulla strada tocca a sinistra (A) o a destra (B) del portone, oppure
+sul fianco verso la corte (C). Nell'ala di fondo trovi le pareti D ed E
+ai lati dell'ingresso e la F sul fianco est, dietro le cabine.
+Tocca il muro o premi Invio quando sei vicino. Dipingi e premi Fine.
+Ogni parete conserva il suo disegno nello stesso browser e indirizzo.
+Per aprirne una dopo PRESS START cambia la lettera di zona da a a f.
+
+SPOT 09   /   HANDBALL & HOOPS
+Tocca MOTT (A), HAVEN (B) oppure la stella e 1985 (C).
+Il writer raggiunge la parte del muro che hai selezionato. Con Tutta
+puoi tracciare un unico pezzo da un capo all’altro. Torna su A, B o C
+per rifinire i dettagli. Con Fine rivedi il disegno sul muro del campo.
+Per riprenderlo usa lo stesso browser e lo stesso indirizzo.
+Per aprire un dettaglio dopo PRESS START aggiungi &zona=a, &zona=b o &zona=c.
+
+SPOT 08   /   ROSA’S COIN LAUNDRY
+Sul fronte tocca la serranda a sinistra (A) o il muro a destra (B).
+Nel vicolo tra la lavanderia e Clothing il primo pluviale separa la
+parete corta (C) da quella lunga (D). Su D usa Tutta per dipingere
+da un capo all’altro, 1, 2 e 3 per i dettagli e Alto e Basso per i bordi.
+Con Fine rivedi il graffito in strada. Le quattro tele e il pezzo di
+Clothing restano separati nello stesso browser e allo stesso indirizzo.
+Per aprire una parete dopo PRESS START usa zona=a, b, c o d.
+Per il dettaglio centrale della parete lunga apri
+http://127.0.0.1:8080/play08.html?spot=rosa&zona=d&parte=2
+
+SPOT 07   /   CLOTHING · TONY’S SHOE REPAIR
+Dal vicolo a destra di Clothing tocca i mattoni accanto alla vetrina
+di Tony’s (A) o la serranda chiusa (B). Scegli Tutta per disegnare su
+entrambe le superfici con un solo gesto. La guida e il lucchetto restano
+puliti. Usa Alto e Basso nei dettagli. Fine salva il pezzo e lo mostra
+in strada. Riaprilo nello stesso browser e allo stesso indirizzo.
+Per aprire un dettaglio dopo PRESS START aggiungi &zona=a oppure &zona=b.
+Per entrare nel camerino tocca il negozio sul fronte di Clothing.
+
+SPOT 06   /   PUBLIC SCHOOL
+Tocca il muro per avvicinarti e dipingere. A è il fronte dell’ala bassa,
+B il muro lungo nel cortile, C la parete a destra del portale, D il fianco
+est accanto all’albero. Su B, Tutta ti permette di disegnare da un capo
+all’altro. Usa 1, 2 e 3 per i dettagli e Alto o Basso per i bordi.
+Con Fine rivedi il graffito in strada. I quattro disegni si conservano
+separatamente nello stesso browser e sullo stesso indirizzo.
+Per aprire una parete dopo PRESS START usa zona=a, b, c o d.
+Per il secondo dettaglio del cortile apri
+http://127.0.0.1:8080/play08.html?spot=school&zona=b&parte=2
+
+SPOT 05   /   RAMOS AUTO
+Nel piazzale tocca BRAKES per dipingere sulla serranda A. Nel vicolo
+a destra tocca il muro B. Con 1, 2 e 3 apri i dettagli della stessa tela.
+Alto e Basso raggiungono i margini. Tutta mostra il pezzo completo.
+Tocca la porta dell’ufficio, la scala o il cartellone C per salire.
+Il writer esce dalla botola e raggiunge la passerella. Fine salva e
+mostra il disegno prima del ritorno automatico. Esc interrompe la salita.
+Per avviare subito il primo piano premi PRESS START con uno di questi URL
+http://127.0.0.1:8080/play08.html?spot=ramos&zona=a
+http://127.0.0.1:8080/play08.html?spot=ramos&zona=b&parte=2
+http://127.0.0.1:8080/play08.html?spot=ramos&zona=c
+
+SPOT 04   /   FREIGHT YARD
+Tocca una serranda chiusa o un fianco in mattoni. Il writer si avvicina
+e apre il primo piano. Per la banchina segui il passaggio a est.
+A = 01, B = 03, C = fianco del capannone merci.
+D = 04, E = 06, F = fianco del deposito lungo i binari.
+Su C e F usa 1, 2 e 3 per i dettagli e Alto o Basso per i margini.
+Tutta mostra la parete intera. Fine salva e riporta il pezzo in strada.
+I sei disegni vengono salvati separatamente nello stesso browser.
+Per avviare un primo piano aggiungi &zona=a fino a &zona=f. Esempio
+http://127.0.0.1:8080/play08.html?spot=freight&zona=c&parte=2
+
+SPOT 03   /   NINO’S PIZZA
+Tocca il fianco in mattoni nel punto in cui vuoi dipingere. A, B e C
+aprono tre viste sovrapposte della stessa parete. Usa Tutta per
+tracciare un segno continuo e torna nelle singole zone per i dettagli.
+Fine salva il pezzo e lo mostra in strada. Tocca di nuovo per riprenderlo.
+Per avviare subito una singola zona aggiungi &parte=a, &parte=b o &parte=c.
+
+SPOT 02   /   RIVERA GROCERY
+Raggiungi Rivera Grocery e tocca la serranda chiusa a sinistra della
+bottega o i mattoni tra la serranda e la vetrina. In primo piano traccia
+un solo segno su metallo, guida e mattoni. Fine lo salva e lo mostra in
+strada. Tocca lo spot per continuare. I lavori di Big Sal restano separati.
+Per avviare subito il primo piano usa il collegamento Spot 02.
+
+SPOT 01   /   BIG SAL’S
+Dopo PRESS START tocca i mattoni a destra della vetrina con la cassetta
+rossa. Il writer si avvicina al muro. Disegna con lo spray o il marker
+e apri il borsone per cambiare tinta o tappino. Trascinalo per spostarlo.
+Annulla rimuove l’ultimo tratto. Fine salva e torna in strada. Tocca di
+nuovo i mattoni per continuare. Il salvataggio è locale a questo browser
+e indirizzo. La serranda del cortile rimane indipendente.
+Per avviare subito il close-up usa il collegamento Spot 01 qui sopra.
+
+
+Dopo PRESS START, nella partita normale tocca la porta di Big Sal’s.
+Tocca una tinta sulla rastrelliera e poi uno degli otto posti
+sul banco. La sostituzione è gratuita in questa prova.
+Tocca la X per tornare in strada.
+Il borsone conserva le scelte. Tocca lo strumento attivo per riporlo.
+
+La build include i file di gioco e le dipendenze grafiche, insieme al
+codice sorgente necessario a rigenerare dist con node build.mjs.
+Il test node modules/characters/clothing/check.cjs richiede @napi-rs/canvas.
+Base eb9f5f4. Big Sal’s 06 e Consumo 01 approvati.
+Il comando node modules/ui/spray24/check-wall.cjs verifica i doppioni e le 192
+combinazioni di tinte e posti con la stessa dipendenza e con pngjs.
+
+PROVA DEI MARKER
+Apri marker.html, tocca uno dei quattro nomi e scegli Gioca con questo marker.
+Con il server locale apri http://127.0.0.1:8080/marker.html
+Il selettore del borsone mostra in anteprima i tre interni. Il borsone
+indossato in partita si sceglie sempre da Clothing.
+Se apri direttamente play08.html, trovi il marker salvato o il Pilot nero
+alla prima prova. Per cambiare marker in partita tocca il modello sulla rete da Big Sal’s.
+
+Un solo marker alla volta. Tocca l’elastico centrale per estrarre o riporre
+il marker. Il Blackbook non compare nel borsone. L’editor resta nel codice.
+I colori e le larghezze dei tratti sono provvisori.
+
+BORSONE DA OTTO
+Nella prova marker.html tocca i tappi per estrarre e riporre le bombolette.
+Nella partita il contenuto è uguale per Sport, Workwear e Military.
+Fila superiore    Bianco, nero, giallo, Glowing Blue 3107
+Fila inferiore    Rosso, rosa, azzurro, Hunter Green 7738
+I salvataggi da sei posti mantengono le tinte nei posti precedenti. Se una
+delle tinte aggiuntive è già presente, la nuova colonna usa colori liberi.
+
+BIG SAL’S 06
+Tocca un marker sulla rete a sinistra per sostituire quello nel borsone.
+I due ripiani in rete metallica ospitano 12 Krylon e 12 Rust-Oleum.
+Gli otto cerchi indicano i colori che hai nel borsone.
+Per scegliere un ugello, esci dal negozio e apri la tasca del borsone.
+
+CONSUMO 01
+Sulla serranda tieni premuto per spruzzare. Il tempo scorre anche quando
+il dito è fermo. Rilascia per interrompere. Annulla rimuove il tratto
+senza restituire la vernice. Il selettore dei tappini è nella tasca anteriore.
+Skinny 90 s, Original 60 s, Soft New York 50 s, Fat Pink 40 s, Astro Fat 30 s.
+
+L’anello di ogni bomboletta è avorio, arancione sotto il 25%, rosso
+sotto il 10%. A zero lo spray sparisce e il borsone si apre.
+Da Big Sal’s puoi riempire il posto vuoto o sostituire una bomboletta,
+anche con un colore già presente. Ogni esemplare ha una riserva autonoma.
+Per verificare le durate esegui node modules/ui/spray24/check-reserve.cjs
