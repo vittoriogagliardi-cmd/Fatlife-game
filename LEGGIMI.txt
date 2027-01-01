@@ -1,4 +1,4 @@
-FAT LIFE   /   PLAY 08.26   /   MOTT HAVEN   /   1 GENNAIO 2027
+FAT LIFE   /   PLAY 08.27   /   MOTT HAVEN   /   1 GENNAIO 2027
 
 Estrai tutta la cartella e apri play08.html in orizzontale. Alcuni browser
 limitano le risorse locali. In tal caso, dalla cartella estratta esegui
@@ -19,6 +19,14 @@ Spot 09     http://127.0.0.1:8080/play08.html?spot=handball
 Spot 10     http://127.0.0.1:8080/play08.html?spot=cypress&zona=c
 Spot 11     http://127.0.0.1:8080/play08.html?spot=bakery&zona=b
 Spot 12     http://127.0.0.1:8080/play08.html?spot=keys&zona=b
+Spot 13     http://127.0.0.1:8080/play08.html?spot=plumbing&zona=b
+
+SPOT 13   /   BRONX PLUMBING SUPPLY
+Tocca il muro lungo sotto WILL CALL (A) o il tratto di mattoni sotto la
+griglia dietro le cabine (B). Puoi anche premere Invio vicino al muro.
+Premi Fine per rivedere il pezzo in strada. Le cabine restano in primo
+piano e i due disegni si conservano separatamente nello stesso browser.
+Dopo PRESS START il collegamento apre B. Usa zona=a per la parete lunga.
 
 SPOT 12   /   KEYS
 Tocca le doghe della serranda semiaperta (A) o i mattoni sul fianco (B).
