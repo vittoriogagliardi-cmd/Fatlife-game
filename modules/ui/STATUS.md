@@ -217,3 +217,9 @@ Simulati tocco sulle due superfici, spray, marker, cambio tappino, consumo, Annu
 Design Bible v2.91. Tocco sul fianco, avvicinamento e primo piano nella zona corrispondente. A, B, C e Tutta condividono disegno, Annulla e Fine. Il PNG trasparente viene salvato in fatlife.test.play08.nino.side.03, separato da Rivera e Big Sal. Nessuna importazione di immagini.
 
 Accesso diretto con play08.html?spot=nino oppure con &parte=a, &parte=b, &parte=c in coda. Verificati in simulazione cambio di zona, tratto continuo, consumo, salvataggio e ripresa. Safari su iPad da provare. Pagina pubblica invariata.
+
+## 01/01/2027 · Spot 04 Freight Yard · Approvato · Play 08.18
+
+Design Bible v2.92. Il tocco conduce alla superficie. Quattro serrande e due pareti conservano sei PNG indipendenti nelle chiavi fatlife.test.play08.freight.04.a fino a .f. Su C e F le viste 1, 2, 3 e Tutta condividono la stessa tela della parete. Alto e Basso in dettaglio permettono di raggiungere tutti i margini. Strumenti, consumo, Annulla e Fine restano quelli della partita.
+
+Accesso diretto con play08.html?spot=freight&zona=f. Valori da a a f. Su c e f aggiungere &parte=1, &parte=2 o &parte=3 per il dettaglio. Verificati in simulazione l’accesso diretto, il percorso dal primo spot, le sei riaperture e i tre spot precedenti. Da provare su Safari per iPad. Nessuna pubblicazione.

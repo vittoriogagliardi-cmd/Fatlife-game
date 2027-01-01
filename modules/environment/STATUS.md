@@ -160,3 +160,9 @@ Dopo node build.mjs eseguire node modules/environment/rivera-spot02/check.cjs e 
 Base 87cb86e, Design Bible v2.91. Integra anche lo spot 02 di Rivera della 08.16. Sul fianco di Nino’s (v6-2) tre punti di arrivo conducono a una sola superficie di 2400 × 440 px. La trasformazione ha pendenza −1/2. Le maschere escludono griglie, protezioni e pluviale. Il disegno segue l’edificio e conserva il rilievo dei mattoni. Nessun cambiamento alle collisioni.
 
 Dopo node build.mjs eseguire node modules/environment/nino-spot03/check.cjs e i controlli di Big Sal e Rivera. Simulati percorso dal negozio, ingresso nelle tre zone, riproiezione, ritorno e ripristino. Resta la prova su iPad. Freight Yard è in valutazione e resta fuori da questa integrazione. Nessuna pubblicazione.
+
+## 01/01/2027 · Spot 04 Freight Yard · Approvato · Play 08.18
+
+Base 57e4255, Design Bible v2.92. A e B sulle serrande 01 e 03 di v9-1, C sul fianco tra i pluviali. D ed E sulle serrande 04 e 06 di v9-0, F sui mattoni sopra il parapetto. Preservare i vani 02 e 05, l’ufficio, la ferramenta e le griglie. Accesso alla banchina da est con quota progressiva. Ciascun edificio riunisce i tre disegni nello stesso livello per seguire lo scorrimento e la trasparenza della facciata.
+
+Dopo node build.mjs eseguire node modules/environment/freight-spot04/check.cjs e i tre controlli precedenti con @napi-rs/canvas. Simulati i dieci punti di arrivo, il passaggio da un edificio all’altro, il tocco in strada, la riproiezione e la riapertura delle sei tele. Da verificare su iPad la visuale dietro la ferrovia, la banchina e il cambio di dettaglio. Pagina pubblica invariata.
