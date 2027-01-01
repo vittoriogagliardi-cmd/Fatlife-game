@@ -9,6 +9,24 @@ function load(){
 }
 process.chdir('dist')
 async function test(){
+ // Reload is the only navigation that skips PNG restore. Exercise the
+ // older navigation API too, and leave the isolated fitting room alone.
+ const existing='fatlife.test.play08.bigsal.front.01'
+ for(const [performance,search,reset] of [
+  [{getEntriesByType:()=>[{type:'reload'}]},'?spot=sal',true],
+  [{getEntriesByType:()=>[{type:'back_forward'}]},'',false],
+  [{getEntriesByType:()=>[{type:'navigate'}],navigation:{type:1}},'',false],
+  [{getEntriesByType:()=>[],navigation:{type:1}},'',true],
+  [{navigation:{type:1}},'?clothing=test',false],
+  [undefined,'',false]
+ ]){
+  const reads=[]
+  const context={performance,location:{search},URLSearchParams,Image,localStorage:{getItem(k){reads.push(k);return null}}}
+  const [tile,keys]=vm.runInNewContext(code+';[salSpot01,reloadedSpotKeys]',context)
+  await tile.ready
+  assert.deepEqual(reads,reset?[]:[existing])
+  assert.deepEqual(Array.from(keys||[]),reset?[existing]:[])
+ }
  // Model browser load events independently of the native Canvas decoder.
  const wait=vm.runInNewContext(code.split('const salSpot01=')[0]+';waitForGameImage',{EventTarget})
  const cached=Object.assign(new EventTarget(),{complete:true,naturalWidth:960,naturalHeight:540})

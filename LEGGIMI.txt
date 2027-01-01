@@ -1,4 +1,13 @@
-FAT LIFE   /   PLAY 08.34   /   MOTT HAVEN   /   1 GENNAIO 2027
+FAT LIFE   /   PLAY 08.35   /   MOTT HAVEN   /   2 GENNAIO 2027
+
+RICARICA PAGINA
+Un refresh del gioco pulisce tutti i 19 spot, comprese le 49 tele già
+salvate, la serranda del cortile, il cartellone e la fiancata del furgone.
+I disegni cancellati non si possono recuperare dal gioco.
+Il look, il borsone, le scorte di vernice e il denaro restano invariati.
+Fine conserva il disegno. Puoi tornare sullo spot o aprire il link di
+un altro luogo senza perdere i graffiti. La pulizia avviene quando
+ricarichi la pagina. La prova isolata del camerino resta separata.
 
 Estrai tutta la cartella e apri play08.html in orizzontale. Alcuni browser
 limitano le risorse locali. In tal caso, dalla cartella estratta esegui
@@ -70,8 +79,8 @@ SPOT 14   /   BIG SAL’S LOADING YARD
 Nel cortile dietro Big Sal’s tocca i mattoni a sinistra (A), la serranda
 verde (B) oppure il muro a destra della porta STAFF ONLY (C). Con Fine
 rivedi il pezzo in strada. Le due pareti si salvano separatamente.
-La serranda conserva i graffiti precedenti nello stesso browser e allo
-stesso indirizzo. Dopo PRESS START usa zona=a, zona=b o zona=c.
+Anche la serranda si pulisce al refresh. Dopo PRESS START usa
+zona=a, zona=b o zona=c.
 
 SPOT 13   /   BRONX PLUMBING SUPPLY
 Tocca il muro lungo sotto WILL CALL (A) o il tratto di mattoni sotto la
@@ -199,13 +208,16 @@ Il borsone conserva le scelte. Tocca lo strumento attivo per riporlo.
 La build include i file di gioco e le dipendenze grafiche, insieme al
 codice sorgente necessario a rigenerare dist con node build.mjs.
 Il test node modules/characters/clothing/check.cjs richiede @napi-rs/canvas.
-Base a30ca68. Gioco completo con 19 spot e 49 superfici.
+Base f94a1f8. Gioco completo con 19 spot e 49 superfici.
+Per verificare il reset con Playwright e Chromium, servi la build via HTTP
+e usa un profilo temporaneo con il comando
+node modules/environment/check-reload.cjs http://127.0.0.1:8080/play08.html
 Per verificare le vie di accesso dopo la build usa
 node --expose-gc modules/characters/clothing/check.cjs --routes
 Il comando node modules/ui/spray24/check-wall.cjs verifica i doppioni e le 192
 combinazioni di tinte e posti con la stessa dipendenza e con pngjs.
 
-PROVA DEI MARKER NEL PACCHETTO LOCALE 08.33
+PROVA DEI MARKER NEL PACCHETTO LOCALE
 Apri marker.html, tocca uno dei quattro nomi e scegli Gioca con questo marker.
 Con il server locale apri http://127.0.0.1:8080/marker.html
 Il selettore del borsone mostra in anteprima i tre interni. Il borsone
