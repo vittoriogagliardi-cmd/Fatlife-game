@@ -112,3 +112,61 @@ Verificati i 61 file della build, avvio touch in Chromium, due ripetizioni, paus
 Skyline 02 con treno ed Electric Yard è in apertura. Il brano si ripete fino a PRESS START. La mappa LCD a punto fisso è a destra (116 × 116), il borsone trascinabile a sinistra (chiuso 220 × 144, aperto 262 × 145). Il modello segue la scelta fatta nel [catalogo 06G](../characters/clothing/STATUS.md). Mappa → Clothing apre il negozio dopo il tragitto. Il tocco fuori dal raccoglitore riporta in strada. Mappa → Viste ha 45 destinazioni, comprese 12 in Piazzali. Il Walkman conserva EJECT con tutte e cinque le cassette. Play apre NTS.
 
 Provati sulla pagina pubblica in Chrome il titolo e l’avvio, il cambio di look, le tinte, le borse, la mappa, il ritorno in strada e il ripristino alla riapertura. In simulazione controllati anche selettore cassette, Blackbook, annullamento, serranda e minimappa. Verificare su Safari iPad la rotazione, l’attivazione dell’audio e il suo arresto, il trascinamento, i tocchi sui campioni, gli editor e la fluidità.
+
+## 01/01/2027 · Borsoni frontali · Approvato
+
+Vittorio ha approvato Sport, Workwear e Military frontali nell’inventario chiuso per la prossima build. Base di sviluppo 5f72959, Design Bible v2.80, § 5. La pagina pubblica 08.7 conserva la versione precedente.
+
+- [Sport](bags/sport.png), [Workwear](bags/workwear.png) e [Military](bags/military.png) hanno la larghezza visibile della tavola approvata, circa il 95% del rispettivo modello aperto. Il disegno è centrato su 524 × 290 px trasparenti.
+- In [play08.html](../../play08.html), `flBags` usa le nuove immagini solo da chiuso. `pouchRect` conserva lo stesso centro e 262 × 145 px logici nei due stati. `pouchDown` lascia liberi i margini laterali. Restano le tre viste aperte, le sei bombolette, gli strumenti, le pose in mano, il catalogo e i salvataggi.
+- [build.mjs](../../build.mjs) include le tre immagini aggiuntive, per 87 file. [Verifiche](../characters/clothing/steps-087.js) superate in Canvas con ingresso ordinario, test e 06G. Provati i tre modelli, il trascinamento, il ritorno alla stessa posizione, l’apertura e la chiusura, gli strumenti, il Blackbook e le cinque cassette. Verificare su Safari per iPad alla prossima pubblicazione.
+
+## 1 gennaio 2027 · Play 08.8 locale · Design Bible v2.82
+
+Vittorio ha approvato 24 tinte e la disposizione di partenza. Ogni modello usa i sei codici 1501, 1602, 7745, 7765, 2110 e 7722. I due atlanti in [spray24](spray24/) mantengono le bombolette con il tappo. Il salvataggio contiene la sequenza sprayCodes. Un salvataggio senza sei codici validi e distinti parte con le sei tinte approvate. I disegni salvati conservano i colori originali.
+
+Big Sal’s 03 è una prova con il bancone in primo piano e gli attrezzi ai lati. Toccare una delle 12 Krylon in alto o delle 12 Rust-Oleum in basso, poi il tappo da sostituire. La prova è gratuita. Le aree di tocco usano le stesse coordinate dei due ripiani. Il cartellino mostra nome, codice, marchio e tinta. La X riporta in strada. Gli espositori laterali fanno parte dello scenario. Per accedere direttamente usare play08.html?shop=sal.
+
+Build di 91 file. Verifiche Canvas superate con accesso normale, test e 06G. Verificati i 144 abbinamenti tinta e posizione in una simulazione separata. Restano da verificare Safari su iPad e il passaggio al repository condiviso.
+
+### Play 08.9 locale · 1 gennaio 2027
+
+I tre borsoni condividono un solo marker sotto l’elastico centrale. Rimossi Blackbook e relativo comando dall’inventario. I sei spray, la tasca dei tappini e il Walkman restano al loro posto. Il selettore di prova marker.html permette di avviare una sessione con Pilot, Mini-Wide, Uni-Wide o Mop DIY. Il campo marker è un singolo identificatore. Per il primo avvio si usa provvisoriamente il Pilot nero.
+
+### Play 08.10 locale · 1 gennaio 2027
+
+Inventario 4 × 2 con vano singolo per il marker ridotto di 44 px su 524.
+Le prime tre colonne restano in posizione. Nella quarta si aggiungono
+Krylon Glowing Blue 3107 e Rust-Oleum Hunter Green 7738. Il salvataggio
+precedente mantiene i sei colori e la tinta attiva. Le sostituzioni a Big
+Sal’s coprono tutte le 192 combinazioni di tinta e posizione.
+
+### Play 08.11 locale · Big Sal’s 04 · Archivio
+Confermata la disposizione da otto spray. La griglia metallica a sinistra
+offre quattro marker. L’ampolla a destra apre il vassoio dei cinque ugelli.
+La schermata evita cartellini e istruzioni scritte. Toccare un marker o un
+ugello aggiorna la scelta salvata. Restano le 24 tinte e gli otto posti.
+
+### Play 08.12 locale · Big Sal’s 05 · Archivio
+
+Il negozio è senza personaggio. I due espositori in rete metallica
+ospitano quattro marker a sinistra e 24 spray su due ripiani al centro.
+Gli otto colori sul banco corrispondono ai posti nel borsone. Rimossi
+ampolla, vassoio e selezione degli ugelli dal negozio. L’ugello scelto
+nel borsone resta attivo anche cambiando marker o tinta.
+
+### Play 08.13 · Big Sal’s 06 · Approvato il 1 gennaio 2027
+
+Vittorio ha approvato l’interno 06. La finestra sul Bronx al tramonto
+occupa lo spazio dell’insegna. Restano la rastrelliera metallica con
+12 Krylon e 12 Rust-Oleum e l’espositore sul banco con i quattro marker.
+Nessun personaggio, cartello o selettore di ugelli nel negozio.
+La facciata esterna è invariata.
+
+Toccare uno spray e poi il colore da sostituire fra gli otto sul banco.
+Un tocco su un marker sostituisce quello trasportato. La X riporta in
+strada. Per scegliere l’ugello usare la tasca del borsone.
+Per provare direttamente il negozio aprire play08.html?shop=sal.
+Verificati in Canvas il confronto con la preview 06 a 1920 × 1080,
+le 192 combinazioni di tinta e posto e i quattro marker. Resta la prova
+su iPad. Vedi Design Bible v2.87.
