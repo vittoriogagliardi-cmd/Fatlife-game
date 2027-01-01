@@ -1,4 +1,4 @@
-FAT LIFE   /   PLAY 08.24   /   MOTT HAVEN   /   1 GENNAIO 2027
+FAT LIFE   /   PLAY 08.25   /   MOTT HAVEN   /   1 GENNAIO 2027
 
 Estrai tutta la cartella e apri play08.html in orizzontale. Alcuni browser
 limitano le risorse locali. In tal caso, dalla cartella estratta esegui
@@ -17,6 +17,15 @@ Spot 07     http://127.0.0.1:8080/play08.html?spot=clothing
 Spot 08     http://127.0.0.1:8080/play08.html?spot=rosa&zona=d
 Spot 09     http://127.0.0.1:8080/play08.html?spot=handball
 Spot 10     http://127.0.0.1:8080/play08.html?spot=cypress&zona=c
+Spot 11     http://127.0.0.1:8080/play08.html?spot=bakery&zona=b
+
+SPOT 11   /   MOTT HAVEN BAKERY
+Tocca la serranda illuminata accanto alla vetrina (A). Entra nel vicolo
+fra la panetteria e Rivera Grocery per dipingere sotto le griglie (B),
+oltre il pluviale (C) o sulla serranda larga (D). Puoi anche premere Invio
+vicino al punto di arrivo. Premi Fine per tornare in strada e rivedere
+il pezzo. Ogni superficie salva il proprio disegno nello stesso browser.
+Dopo PRESS START il collegamento apre B. Cambia zona in a, c o d per le altre.
 
 SPOT 10   /   CYPRESS COURT
 Sulla strada tocca a sinistra (A) o a destra (B) del portone, oppure
