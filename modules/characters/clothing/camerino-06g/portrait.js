@@ -16,7 +16,8 @@ function writer06G(q,bg,art,canvas,Path2D){
   const s=q.createRadialGradient(0,0,6,0,0,105)
   s.addColorStop(0,'#1b1114ed');s.addColorStop(.58,'#21111b96');s.addColorStop(1,'#180b1300')
   q.fillStyle=s;q.fillRect(-108,-108,216,216);q.restore()
-  q.save();q.translate(83,7);q.scale(.64,.64);q.clip(shapes[a[3]],'evenodd')
+  q.save();q.translate(83,7);q.scale(.64,.64)
+  if(!art.rivet&&!art.unmasked)q.clip(shapes[a[3]],'evenodd')
   q.drawImage(art.portrait(a,hd),0,0);q.restore()
  }
 }
