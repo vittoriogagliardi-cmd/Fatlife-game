@@ -1,5 +1,9 @@
 # FAT LIFE · Camerino 06G · 1 gennaio 2027
 
+**01/01/2027 · [Play 08.7](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79) · [Camerino 06G](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&clothing=06g)**. Il modulo è integrato nella versione ufficiale. Per la partita, i salvataggi e i test attuali vedere il [registro di Clothing](../STATUS.md). Le istruzioni qui sotto descrivono la prova autonoma al momento della sua pubblicazione.
+
+## Storico della prova
+
 [Prova per iPad](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play-camerino-06g.html?build=344f5ad) · [Pubblicazione separata](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/344f5adee46fa86e1079e24a8eca0225bc2131e2). Su main è stata aggiunta solo play-camerino-06g.html. I 152 file preesistenti restano identici, inclusi la Play 08 ufficiale e la prova Writer 00.
 
 ## Riferimento e asset

@@ -1,24 +1,24 @@
-# FAT LIFE · Clothing · Play 08.6
+# FAT LIFE · Clothing · Play 08.7
 
-Dalla radice eseguire `node build.mjs`. Servire dist tramite HTTP. L'ingresso ordinario è sulla mappa e sul fronte di Clothing nel settore 06. Con `?clothing=1` si parte al negozio con acquisti e salvataggio normali. Con `?clothing=test` si provano i look anche in strada senza salvare i progressi della sessione.
+[Play 08.7](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79) · [Camerino 06G](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&clothing=06g) · [Stato dei look](STATUS.md)
 
-Il comando Completi apre i look 00–19. Le frecce in alto cambiano categoria, quelle sotto le miniature sfogliano i modelli. Un tocco su un capo del writer lo seleziona. In movimento mostra il passo da otto angolazioni. La freccia curva ripristina l'abbigliamento indossato. Confermando si rientra in strada. Il prezzo totale comprende solo gli articoli nuovi.
+Dalla radice di `develop` eseguire `node build.mjs` e servire `dist/` tramite HTTP. Dopo PRESS START, aprire la mappa da fermo e scegliere Clothing o toccare la vetrina del settore 06. Il percorso termina nel magazzino. Con `?clothing=06g` si entra direttamente dopo l’avvio e si salva normalmente. Con `?clothing=test` la sessione di prova non scrive i progressi.
 
-## File
+## Integrazione e dati
 
-- `catalog.js` conserva identificativi, prezzi provvisori, abbinamenti e migrazione. L'ordine degli articoli è usato nei salvataggi.
-- `tailor.js` assembla le tavole del camerino. Le registrazioni sono in pixel locali su un'area 400 × 790. Le immagini a–e contengono i modelli e le varianti, bags i tre appoggi della mano e room l'interno del deposito.
-- `motion.js` proietta il corpo e i vestiti con profondità per pixel, in celle 96 × 108. Le otto righe vanno da est a nord-est in senso orario. La prima colonna è ferma, le quattro successive alternano contatti e passaggi. Lo stesso motore serve l'anteprima e la strada.
-- `shop.js` collega le due rappresentazioni, il menu e il salvataggio. Gli asset bag0–5 riprendono i sei file approvati in ../bags/skins.json.
+- [play08.js](play08.js) collega la pagina, il catalogo, i tocchi, la memoria dei colori e i fotogrammi in strada. [portrait.js](camerino-06g/portrait.js) disegna il writer in HD. Il raccoglitore usa le coordinate logiche (464, 137) e misura 448 × 286. Il canvas è 1920 × 1080.
+- [Writer 00](writer-00/wardrobe.js), [Rivet 01](rivet-01/art.js) e [Military M-65](military-m65/art.js) forniscono le pose. Il fermo è il fotogramma 0 e il passo segue 1, 2, 3, 0. [inventory.js](writer-00/inventory.js) prepara i borsoni aperti. Il gioco conserva la gestione degli oggetti in `flBags`.
+- `fatlife.play08.wardrobe.v1` contiene il look, una terna di colori per ciascuna scheda e il borsone comune. In assenza di dati validi, la versione ufficiale legge in ordine la prova 06G v3, v2 e la prova Writer 00 v1, nello stesso browser e sullo stesso sito. Il primo salvataggio ufficiale prende poi la precedenza. Le prove autonome restano indipendenti.
+- In assenza di una scelta 06G, il gioco recupera se possibile il modello di giacca e il borsone della 08.6. Per una partita nuova la base è Writer 00 con Sport. Gli acquisti precedenti rimangono nel vecchio record di gioco. Le venti tenute e i 64 elementi a pagamento sono documentati nella [versione precedente](https://github.com/vittoriogagliardi-cmd/Fatlife-game/blob/99bc7d3ab7d23ab2d621f729933b29faf302b8f6/modules/characters/clothing/README.md).
 
-## Verifiche facoltative
+## Verifiche
 
-I test Node utilizzano `@napi-rs/canvas`. La build standard usa solo Node. Con la dipendenza disponibile, eseguire dalla radice dopo la build.
+La build richiede solo Node. Con `@napi-rs/canvas` disponibile eseguire dalla radice dopo la build.
 
 ```sh
 node modules/characters/clothing/check.cjs
 node modules/characters/clothing/check.cjs '?clothing=test'
-node modules/characters/clothing/export.cjs clothing-export
+node modules/characters/clothing/check.cjs '?clothing=06g' --full
 ```
 
-Il test esegue il codice della scena con Canvas e un DOM simulato. Il controllo della splash riguarda la sintassi e gli asset. L'esportatore produce 20 tavole dei completi e 64 tavole di prova dei singoli elementi, montati su un abbinamento di riferimento. Le varianti miste sono calcolate a richiesta.
+Il controllo usa il codice di `dist/index.html`, un DOM simulato e dati in memoria. L’opzione `--full` esegue nove gruppi da 64 combinazioni. Per il controllo visivo su iPad vedere il [registro](STATUS.md). Per le prove autonome conservate in archivio usare le revisioni di origine indicate nei rispettivi registri.

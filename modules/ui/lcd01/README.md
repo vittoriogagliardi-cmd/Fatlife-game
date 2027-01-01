@@ -1,6 +1,6 @@
 # FAT LIFE · LCD 01
 
-Prova separata per Play 08.3, base 7e07985. La pagina condivisa resta invariata. Dalla radice del repository con Node 18 o superiore eseguire
+Studio storico. Nella [Play 08.7](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79) sono integrati la scocca circolare e il selettore di cassette. Per il gioco corrente seguire il [registro UI](../STATUS.md). Per riprodurre la prova separata usare la base 7e07985 della Play 08.3. Dalla radice del repository con Node 18 o superiore eseguire
 
 ```sh
 node build.mjs

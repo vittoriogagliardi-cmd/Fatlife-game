@@ -1,5 +1,9 @@
 # Rivet 01 · Camerino 06G · 1 gennaio 2027
 
+**01/01/2027 · [Play 08.7](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79) · [Camerino 06G](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&clothing=06g)**. Il modulo è integrato nella versione ufficiale. Per la partita, i salvataggi e i test attuali vedere il [registro di Clothing](../STATUS.md). Le istruzioni qui sotto descrivono la prova autonoma al momento della sua pubblicazione.
+
+## Storico della prova
+
 Vittorio ha approvato Sport, Workwear e Military su Rivet 01, dopo la posa originale nelle due rese e le quattro palette. Il modulo aggiunge Rivet 01 alla prova esistente con Writer 00. La Play 08 ufficiale, il suo salvataggio, la velocità di 8/3, la minimappa Casio e le dimensioni del borsone restano invariati.
 
 [Apri 06G su iPad](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play-camerino-06g.html?build=b152e22) · [Pubblicazione](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/b152e22e2eabc60ae344fea465d853312f68a87f)

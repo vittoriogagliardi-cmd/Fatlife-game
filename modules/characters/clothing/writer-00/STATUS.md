@@ -1,5 +1,9 @@
 # Writer 00 · Prova guardaroba · 1 gennaio 2027
 
+**01/01/2027 · [Play 08.7](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79) · [Camerino 06G](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&clothing=06g)**. Il modulo è integrato nella versione ufficiale. Per la partita, i salvataggi e i test attuali vedere il [registro di Clothing](../STATUS.md). Le istruzioni qui sotto descrivono la prova autonoma al momento della sua pubblicazione.
+
+## Storico della prova
+
 [Pagina iPad su GitHub Pages](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play-writer-00.html?build=3dadc3c) · Aggiunta isolata su main nel commit 3dadc3c. Tutti i 151 file preesistenti restano identici, inclusi Play 08 e la prova B. La pagina usa le risorse pubbliche della Play 08.6. I sorgenti del Writer 00 restano in questo modulo su develop.
 
 ## Decisioni di Vittorio

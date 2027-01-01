@@ -1,5 +1,9 @@
 # Military M-65 · Camerino 06G · 1 gennaio 2027
 
+**01/01/2027 · [Play 08.7](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79) · [Camerino 06G](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&clothing=06g)**. Il modulo è integrato nella versione ufficiale. Per la partita, i salvataggi e i test attuali vedere il [registro di Clothing](../STATUS.md). Le istruzioni qui sotto descrivono la prova autonoma al momento della sua pubblicazione.
+
+## Storico della prova
+
 **Approvato** · Vittorio ha confermato le due rese a tre quarti, le quattro palette e la presa dei tre borsoni sul completo originale. Design Bible 2.78. Base di sviluppo 84478c8.
 
 **Da approvare su iPad** · [Prova 06G](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play-camerino-06g.html). Al primo avvio viene proposto Military M-65. Ogni linguetta ricorda colori separati. Il modello di borsone rimane comune ai tre look. La prova legge le scelte precedenti e scrive solo nella chiave fatlife.camerino.06g.looks.v3. Play 08 rimane invariata.

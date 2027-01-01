@@ -9,7 +9,7 @@ Per ogni voce riportare data, stato, modifica, riferimento alla prova, test e li
 ## 27/12/2026 · NPC 0.1 · Da approvare
 
 - Base develop 530b7c6, AGENTS.md e Bible 2.13. Cast di 50 NPC già presente. Verificati i registri di Ambiente e Props. Nessuna modifica al runtime ISO 11.
-- Prova privata di Big Sal davanti alla ferramenta con writer, zoom 3×, 1920 × 1080, marciapiede di due moduli. [Video 8,5 s](https://chatgpt.com/library?file_id=libfile_ffac7d3fe9c08191ac14d1517302fd29&account_id=personal) · [Atlas RGBA](https://chatgpt.com/library?file_id=libfile_6bb564fb1fc4819183825574466a5c7c&account_id=personal) · [Confronto](https://chatgpt.com/library?file_id=libfile_a444bb8a39b48191a56f383de304aff6&account_id=personal).
+- Prova privata di Big Sal davanti alla ferramenta con writer, zoom 3×, 1920 × 1080, marciapiede di due moduli. Video 8,5 s · Atlas RGBA · Confronto.
 - Atlas sperimentale 4×, celle 192 × 272, pivot (96,248), righe S SO O NO N NE E SE. Colonna 0 sosta, 1–8 passo. Ombra separata. Il video mostra andata e ritorno su fondo fisso e le otto direzioni sul posto.
 - Test superati: node build.mjs, margini delle 72 celle, compensazione matematica dell’appoggio su otto assi, distanza dal writer superiore a 0,85 celle sul percorso campione. test44.py non avviato oltre il lancio del browser per assenza di Chromium. Restano da verificare camera mobile, ostacoli, occlusioni e cambio direzione in gioco. Il runtime usa ancora 44 × 44.
 - Decisione richiesta a Vittorio in Master Control: valutare silhouette, finitura rispetto al writer e cadenza a otto pose. Nessuna integrazione prima dell’approvazione e della migrazione condivisa 64 × 32.
@@ -33,7 +33,7 @@ Vittorio ha approvato la resa dei cinque personaggi del video BigSal_Test02.mp4.
 
 ## 27/12/2026 · Statici 01 · Da approvare
 
-- 100 figure statiche S001–S100 in dieci raccolte dedicate a Mott Haven 1985. Serie aggiuntiva indipendente dai 50 NPC mobili. Riferimento Cast 01 e Bible 2.14. [Anteprima](https://chatgpt.com/library?file_id=libfile_d8f4694e81308191ac647200d8c29f29&account_id=personal) · [Catalogo](https://chatgpt.com/library?file_id=libfile_670eb4118aac819194ad812abe34e5e1&account_id=personal) · [PNG e manifest](https://chatgpt.com/library?file_id=libfile_430ead7f7fe48191baed0d0200320205&account_id=personal).
+- 100 figure statiche S001–S100 in dieci raccolte dedicate a Mott Haven 1985. Serie aggiuntiva indipendente dai 50 NPC mobili. Riferimento Cast 01 e Bible 2.14. Anteprima · Catalogo · PNG e manifest.
 - Verificati 100 ID distinti, lettura PNG e trasparenza agli angoli, campioni su fondo chiaro, sintassi JS e integrità ZIP. Catalogo da provare su dispositivo. Sagome e dimensioni di disegno richiedono controllo a 3×. Accessori incorporati, tra cui gli sgabelli S021–030 e il tavolo di S082 per S081–082.
 - Master Control: valutare la direzione e la varietà delle pose. Posizionamento sospeso fino al completamento di edifici, mappa e props. Poi verificare appoggi, scala, occlusioni e passaggi. Nessuna modifica a build, Bible o main.
 
@@ -78,14 +78,22 @@ Prova integrata da develop c80d40a in play08.html, MAPPA → VISTE → PIAZZALI.
 
 ## 31/12/2026 · Writer 01 · Da approvare
 
-Cinque alternative originali accanto al writer estratto da Play 08.3. [Tavola](https://chatgpt.com/library?file_id=libfile_bf5a70d268d48191aacb262ab95d27ca&account_id=personal) · [Metro](https://chatgpt.com/library?file_id=libfile_e8943bb3e7988191af529c64db692f44&account_id=personal). Verifica visiva su fondale Metro V1 a 1920 × 1080, altezza nominale 192 px. Studi statici più dettagliati del riferimento. Scelta richiesta a Vittorio prima di uniformare la grana e studiare retro, borsa e otto direzioni. Nessuna modifica al gioco o alla Bible.
+Cinque alternative originali accanto al writer estratto da Play 08.3. Tavola · Metro. Verifica visiva su fondale Metro V1 a 1920 × 1080, altezza nominale 192 px. Studi statici più dettagliati del riferimento. Scelta richiesta a Vittorio prima di uniformare la grana e studiare retro, borsa e otto direzioni. Nessuna modifica al gioco o alla Bible.
 
 ## 31/12/2026 · Borse 01 · Design Bible 2.61
 
-Vittorio ha approvato Sport (iniziale), Workwear e Military, chiuse e aperte. [Confronto 2×](https://chatgpt.com/library?file_id=libfile_559a951107188191a8c0e613dfcb7218&account_id=personal) · [Inventari](https://chatgpt.com/library?file_id=libfile_88183106a1908191b31141dbcbdc9794&account_id=personal).
+Vittorio ha approvato Sport (iniziale), Workwear e Military, chiuse e aperte. Confronto 2× · Inventari.
 
 Prossima build su develop · dalla radice usare `node modules/characters/bags/build.mjs`. Esegue build.mjs e integra nel solo dist/index.html le sei immagini di skins.json e il codice bags.js. Il comando standard da solo non carica la variante. Nessuna modifica a main, ai moduli vicini o alla pagina sorgente condivisa.
 
 Clothing, settore 06 · tocco sulla facciata, percorso al banco, acquisto e uso. Prezzo di prova $5 per alternativa, da confermare da Master Control. Inventario condiviso con sei spray, tre marker, tappini, Blackbook e Walkman. Salvataggio nel record esistente. Nessun cambio al corpo del Writer.
 
 Test su HTML develop ff57cdf · applicazione e sintassi, sei immagini decodificate, test isolato Node Canvas dei tre stati, acquisti senza doppio addebito, fondi insufficienti, ripristino, slot e Blackbook. Chromium locale non disponibile. Mancano collaudo completo del percorso, Walkman e trascinamento su iPad. Master Control deve richiamare l'assemblatore del modulo per la prossima release.
+
+## 01/01/2027 · Play 08.7 pubblicata
+
+[Play 08.7](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79) · [Camerino 06G](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&clothing=06g) · [Master Control](../../AGENTS.md) · Design Bible v2.79 · Sorgenti `4365b12` · Pages `be14b79`
+
+Il [guardaroba di Clothing](clothing/STATUS.md) sostituisce la selezione a pagamento della 08.6. I tre look e i tre borsoni sono liberi. La scelta vale sul ritratto, nelle otto direzioni a quattro pose e nel borsone dell’interfaccia. Nessuna seconda build per le borse. Sono da valutare su iPad la presa delle mani, le inversioni e gli arresti.
+
+Popolazione invariata, 162 presenze. Il cast è composto da 39 personaggi di zona e 11 con percorso, oltre a 100 residenti statici e 12 figure dei piazzali. Verificati gli 11 percorsi e l’elenco delle 66 pose specchiate. Otto passanti usano ancora la grafica semplificata. Verificare appoggi e direzione degli sguardi a [Cypress N03](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&zona=N03), [Willow N05](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&zona=N05) e [Ramos N08](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&zona=N08).

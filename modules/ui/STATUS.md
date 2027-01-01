@@ -53,13 +53,13 @@ Vittorio ha approvato lo style frame della minimappa circolare e ha richiesto la
 
 Vittorio ha scelto Helvetica come font di sistema del gioco. Il modulo applica la stessa famiglia ai testi del canvas e ai controlli HTML. Dove manca il font usa Helvetica Neue, Arial o il sans-serif disponibile. Insegne, loghi e lettering delle illustrazioni restano invariati.
 
-- [Prova LCD 01](https://fatlife-mott-haven-lcd01.chictoad4098.chatgpt.site) e [14 schermate interattive](https://fatlife-mott-haven-lcd01.chictoad4098.chatgpt.site/ui.html#mappa) su Play 08.3. Accesso privato. La barra di revisione è esterna al gioco. I salvataggi della partita restano separati.
+- Prova LCD 01 e 14 schermate interattive su Play 08.3. Accesso privato. La barra di revisione è esterna al gioco. I salvataggi della partita restano separati.
 - Verificati assemblaggio, rendering dei 14 stati e selezione delle schermate in Chrome. Provato il ritorno dalla serranda alla mappa con il pulsante successivo. Su iPad restano da verificare la resa del font e la leggibilità dei comandi.
 - Grafica delle singole schermate da sviluppare con Vittorio. Integrazione della tipografia nella pagina condivisa da coordinare con Master Control. Nessuna modifica alla release 08.2.
 
 ## 30/12/2026 · LCD 02 · Da approvare
 
-Vittorio ha chiesto di ridurre al minimo i passaggi dell’interfaccia. [Prova privata LCD 02](https://fatlife-mott-haven-lcd02.chictoad4098.chatgpt.site) su Play 08.3, base cc876d7. Il prototipo resta separato. Per riprodurlo dalla radice eseguire in ordine `node build.mjs`, `node modules/ui/lcd01/build.cjs` e `node modules/ui/lcd02/build.cjs`. Aprire `dist/lcd02.html` dal server locale.
+Vittorio ha chiesto di ridurre al minimo i passaggi dell’interfaccia. Prova privata LCD 02 su Play 08.3, base cc876d7. Il prototipo resta separato. Per riprodurlo dalla radice eseguire in ordine `node build.mjs`, `node modules/ui/lcd01/build.cjs` e `node modules/ui/lcd02/build.cjs`. Aprire `dist/lcd02.html` dal server locale.
 
 - In strada restano il borsone e la minimappa ridotti. Sulla mappa si tocca il settore per andarci a piedi. Il percorso appare sul display. Viste tecniche, tour e salti immediati rimangono nella LCD 01.
 - La porta di Big Sal’s apre la striscia di colori. Il Walkman cambia cassetta dai tasti e apre NTS esternamente. Blackbook e serranda usano gli stessi comandi di disegno. La pagina del Blackbook rimane in memoria per la sessione. Niente importazione di foto sulla serranda.
@@ -67,7 +67,7 @@ Vittorio ha chiesto di ridurre al minimo i passaggi dell’interfaccia. [Prova p
 
 ## 31/12/2026 · Walkman · Prossima build
 
-- [x] Reintrodurre la schermata di selezione delle cassette del Walkman nella prossima build, come richiesto da Vittorio. [Riferimento LCD 01](https://fatlife-mott-haven-lcd01.chictoad4098.chatgpt.site/ui.html#cassette). La prova LCD 02 resta invariata.
+- [x] Reintrodurre la schermata di selezione delle cassette del Walkman nella prossima build, come richiesto da Vittorio. Riferimento LCD 01. La prova LCD 02 resta invariata.
 
 ## 31/12/2026 · Master Control · Allineamento dei moduli
 
@@ -104,3 +104,11 @@ Assemblare con node build.mjs dalla radice di develop. Il pacchetto contiene 55 
 Vittorio ha approvato la splash con treno e attacco al climax di Electric Yard. Integrazione per la prossima build dalla base `022be3f`, in [dafIntro](../../play08.html), [modulo](uncle-daf/) e [assemblatore](../../build.mjs). La musica ripete quattro battute fino a PRESS START. Il titolo si compone una volta e rimane visibile. Il tocco ferma subito la musica anche se la strada non è pronta. Se il browser richiede un gesto per riprodurre il suono, Attiva audio è facoltativo. Walkman e salvataggi invariati.
 
 Verificati i 61 file della build, avvio touch in Chromium, due ripetizioni, pausa e ripresa, rotazione, blocco audio simulato, partenza silenziosa e attesa degli asset. Resta la prova su Safari iPad fisico alla prossima release. La versione pubblica resta invariata.
+
+## 01/01/2027 · Play 08.7 pubblicata
+
+[Play 08.7](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79) · [Camerino 06G](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&clothing=06g) · [Master Control](../../AGENTS.md) · Design Bible v2.79 · Sorgenti `4365b12` · Pages `be14b79`
+
+Skyline 02 con treno ed Electric Yard è in apertura. Il brano si ripete fino a PRESS START. La mappa LCD a punto fisso è a destra (116 × 116), il borsone trascinabile a sinistra (chiuso 220 × 144, aperto 262 × 145). Il modello segue la scelta fatta nel [catalogo 06G](../characters/clothing/STATUS.md). Mappa → Clothing apre il negozio dopo il tragitto. Il tocco fuori dal raccoglitore riporta in strada. Mappa → Viste ha 45 destinazioni, comprese 12 in Piazzali. Il Walkman conserva EJECT con tutte e cinque le cassette. Play apre NTS.
+
+Provati sulla pagina pubblica in Chrome il titolo e l’avvio, il cambio di look, le tinte, le borse, la mappa, il ritorno in strada e il ripristino alla riapertura. In simulazione controllati anche selettore cassette, Blackbook, annullamento, serranda e minimappa. Verificare su Safari iPad la rotazione, l’attivazione dell’audio e il suo arresto, il trascinamento, i tocchi sui campioni, gli editor e la fluidità.

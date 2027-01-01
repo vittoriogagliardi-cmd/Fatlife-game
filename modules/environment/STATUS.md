@@ -1,4 +1,4 @@
-# Environennt · Registro per Master Control
+# Environment · Registro per Master Control
 
 ## 27/12/2026 · Coordinamento iniziale
 
@@ -8,12 +8,12 @@ Per ogni voce riportare data, stato, modifica, riferimento alla prova, test e li
 
 ## 27/12/2026 · HD 06 · Da approvare
 
-- Cortile di servizio, serranda, accesso pedonale, vicolo con drenaggio e recinzione. [Studio HD 06 privato](https://chatgpt.com/library?file_id=libfile_f79311c74bd4819193e16985228bdcd6&account_id=personal). Nove viste verificate in Chromium.
+- Cortile di servizio, serranda, accesso pedonale, vicolo con drenaggio e recinzione. Studio HD 06 privato. Nove viste verificate in Chromium.
 - Decisione in Master Control — convalidare l'impianto del cortile e del vicolo prima di integrarli.
 
 ## 27/12/2026 · HD 07 · In corso
 
-- [Studio interattivo privato](https://chatgpt.com/library?file_id=libfile_7dd1474a5acc8191a4691c3136b3d59b&account_id=personal) e [vista vicolo](https://chatgpt.com/library?file_id=libfile_3c8ed06f040c8191b84b0754190994b6&account_id=personal). Fondale ripulito dai bidoni, oggetti HD opzionali, griglia, ingombri e percorsi separati. Props conserva la titolarità degli sprite. Idrante HD di riferimento, variante 02 ancora da verificare.
+- Studio interattivo privato e vista vicolo. Fondale ripulito dai bidoni, oggetti HD opzionali, griglia, ingombri e percorsi separati. Props conserva la titolarità degli sprite. Idrante HD di riferimento, variante 02 ancora da verificare.
 - [Studio geometrico isolato](studies/big-sal-hd07.mjs) senza import nella build. Origine locale HD al bordo sinistro della facciata, X mondo storico = X locale + 1. Soglia locale (4.5, 0.48), cordolo Y=2, strada Z=-1. 64 × 32, 3×, 1920 × 1080. Ingombri e raggio 0.28 provvisori.
 - Test con verify() in Node su quattro tracciati, 1.096 campioni, conversione inversa a quota nota e ostacoli. Nove viste e toggles in Chromium. Verificata separatamente la build storica condivisa con node build.mjs e test44.py in Chromium.
 - Limiti — nessuna simulazione del cast HD. Da verificare occlusioni in movimento, ingombri definitivi Props e passaggi simultanei. ISO 11 resta 44 × 44. Nessuna modifica a runtime, Bible o main.
@@ -27,38 +27,38 @@ Per ogni voce riportare data, stato, modifica, riferimento alla prova, test e li
 
 ## 27/12/2026 · HD 08 · Da approvare in Master Control
 
-- Vittorio ha chiesto di impostare lo sviluppo Ambiente a 2×. [Preview privata con selettore 2× e 3×](https://chatgpt.com/library?file_id=libfile_74128507827081919c9e25553c4b6742&account_id=personal). A 1920 × 1080 il rombo misura 256 × 128 px, writer previsto 216 px. Proiezione e marciapiede di due moduli invariati.
+- Vittorio ha chiesto di impostare lo sviluppo Ambiente a 2×. Preview privata con selettore 2× e 3×. A 1920 × 1080 il rombo misura 256 × 128 px, writer previsto 216 px. Proiezione e marciapiede di due moduli invariati.
 - Verificate nove viste a entrambi gli zoom in Chromium. Prova di camera statica, senza verifica del cast. Big Sal HD in revisione, altri nove isolati ancora nella versione storica.
 - Prossimo sviluppo Rivera Grocery HD. Master Control deve recepire il 2× prima di aggiornare camera condivisa, NPC, Props e Bible v2.14 che indica ancora 3×. Nessuna modifica alla build.
 
 ## 27/12/2026 · Rivera Grocery HD 01 · Da approvare in Master Control
 
-- [Studio privato a 2×](https://chatgpt.com/library?file_id=libfile_1e960dd0933081919f1dfc153a1f8644&account_id=personal). Impronte 10 × 14 e 6 × 8, tenda verde e crema, parete dipinta e panetteria visibile in sezione. Griglia 2:1, marciapiede di due moduli.
+- Studio privato a 2×. Impronte 10 × 14 e 6 × 8, tenda verde e crema, parete dipinta e panetteria visibile in sezione. Griglia 2:1, marciapiede di due moduli.
 - Chromium touch simulato, cinque viste, griglia e cambio zoom. Da verificare su iPad, con writer, collisioni e ciclo luce. Cassette riservate a Props. Nessun asset attivato.
 - Decisione richiesta sulla facciata. Prossimo isolato Cypress Court HD.
 
 ## 27/12/2026 · Rivera HD 02 · Da approvare in Master Control
 
-- Regola confermata da Vittorio nella [Design Bible v2.15](https://chatgpt.com/library?file_id=libfile_f29a7e67f7a48191b6e6ee7957dbf1ab&account_id=personal). Tutti gli ambienti e gli arredi vanno costruiti in volume nella griglia 2:1. Esclusa la facciata frontale completa applicata come texture. HD 01 resta riferimento per il disegno dei singoli elementi.
-- [Studio privato HD 02](https://chatgpt.com/library?file_id=libfile_f36435eb34488191929c6aeae0352da8&account_id=personal). Rivera con ingresso arretrato, vetrine a più piani, tenda inclinata, insegna a cassonetto, pianerottoli e gradini. Comando Volumi per isolare la costruzione dalle grafiche del negozio.
+- Regola confermata da Vittorio nella Design Bible v2.15. Tutti gli ambienti e gli arredi vanno costruiti in volume nella griglia 2:1. Esclusa la facciata frontale completa applicata come texture. HD 01 resta riferimento per il disegno dei singoli elementi.
+- Studio privato HD 02. Rivera con ingresso arretrato, vetrine a più piani, tenda inclinata, insegna a cassonetto, pianerottoli e gradini. Comando Volumi per isolare la costruzione dalle grafiche del negozio.
 - Provate cinque viste, selettore di zoom e griglia in Chromium con touch simulato. Restano panetteria, test con writer e NPC, ombre dinamiche, collisioni e iPad reale. Nessuna modifica al runtime. Verificare la resa con Vittorio prima di integrare. Applicare la regola a Cypress Court e alle revisioni di Big Sal.
 
 ## 27/12/2026 · Big Sal HD 09 e Mott Haven HD 01 · Da approvare in Master Control
 
-- [Big Sal 2×](https://chatgpt.com/library?file_id=libfile_620e43fff4b88191adf1d58414034d8d&account_id=personal) · impronta 9 × 5, due piani, ingresso arretrato nella quinta cella, vetrine e scaffali in volume, insegne, ballatoio e scala separati.
-- [Studio HTML](https://chatgpt.com/library?file_id=libfile_1b40054b4860819199e86120569d479b&account_id=personal) e [20 PNG](https://chatgpt.com/library?file_id=libfile_d6141fd78d5c8191b2061c072397cd75&account_id=personal) · Dieci viste 2× e dieci panoramiche. Rivera riprende HD 02. Prime proposte per Cypress, basket, playground, lavanderia, dischi, officina, scuola e merci. Accesso scuola spostato nella prova per leggibilità. A ogni revisione fornire PNG a Vittorio.
+- Big Sal 2× · impronta 9 × 5, due piani, ingresso arretrato nella quinta cella, vetrine e scaffali in volume, insegne, ballatoio e scala separati.
+- Studio HTML e 20 PNG · Dieci viste 2× e dieci panoramiche. Rivera riprende HD 02. Prime proposte per Cypress, basket, playground, lavanderia, dischi, officina, scuola e merci. Accesso scuola spostato nella prova per leggibilità. A ogni revisione fornire PNG a Vittorio.
 - Chromium touch simulato, selezione di dieci scene, griglia, volumi, panoramiche, trascinamento, export PNG e integrità ZIP. Gli arredi schematici sono riferimenti di studio del layout storico. Posizionamento Props sospeso, nessun asset del catalogo integrato.
 - Scene isolate, nessuna attivazione nella build. Da rifinire materiali, ombre e raccordi. Da verificare percorso continuo, writer, camera, NPC, collisioni, ciclo luce e iPad. Attendere decisione sulla direzione dei singoli edifici.
 
 ## 27/12/2026 · Proporzioni Play 05 · Da approvare in Master Control
 
 - Build main 0ef3dac. Sound Avenue a 3× ha bordo inferiore a 254 px e writer nominale 324 px. Rivera ha bordo a 386 px. Ridurre solo il cast lascerebbe il problema alle tende rosse.
-- [Confronto](https://chatgpt.com/library?file_id=libfile_0b094460e0c88191833c32a4dc8e018a&account_id=personal) e [prova privata](https://chatgpt.com/library?file_id=libfile_7b525fda08e0819193c6543c301392ba&account_id=personal). Proposta per Master Control e NPC, scala visiva comune 48/54 attorno ai piedi, ombre incluse. A Sound Avenue bordo 180 invece di 127 nelle coordinate interne, insegna riposizionata. Impronte e navigazione invariate.
+- Confronto e prova privata. Proposta per Master Control e NPC, scala visiva comune 48/54 attorno ai piedi, ombre incluse. A Sound Avenue bordo 180 invece di 127 nelle coordinate interne, insegna riposizionata. Impronte e navigazione invariate.
 - Chromium, 50 NPC caricati, dieci tappe valide a 2× e 3×. Confronto a 3× nelle stesse posizioni davanti a dischi, ferramenta e alimentari. Da verificare su iPad e in movimento. Prova separata, nessuna modifica a Pages o alle misure approvate.
 
 ## 27/12/2026 · Scala 48 · Approvato
 
-- Vittorio ha approvato la scala e autorizzato la pubblicazione. [Design Bible v2.16](https://chatgpt.com/library?file_id=libfile_6118ae2d8064819199bb6151d83299a8&account_id=personal) · writer 48 px logici, 192 px a 2× e 288 px a 3×. Fattore unico 8/9 per cast e ombre della scala precedente. Bordo tende Sound Avenue a 60 px logici.
+- Vittorio ha approvato la scala e autorizzato la pubblicazione. Design Bible v2.16 · writer 48 px logici, 192 px a 2× e 288 px a 3×. Fattore unico 8/9 per cast e ombre della scala precedente. Bordo tende Sound Avenue a 60 px logici.
 - [Play 05 Scala 48](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play05-scale.html?build=cc99396) · main cc99396, file autonomo. Originale invariato. Controllate le dieci tappe a entrambi gli zoom e la presenza di pixel opachi nei 24 frame writer in Chromium. Verificare su iPad lag e scomparsa dello sprite. Master Control e NPC devono mantenere la nuova scala nei prossimi assemblaggi.
 
 ## 29/12/2026 · Play 06 · Da approvare su iPad
@@ -134,3 +134,11 @@ I 26 livelli HD coincidono con quelli della 08.2. Restano da valutare gli estern
 La metro V1 della linea 6 è collocata nel piazzale della Public School (Q01). I gelati usano la sosta B a Willow (Q02). Dieci postazioni con sezione visiva temporanea quando ostacolano il writer. Restano invariati i 26 livelli HD, D2 con strade da quattro moduli, marciapiedi da due e luce delle 18:30. Verificare su iPad la lettura delle soglie e il container sul bordo est del Freight Yard. Le nuove superfici sono riservate a possibili spot futuri.
 
 Prova integrata da develop c80d40a in play08.html, MAPPA → VISTE → PIAZZALI. Avvio diretto con ?zona=Q02. Verifica locale con node build.mjs e 510 tragitti calcolati dai dieci settori alle 43 viste e agli otto itinerari. La pubblicazione è autorizzata da Vittorio. La valutazione delle nuove scene su dispositivo resta aperta.
+
+## 01/01/2027 · Play 08.7 pubblicata
+
+[Play 08.7](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79) · [Camerino 06G](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&clothing=06g) · [Master Control](../../AGENTS.md) · Design Bible v2.79 · Sorgenti `4365b12` · Pages `be14b79`
+
+Le 26 facciate e gli altri livelli HD restano sul tracciato D2 Organic, con dieci settori su nove isolati, strade di quattro moduli e marciapiedi di due. Camera 2×, luce 18:30. Il fronte di Clothing nel settore 06 e il comando sulla mappa conducono allo stesso ingresso (19,45 · −21). Uscendo dal 06G il writer rimane lì e si volta verso la strada.
+
+Controllati il tragitto da Big Sal’s su Pages e l’accesso da tutti i dieci settori in simulazione. Da verificare su iPad i passaggi davanti, dietro e ai lati delle quattro panchine, la metro Q01, la sosta B Q02 e il container Q10. Restano aperte le valutazioni degli esterni di Willow e Handball & Hoops, di Clothing V2 con Tony’s e di Sound City V1.1. Il giudizio sul padiglione di Willow è separato.

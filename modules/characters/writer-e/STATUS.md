@@ -1,5 +1,9 @@
 ## 31 dicembre 2026 · Writer HD 01 E · Prova di movimento 01
 
+**01/01/2027 · [Play 08.7](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79) · [Camerino 06G](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&clothing=06g)**. Questa prova è conservata per confronto. Per la partita, i salvataggi e i test attuali vedere il [registro di Clothing](../clothing/STATUS.md). Le istruzioni qui sotto descrivono la prova autonoma al momento della sua pubblicazione.
+
+## Storico della prova
+
 Vittorio ha approvato la camminata E nelle otto direzioni per il look 00 con Sport. Le 192 pose in movimento e le otto ferme usano WebP senza perdita. Il test iPad parte da Big Sal’s a 2× con le collisioni della Play 08.6. Resta separato da play08.html, dal guardaroba e dai salvataggi.
 
 Da develop aa659ec con il modulo aggiunto, eseguire `node modules/characters/writer-e/build.cjs` dalla radice. Pubblicazione di prova su [play-writer-e.html](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play-writer-e.html) con i nove WebP del modulo. L’assemblatore controlla l’impronta di play08.html prima di estrarre la scena.

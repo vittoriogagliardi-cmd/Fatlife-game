@@ -135,3 +135,11 @@ Supera le tre posizioni precedenti. Coppie lungo i muri esterni di Cypress Court
 ## 31/12/2026 · Telefoni perimetrali · Approvato
 
 Vittorio approva le tre posizioni Q04, Q11, Q12 della prova a 2× senza ombre alla base. Design Bible v2.59. Integrazione d48fd61 su develop, conteggio dinamico di 12 soste e versione a5eac61 del modulo. Build locale e 590 tragitti verificati. Pubblicare con la prossima release insieme al modulo aggiornato. Nessuna modifica a main.
+
+## 01/01/2027 · Play 08.7 pubblicata
+
+[Play 08.7](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79) · [Camerino 06G](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&clothing=06g) · [Master Control](../../AGENTS.md) · Design Bible v2.79 · Sorgenti `4365b12` · Pages `be14b79`
+
+Le tre coppie approvate sono in gioco sui muri perimetrali di [Cypress Q04](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&zona=Q04), [Plumbing Q11](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&zona=Q11) e [Ramos Q12](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&zona=Q12), senza ombra alla base. Il telefono singolo P05 rimane a Rivera. Le dodici postazioni sono raggiungibili da Mappa → Viste → Piazzali.
+
+Il motore mantiene 294 elementi V3, 167 ingombri di Props e 400 volumi complessivi di collisione. Il controllo dei percorsi ha coperto 660 tragitti e 4.931 segmenti senza interruzioni. Verificare su iPad gli appoggi di cassette e cartoni a Rivera, le trasparenze del carrello P36, le sedute e il passaggio con le tre borse vicino alle cabine.
