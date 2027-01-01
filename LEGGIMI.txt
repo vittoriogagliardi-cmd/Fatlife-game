@@ -1,4 +1,4 @@
-FAT LIFE   /   PLAY 08.28   /   MOTT HAVEN   /   1 GENNAIO 2027
+FAT LIFE   /   PLAY 08.29   /   MOTT HAVEN   /   1 GENNAIO 2027
 
 Estrai tutta la cartella e apri play08.html in orizzontale. Alcuni browser
 limitano le risorse locali. In tal caso, dalla cartella estratta esegui
@@ -21,6 +21,14 @@ Spot 11     http://127.0.0.1:8080/play08.html?spot=bakery&zona=b
 Spot 12     http://127.0.0.1:8080/play08.html?spot=keys&zona=b
 Spot 13     http://127.0.0.1:8080/play08.html?spot=plumbing&zona=b
 Spot 14     http://127.0.0.1:8080/play08.html?spot=loading&zona=b
+Spot 15     http://127.0.0.1:8080/play08.html?spot=boiler&zona=a
+
+SPOT 15   /   ROSA’S BOILER ROOM
+Segui il vicolo tra la lavanderia e Clothing fino al locale caldaie.
+Tocca il muro imbiancato a destra della porta (A) o la fascia sotto la
+griglia sul fianco (B). Puoi anche premere Invio al punto di arrivo.
+Premi Fine per rivedere il pezzo in strada. Lo stesso browser conserva
+i due disegni separatamente. Per provare il fianco usa zona=b.
 
 SPOT 14   /   BIG SAL’S LOADING YARD
 Nel cortile dietro Big Sal’s tocca i mattoni a sinistra (A), la serranda

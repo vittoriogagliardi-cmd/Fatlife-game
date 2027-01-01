@@ -1,5 +1,5 @@
 <!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>FAT LIFE · PLAY 08.28 · Mott Haven · 2×</title>
+<title>FAT LIFE · PLAY 08.29 · Mott Haven · 2×</title>
 <style>:root{--fl-system-font:Helvetica, "Helvetica Neue", Arial, sans-serif}button,select,input,textarea{font-family:var(--fl-system-font)}*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#100c1e;color:#ffe4ad;font:700 14px Helvetica, "Helvetica Neue", Arial, sans-serif;text-align:center}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}main{position:fixed;transform-origin:center}canvas{width:100%;height:100%;display:block;cursor:pointer}aside{position:fixed;top:76%;left:5%;width:90%;pointer-events:none;line-height:1.6}
 #screen1{position:relative;z-index:2;-webkit-touch-callout:none}
 #district05{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict;background:#1a1626}
@@ -258,6 +258,7 @@ const dafIntro=(()=>{
 <script src="modules/environment/keys-spot12/spot.js?v=0826"></script>
 <script src="modules/environment/plumbing-spot13/spot.js?v=0827"></script>
 <script src="modules/environment/loading-spot14/spot.js?v=0828"></script>
+<script src="modules/environment/boiler-spot15/spot.js?v=0829"></script>
 <script>
 
 const policeEnabled=false
@@ -2283,6 +2284,8 @@ function action(name){
  if(plumbing){route(...plumbing.stops[0],name);walkTo='Bronx Plumbing Supply'}
  const loadingWall=loading14.lookup(name)
  if(loadingWall){route(...loadingWall.stops[0],name);walkTo='Big Sal’s Loading Yard'}
+ const boiler=boiler15.lookup(name)
+ if(boiler){route(...boiler.stops[0],name);walkTo='Rosa’s Boiler Room'}
  const laundry=rosa08.lookup(name)
  if(laundry){route(...laundry.t.stops[laundry.z],name);walkTo='Rosa’s Coin Laundry'}
  const school=school06.lookup(name)
@@ -2439,6 +2442,13 @@ function action(name){
          h.dir=loadingWall.slope<0?5:7;center();loadingWall.choose(3);preparePaint('loading',loadingWall)
         }
        }
+       const boiler=boiler15.lookup(job)
+       if(boiler){
+        const [x,y]=boiler.stops[0]
+        if(Math.hypot(h.x-x,h.y-y)<.05){
+         h.dir=boiler.slope<0?5:7;center();boiler.choose(3);preparePaint('boiler',boiler)
+        }
+       }
        const laundry=rosa08.lookup(job)
        if(laundry){
         const {t,z}=laundry,[x,y]=t.stops[z]
@@ -2520,6 +2530,12 @@ function start(){
   ;[h.x,h.y]=t.stops[0]
   h.dir=t.slope<0?5:7;t.choose(3)
   center();preparePaint('plumbing',t)
+ }
+ else if(params.get('spot')==='boiler'){
+  const t=boiler15.surfaces.find(t=>t.id.toUpperCase()===zone)||boiler15.surfaces[0]
+  ;[h.x,h.y]=t.stops[0]
+  h.dir=t.slope<0?5:7;t.choose(3)
+  center();preparePaint('boiler',t)
  }
  else if(params.get('spot')==='keys'){
   const t=keys12.surfaces.find(t=>t.id.toUpperCase()===zone)||keys12.surfaces[0]
@@ -2902,7 +2918,7 @@ function attach(o,im,s,reset){
  if(reset){
   xy(im,(o.l+o.ox)*s+originX,(o.t+o.oy)*s+originY,o.layer.w*s,o.layer.h*s)
  }
- const spot=o.i===0&&o.p===0?salSpot01:o.i===1&&o.p===1?riveraSpot02:o.i===6&&o.p===2?ninoSpot03:o.i===0&&o.p===3?loadingOverlay:o.i===0&&o.p===1?plumbing13.overlay:o.i===0&&o.p===2?keys12.overlay:o.i===1&&o.p===0?bakery11.overlay:o.i===2&&o.p>=0?cypress10.overlays[o.p]:o.i===3&&o.p===0?handball09:o.i===5&&o.p===0?rosa08.overlay:o.i===5&&o.p===1?tony07:o.i===8?school06.overlays[o.p]:o.i===9?freight04.overlays[o.p]:o.i===7&&o.p===0?ramos05.overlay:null
+ const spot=o.i===0&&o.p===0?salSpot01:o.i===1&&o.p===1?riveraSpot02:o.i===6&&o.p===2?ninoSpot03:o.i===0&&o.p===3?loadingOverlay:o.i===0&&o.p===1?plumbing13.overlay:o.i===5&&o.p===2?boiler15.overlay:o.i===0&&o.p===2?keys12.overlay:o.i===1&&o.p===0?bakery11.overlay:o.i===2&&o.p>=0?cypress10.overlays[o.p]:o.i===3&&o.p===0?handball09:o.i===5&&o.p===0?rosa08.overlay:o.i===5&&o.p===1?tony07:o.i===8?school06.overlays[o.p]:o.i===9?freight04.overlays[o.p]:o.i===7&&o.p===0?ramos05.overlay:null
  if(spot){
   o.paintBox=spot.box
   if(reset&&o.tagged)o.inkBase=null
@@ -3365,6 +3381,10 @@ function target(a,b){
  if(plumbing&&pieces.some(o=>o.i===0&&o.p===1&&o.el&&!(o.open>.5))){
   action('plumbing'+plumbing.id);return
  }
+ const boiler=boiler15.target(u,v)
+ if(boiler&&pieces.some(o=>o.i===5&&o.p===2&&o.el&&!(o.open>.5))){
+  action('boiler'+boiler.id);return
+ }
  const locksmith=keys12.target(u,v)
  if(locksmith&&pieces.some(o=>o.i===0&&o.p===2&&o.el&&!(o.open>.5))){
   action('keys'+locksmith.id);return
@@ -3734,7 +3754,7 @@ const syncLCD=mountLCD()
    if(k==='m'||k==='M'){if(!shop85)mapToggle();return true}
    if(overview85||shop85)return false
    if(ramos05.pose){if(k==='Escape')ramos05.reverse();return true}
-   if(k==='Enter'&&hd){const yard=freight04.nearest(h.x,h.y),garage=ramos05.nearest(h.x,h.y),school=school06.nearest(h.x,h.y),tony=tony07.nearest(h.x,h.y),laundry=rosa08.nearest(h.x,h.y),court=handball09.nearest(h.x,h.y),residential=cypress10.nearest(h.x,h.y),bakery=bakery11.nearest(h.x,h.y),locksmith=keys12.nearest(h.x,h.y),plumbing=plumbing13.nearest(h.x,h.y),loadingWall=loading14.nearest(h.x,h.y);if(loadingWall)action(loadingWall);else if(plumbing)action(plumbing);else if(locksmith)action(locksmith);else if(bakery)action(bakery);else if(residential)action(residential);else if(court)action(court);else if(laundry)action(laundry);else if(tony)action(tony);else if(school)action(school);else if(garage)action(garage);else if(yard)action(yard);else if(h.x>=43&&h.x<45&&h.y<=-22&&h.y>=-35)action('nino'+Math.min(2,Math.floor((-22-h.y)*3/13)));else if(h.x>=-17.5&&h.x< -13.85&&h.y>=0&&h.y<2)action('rivera');else if(h.x>=7&&h.x<9&&h.y>=0&&h.y<1.6)action('brick');else if(nearSal())action(h.y< -5?'paint':'shop');return true}
+   if(k==='Enter'&&hd){const yard=freight04.nearest(h.x,h.y),garage=ramos05.nearest(h.x,h.y),school=school06.nearest(h.x,h.y),tony=tony07.nearest(h.x,h.y),laundry=rosa08.nearest(h.x,h.y),court=handball09.nearest(h.x,h.y),residential=cypress10.nearest(h.x,h.y),bakery=bakery11.nearest(h.x,h.y),locksmith=keys12.nearest(h.x,h.y),plumbing=plumbing13.nearest(h.x,h.y),loadingWall=loading14.nearest(h.x,h.y),boiler=boiler15.nearest(h.x,h.y);if(boiler)action(boiler);else if(loadingWall)action(loadingWall);else if(plumbing)action(plumbing);else if(locksmith)action(locksmith);else if(bakery)action(bakery);else if(residential)action(residential);else if(court)action(court);else if(laundry)action(laundry);else if(tony)action(tony);else if(school)action(school);else if(garage)action(garage);else if(yard)action(yard);else if(h.x>=43&&h.x<45&&h.y<=-22&&h.y>=-35)action('nino'+Math.min(2,Math.floor((-22-h.y)*3/13)));else if(h.x>=-17.5&&h.x< -13.85&&h.y>=0&&h.y<2)action('rivera');else if(h.x>=7&&h.x<9&&h.y>=0&&h.y<1.6)action('brick');else if(nearSal())action(h.y< -5?'paint':'shop');return true}
    if(k==='Escape'&&hd&&path.length&&!radio.open&&!pouch.open){stop();return true}
    if(k==='Home'){front();return true}
    return false
@@ -3751,5 +3771,5 @@ function pilotStreet(){return scene04.render()}
 function move85(dt){scene04.move(dt)}
 function target85(a,b){scene04.target(a,b)}
 
-Promise.all([salSpot01.ready,riveraSpot02.ready,ninoSpot03.ready,freight04.ready,ramos05.ready,school06.ready,tony07.ready,rosa08.ready,handball09.ready,cypress10.ready,bakery11.ready,keys12.ready,plumbing13.ready,loading14.ready,clothing.ready,flBags.ready,markerAtlas.decode(),sprayFront.decode(),sprayTop.decode(),salBack.decode(),salStand.decode(),scene04.prepareWriter(),...art.filter(Boolean).concat(scene04.sources).map(i=>i.decode())]).then(()=>dafIntro.loaded(start85)).catch(dafIntro.fail)
+Promise.all([salSpot01.ready,riveraSpot02.ready,ninoSpot03.ready,freight04.ready,ramos05.ready,school06.ready,tony07.ready,rosa08.ready,handball09.ready,cypress10.ready,bakery11.ready,keys12.ready,plumbing13.ready,loading14.ready,boiler15.ready,clothing.ready,flBags.ready,markerAtlas.decode(),sprayFront.decode(),sprayTop.decode(),salBack.decode(),salStand.decode(),scene04.prepareWriter(),...art.filter(Boolean).concat(scene04.sources).map(i=>i.decode())]).then(()=>dafIntro.loaded(start85)).catch(dafIntro.fail)
 </script></html>
