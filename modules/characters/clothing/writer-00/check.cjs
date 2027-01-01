@@ -1,0 +1,71 @@
+const fs=require('node:fs'),path=require('node:path')
+const parent=path.resolve(__dirname,'..')
+const setup=fs.readFileSync(path.join(parent,'check.cjs'),'utf8')
+ .replace("dir+'index.html'","dir+'play-writer-00.html'")
+ .replace("run(fs.readFileSync(__dirname+'/steps.js','utf8'))","run(extra)")
+ .replace('dumpPNG(){}',"dumpPNG(c,n){if(process.env.REVIEW)fs.writeFileSync('../'+n+'.png',c.toBuffer('image/png'))}")
+ .replace("append(){}","append(x){if(x.id)nodes[x.id]=x;if(x.width===1920)nodes.view=x;if(x.width===320)nodes.lcd=x}")
+const extra=`
+assert.equal(shop85,'clothing')
+assert.equal(scene04.state.zoom,2)
+assert.equal(scene04.h.x,4.5);assert.equal(scene04.h.y,1.5)
+assert.equal(scene04.h.dir,1)
+function press(x,y){
+ taps=[];clothing.paint()
+ const hit=taps.find(b=>x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h)
+ assert.ok(hit);hit.fn()
+}
+const slots00=JSON.stringify(data.slots)
+for(let n=0;n<192;n++){
+ const a=[n>>4&3,n>>2&3,n&3,n>>6]
+ assert.deepEqual(clothing.selection,a)
+ assert.equal(flBags.state.active,a[3])
+ if(n===0)press(915,35);else taps.find(t=>t.x===893).fn()
+}
+for(let bag00=0;bag00<3;bag00++){
+ press(500+bag00*160,414)
+ press(896,92)
+ assert.deepEqual(clothing.selection,[0,1,3,bag00])
+ press(816,92)
+ assert.deepEqual(clothing.selection,[2,2,3,bag00])
+ press(896,92)
+ press(700,494)
+ assert.equal(shop85,false)
+ assert.equal(flBags.state.active,bag00)
+ assert.equal(JSON.stringify(data.slots),slots00)
+ assert.deepEqual(JSON.parse(localStorage.getItem('fatlife.writer00.preview1')),clothing.selection)
+ scene04.render()
+ dumpPNG(document.getElementById('view'),'room'+bag00)
+ const lcd=document.getElementById('lcd')
+ assert.equal(document.getElementById('fl-map').hidden,false)
+ const center=()=>Array.from(lcd.getContext('2d').getImageData(160,160,1,1).data)
+ assert.deepEqual(center(),[239,38,18,255])
+ const map00=()=>Array.from(lcd.getContext('2d').getImageData(85,85,150,150).data).join(',')
+ const first00=map00()
+ scene04.jump(2);scene04.render()
+ assert.notEqual(map00(),first00);assert.deepEqual(center(),[239,38,18,255]);scene04.front()
+ for(const on of [false,true]){
+  pouch.open=on
+  const {x,y,w,h}=pouchRect()
+  assert.equal(w,on?262:220);assert.equal(h,on?145:144)
+  g.fillStyle='#938e80';g.fillRect(0,0,960,540)
+  showPouch();drawRadio()
+  const b=canvas(w,h);b.getContext('2d').drawImage(cv,-x,-y);dumpPNG(b,'ui'+bag00+on)
+ }
+ const y=[58,53,42][bag00]
+ for(let i=0;i<6;i++)assert.deepEqual(flBags.hit(54+22*(i%3),i<3?y:y+25),[52+31*(i%3),i<3?45:77])
+ for(let i=0;i<3;i++)assert.deepEqual(flBags.hit(117+7*i,y),[137+13*i,55])
+ assert.deepEqual(flBags.hit(146,y),[48,111])
+ assert.deepEqual(flBags.hit(106,y+48),[105,112])
+ const rect=pouchRect()
+ assert.ok(radio.clicks.some(c=>rect.x+190>=c.x&&rect.x+190<c.x+c.w&&rect.y+y>=c.y&&rect.y+y<c.y+c.h))
+ pouch.open=false
+ scene04.render()
+ assert.ok(scene04.buttons(880,35));assert.equal(shop85,'clothing')
+ press(500,171);press(500,255);press(500,331)
+ assert.deepEqual(clothing.selection,[0,0,0,bag00])
+}
+press(700,494)
+console.log('192 outfits, presets, three bags, UI, hit targets, centered moving LCD OK')
+`+fs.readFileSync(parent+'/writer-b/pages-check.cjs','utf8').split('for(let direction=0;')[1].split('\n`')[0].replace(/^/,'for(let direction=0;')
+new Function('require','__dirname','extra',setup)(require,parent,extra)
