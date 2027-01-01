@@ -229,3 +229,9 @@ Accesso diretto con play08.html?spot=freight&zona=f. Valori da a a f. Su c e f a
 Design Bible v2.93. Toccare BRAKES per A, i mattoni a destra per B e la porta dell’ufficio, la scala o il cartellone per C. B riusa le tre viste comunicanti, Alto, Basso e Tutta. C mantiene le proporzioni panoramiche. Fine salva e mostra il pezzo sulla passerella prima del rientro automatico. Esc inverte il tragitto durante la salita. Tre PNG indipendenti nelle chiavi fatlife.test.play08.ramos.05.a, .b e .c.
 
 Accesso diretto con play08.html?spot=ramos&zona=c. Valori da a a c. Per il dettaglio di B aggiungere &parte=1, &parte=2 o &parte=3. In simulazione Canvas verificati tap, viaggio, cambio di vista, disegno, proiezione e ripristino. Resta la prova su iPad. Pagina pubblica invariata.
+
+## 01/01/2027 · Spot 06 Public School · Approvato · Play 08.20
+
+Design Bible v2.94. Toccare i mattoni per raggiungere il fronte A, il cortile B, il muro C a destra del portale o il fianco est D. B ha tre dettagli comunicanti con Alto e Basso. Tutta mostra lo stesso disegno in un’unica vista. Fine salva la tela trasparente e la mostra in strada. Chiavi da fatlife.test.play08.school.06.a a .d.
+
+Accesso diretto con play08.html?spot=school&zona=b dopo PRESS START. Valori da a a d. Per il dettaglio di B aggiungere &parte=1, &parte=2 o &parte=3. Accesso diretto alla seconda porzione, selezione in strada, riproiezione e ripristino verificati in simulazione Canvas. Prova fisica su iPad ancora aperta.

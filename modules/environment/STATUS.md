@@ -174,3 +174,9 @@ Base c1d31e9, Design Bible v2.93. Livello v7-0. A sulle lamelle BRAKES, B sul fi
 Accesso al tetto tramite l’ufficio, uscita dalla botola, traversata, scala e passerella. Percorso guidato in entrambi i sensi. La coordinata di navigazione a terra resta all’ufficio durante il tragitto. La camera segue il writer a 2×. Il modulo di Freight Yard espone le funzioni comuni di visualizzazione e composizione dei disegni di uno stesso edificio.
 
 Dopo node build.mjs eseguire node modules/environment/ramos-spot05/check.cjs e i quattro controlli precedenti con @napi-rs/canvas. Simulati i cinque accessi, il passaggio in quota, la discesa, il salvataggio, la riapertura e il ritorno nei dieci settori. Da verificare in Safari su iPad. Nessuna pubblicazione.
+
+## 01/01/2027 · Spot 06 Public School · Approvato · Play 08.20
+
+Base 85b48e6, Design Bible v2.94. Su v8-1 si dipingono A sul fronte e B nel cortile. Su v8-0 si dipingono C a destra del portale e D sul fianco est. Il contorno di D segue il fogliame. Usare la stessa maschera per il tocco e la vernice. Ogni corpo ha una sola proiezione che conserva entrambi i lavori. Per la visibilità usare i 14 moduli effettivi del corpo principale.
+
+Dopo node build.mjs eseguire node modules/environment/school-spot06/check.cjs e i cinque controlli precedenti con @napi-rs/canvas. Verificati in simulazione i sei punti di arrivo, il tocco in strada, il disegno su Tutta, le proiezioni e il ripristino delle quattro tele. Restano da provare su iPad i margini vicino all’albero e il passaggio fra gli arredi del cortile.
