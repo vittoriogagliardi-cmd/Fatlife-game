@@ -283,7 +283,7 @@ function clipPropGround(q,id,dock){
 
 // Play 08.4 · coordinates are relative to the owning block. Each stop has a
 // separate writer landing point, a solid base, and independently sorted extras.
-function createPiazzali({sites,solids,pieces,coverage,behind,layer,curb,section,W,H}){
+function createPiazzali({van,sites,solids,pieces,coverage,behind,layer,curb,section,W,H}){
  const atlas=[[0,0,96,194],[200,0,63,173],[400,0,89,184],[600,0,82,192],[0,210,104,196],[200,210,89,192],[400,210,77,185],[600,210,82,173],[0,420,99,191],[200,420,68,181],[400,420,91,189],[600,420,83,193],[0,630,99,78],[160,630,68,94],[320,630,37,58],[480,630,130,79],[640,630,122,63]]
  const sizes={"metro":[2.1,4.36,480,360],"ice":[4.25,1.79,480,560],"news":[2.08,1.28,480,430],"phone":[0.63,1.55,480,430],"van":[1.64,4.02,480,430],"piragua":[1.12,0.58,480,430],"hotdog":[1.33,0.68,480,430],"fruit":[2.16,0.93,480,430],"photo":[1.44,0.86,480,430],"cargo":[1.703125,4.0234375,480,512]}
  const stops=[
@@ -400,6 +400,8 @@ function createPiazzali({sites,solids,pieces,coverage,behind,layer,curb,section,
        if(person){q.save();q.globalAlpha=.38}
        q.drawImage(base&&key==='phone'?phoneArt():images[base?key:'extras'],...rect,dx,dy,w,h)
        if(person)q.restore()
+       // Composite before the existing occlusion and walk-behind masks.
+       if(base&&key==='van'&&van)van.draw(q,dx,dy,images.van,layer)
        if(!clip)return
        q.save();q.globalCompositeOperation='destination-out'
        for(const o of cover){
@@ -447,5 +449,9 @@ function createPiazzali({sites,solids,pieces,coverage,behind,layer,curb,section,
      list.splice(index,0,item)
    }
  }
- return {views,init,insert,images:Object.values(images)}
+ function vanTarget(x,y){
+   const p=rows.find(p=>p.base&&p.key==='van')
+   if(p&&!(p.open>.5)&&van)return van.target(x-p.X,y-p.Y)
+ }
+ return {views,init,insert,vanTarget,images:Object.values(images)}
 }

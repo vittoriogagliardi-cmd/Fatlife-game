@@ -1,4 +1,4 @@
-FAT LIFE   /   PLAY 08.32   /   MOTT HAVEN   /   1 GENNAIO 2027
+FAT LIFE   /   PLAY 08.33   /   MOTT HAVEN   /   1 GENNAIO 2027
 
 Estrai tutta la cartella e apri play08.html in orizzontale. Alcuni browser
 limitano le risorse locali. In tal caso, dalla cartella estratta esegui
@@ -25,6 +25,16 @@ Spot 15     http://127.0.0.1:8080/play08.html?spot=boiler&zona=a
 Spot 16     http://127.0.0.1:8080/play08.html?spot=willow&zona=a
 Spot 17     http://127.0.0.1:8080/play08.html?spot=leon&zona=a
 Spot 18     http://127.0.0.1:8080/play08.html?spot=sound&zona=a
+Spot 19     http://127.0.0.1:8080/play08.html?spot=van
+
+SPOT 19   /   FURGONE DI RAMOS AUTO
+A Q05 tocca la portiera (A) o il vano di carico (B) del furgone giallo.
+Invio vicino al mezzo apre il lato più vicino. Con Tutta puoi dipingere
+un unico pezzo sulla fiancata. Passa da A a B senza perdere i tratti.
+Premi Fine per vedere il pezzo in strada. Il disegno viene conservato
+nello stesso browser e allo stesso indirizzo.
+Il link sopra apre Tutta dopo PRESS START. Aggiungi &zona=a o &zona=b
+per entrare direttamente in un dettaglio.
 
 SPOT 18   /   SOUND CITY RECORDS
 Su Sound Avenue tocca il legno sotto le copertine (A) o sotto i vinili (B).

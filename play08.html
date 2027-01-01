@@ -1,5 +1,5 @@
 <!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>FAT LIFE · PLAY 08.32 · Mott Haven · 2×</title>
+<title>FAT LIFE · PLAY 08.33 · Mott Haven · 2×</title>
 <style>:root{--fl-system-font:Helvetica, "Helvetica Neue", Arial, sans-serif}button,select,input,textarea{font-family:var(--fl-system-font)}*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#100c1e;color:#ffe4ad;font:700 14px Helvetica, "Helvetica Neue", Arial, sans-serif;text-align:center}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}main{position:fixed;transform-origin:center}canvas{width:100%;height:100%;display:block;cursor:pointer}aside{position:fixed;top:76%;left:5%;width:90%;pointer-events:none;line-height:1.6}
 #screen1{position:relative;z-index:2;-webkit-touch-callout:none}
 #district05{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict;background:#1a1626}
@@ -236,7 +236,7 @@ const dafIntro=(()=>{
 <script src="modules/characters/static100/residents.js?v=084"></script>
 <script src="modules/props/v3/quartiere.js?v=084"></script>
 <script src="modules/props/v3/margini.js"></script>
-<script src="modules/props/v3/props.js?v=d48fd61"></script>
+<script src="modules/props/v3/props.js?v=0833"></script>
 <script src="modules/characters/clothing/writer-00/wardrobe.js?v=087"></script>
 <script src="modules/characters/clothing/writer-00/inventory.js?v=0810"></script>
 <script src="modules/characters/clothing/camerino-06g/portrait.js?v=087"></script>
@@ -262,6 +262,7 @@ const dafIntro=(()=>{
 <script src="modules/environment/willow-spot16/spot.js?v=0830"></script>
 <script src="modules/environment/leon-spot17/spot.js?v=0831"></script>
 <script src="modules/environment/sound-spot18/spot.js?v=0832"></script>
+<script src="modules/environment/van-spot19/spot.js?v=0833"></script>
 <script>
 
 const policeEnabled=false
@@ -2293,6 +2294,7 @@ function action(name){
  if(willow){route(...willow.stops[0],name);walkTo='Willow Playground'}
  const leon=leon17.lookup(name)
  if(leon){route(...leon.stops[0],name);walkTo='Leon’s Barber Shop'}
+ if(/^van[01]$/.test(name)){route(...van19.stops[Number(name[3])],name);walkTo='il furgone di Ramos'}
  const sound=sound18.lookup(name)
  if(sound){route(...sound.stops[0],name);walkTo='Sound City Records'}
  const laundry=rosa08.lookup(name)
@@ -2472,6 +2474,12 @@ function action(name){
          h.dir=leon.slope<0?5:7;center();leon.choose(3);preparePaint('leon',leon)
         }
        }
+       if(/^van[01]$/.test(job)){
+        const index=Number(job[3]),[x,y]=van19.stops[index]
+        if(Math.hypot(h.x-x,h.y-y)<.05){
+         h.dir=5;center();van19.choose(index);preparePaint('van',van19)
+        }
+       }
        const sound=sound18.lookup(job)
        if(sound){
         const [x,y]=sound.stops[0]
@@ -2578,6 +2586,12 @@ function start(){
   ;[h.x,h.y]=t.stops[0]
   h.dir=t.slope<0?5:7;t.choose(3)
   center();preparePaint('leon',t)
+ }
+ else if(params.get('spot')==='van'){
+  const i=zone==='A'?0:zone==='B'?1:2
+  ;[h.x,h.y]=van19.stops[i===0?0:1]
+  h.dir=5;van19.choose(i)
+  center();preparePaint('van',van19)
  }
  else if(params.get('spot')==='sound'){
   const t=sound18.surfaces.find(t=>t.id.toUpperCase()===zone)||sound18.surfaces[0]
@@ -3421,6 +3435,8 @@ function target(a,b){
  }
  if(nearSal()&&h.y< -4.95&&u>=1330&&u<=1655&&v>u*.5-1307&&v<u*.5-1048){action('paint');return}
  if(ramos05.pose)return
+ const vanJob=piazze.vanTarget(2*a-Math.round(tx),2*b-Math.round(ty))
+ if(vanJob){action(vanJob);return}
  const loadingWall=loading14.target(u,v)
  if(loadingWall&&pieces.some(o=>o.i===0&&o.p===3&&o.el&&!(o.open>.5))){
   action('loading'+loadingWall.id);return
@@ -3642,7 +3658,7 @@ function trialMenu(){
 }
 
  // The V3 prop footprints are installed before building the walkable grid.
- const piazze=createPiazzali({sites,solids,pieces,coverage,behind,layer,curb,W,H,section(){
+ const piazze=createPiazzali({van:van19,sites,solids,pieces,coverage,behind,layer,curb,W,H,section(){
    const s=scale()
    if(auraSize!==s)makeMask(s)
    return [auraMask,auraMask.width/density,auraMask.height/density,auraShape.cy*s]
@@ -3814,7 +3830,7 @@ const syncLCD=mountLCD()
    if(k==='m'||k==='M'){if(!shop85)mapToggle();return true}
    if(overview85||shop85)return false
    if(ramos05.pose){if(k==='Escape')ramos05.reverse();return true}
-   if(k==='Enter'&&hd){const yard=freight04.nearest(h.x,h.y),garage=ramos05.nearest(h.x,h.y),school=school06.nearest(h.x,h.y),tony=tony07.nearest(h.x,h.y),laundry=rosa08.nearest(h.x,h.y),court=handball09.nearest(h.x,h.y),residential=cypress10.nearest(h.x,h.y),bakery=bakery11.nearest(h.x,h.y),locksmith=keys12.nearest(h.x,h.y),plumbing=plumbing13.nearest(h.x,h.y),loadingWall=loading14.nearest(h.x,h.y),boiler=boiler15.nearest(h.x,h.y),willow=willow16.nearest(h.x,h.y),leon=leon17.nearest(h.x,h.y),sound=sound18.nearest(h.x,h.y);if(sound)action(sound);else if(leon)action(leon);else if(willow)action(willow);else if(boiler)action(boiler);else if(loadingWall)action(loadingWall);else if(plumbing)action(plumbing);else if(locksmith)action(locksmith);else if(bakery)action(bakery);else if(residential)action(residential);else if(court)action(court);else if(laundry)action(laundry);else if(tony)action(tony);else if(school)action(school);else if(garage)action(garage);else if(yard)action(yard);else if(h.x>=43&&h.x<45&&h.y<=-22&&h.y>=-35)action('nino'+Math.min(2,Math.floor((-22-h.y)*3/13)));else if(h.x>=-17.5&&h.x< -13.85&&h.y>=0&&h.y<2)action('rivera');else if(h.x>=7&&h.x<9&&h.y>=0&&h.y<1.6)action('brick');else if(nearSal())action(h.y< -5?'paint':'shop');return true}
+   if(k==='Enter'&&hd){const yard=freight04.nearest(h.x,h.y),garage=ramos05.nearest(h.x,h.y),school=school06.nearest(h.x,h.y),tony=tony07.nearest(h.x,h.y),laundry=rosa08.nearest(h.x,h.y),court=handball09.nearest(h.x,h.y),residential=cypress10.nearest(h.x,h.y),bakery=bakery11.nearest(h.x,h.y),locksmith=keys12.nearest(h.x,h.y),plumbing=plumbing13.nearest(h.x,h.y),loadingWall=loading14.nearest(h.x,h.y),boiler=boiler15.nearest(h.x,h.y),willow=willow16.nearest(h.x,h.y),leon=leon17.nearest(h.x,h.y),sound=sound18.nearest(h.x,h.y),van=van19.nearest(h.x,h.y);if(van)action(van);else if(sound)action(sound);else if(leon)action(leon);else if(willow)action(willow);else if(boiler)action(boiler);else if(loadingWall)action(loadingWall);else if(plumbing)action(plumbing);else if(locksmith)action(locksmith);else if(bakery)action(bakery);else if(residential)action(residential);else if(court)action(court);else if(laundry)action(laundry);else if(tony)action(tony);else if(school)action(school);else if(garage)action(garage);else if(yard)action(yard);else if(h.x>=43&&h.x<45&&h.y<=-22&&h.y>=-35)action('nino'+Math.min(2,Math.floor((-22-h.y)*3/13)));else if(h.x>=-17.5&&h.x< -13.85&&h.y>=0&&h.y<2)action('rivera');else if(h.x>=7&&h.x<9&&h.y>=0&&h.y<1.6)action('brick');else if(nearSal())action(h.y< -5?'paint':'shop');return true}
    if(k==='Escape'&&hd&&path.length&&!radio.open&&!pouch.open){stop();return true}
    if(k==='Home'){front();return true}
    return false
@@ -3831,5 +3847,5 @@ function pilotStreet(){return scene04.render()}
 function move85(dt){scene04.move(dt)}
 function target85(a,b){scene04.target(a,b)}
 
-Promise.all([salSpot01.ready,riveraSpot02.ready,ninoSpot03.ready,freight04.ready,ramos05.ready,school06.ready,tony07.ready,rosa08.ready,handball09.ready,cypress10.ready,bakery11.ready,keys12.ready,plumbing13.ready,loading14.ready,boiler15.ready,willow16.ready,leon17.ready,sound18.ready,clothing.ready,flBags.ready,markerAtlas.decode(),sprayFront.decode(),sprayTop.decode(),salBack.decode(),salStand.decode(),scene04.prepareWriter(),...art.filter(Boolean).concat(scene04.sources).map(i=>i.decode())]).then(()=>dafIntro.loaded(start85)).catch(dafIntro.fail)
+Promise.all([salSpot01.ready,riveraSpot02.ready,ninoSpot03.ready,freight04.ready,ramos05.ready,school06.ready,tony07.ready,rosa08.ready,handball09.ready,cypress10.ready,bakery11.ready,keys12.ready,plumbing13.ready,loading14.ready,boiler15.ready,willow16.ready,leon17.ready,sound18.ready,van19.ready,clothing.ready,flBags.ready,markerAtlas.decode(),sprayFront.decode(),sprayTop.decode(),salBack.decode(),salStand.decode(),scene04.prepareWriter(),...art.filter(Boolean).concat(scene04.sources).map(i=>i.decode())]).then(()=>dafIntro.loaded(start85)).catch(dafIntro.fail)
 </script></html>
