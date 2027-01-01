@@ -143,3 +143,8 @@ Vittorio approva le tre posizioni Q04, Q11, Q12 della prova a 2× senza ombre al
 Le tre coppie approvate sono in gioco sui muri perimetrali di [Cypress Q04](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&zona=Q04), [Plumbing Q11](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&zona=Q11) e [Ramos Q12](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&zona=Q12), senza ombra alla base. Il telefono singolo P05 rimane a Rivera. Le dodici postazioni sono raggiungibili da Mappa → Viste → Piazzali.
 
 Il motore mantiene 294 elementi V3, 167 ingombri di Props e 400 volumi complessivi di collisione. Il controllo dei percorsi ha coperto 660 tragitti e 4.931 segmenti senza interruzioni. Verificare su iPad gli appoggi di cassette e cartoni a Rivera, le trasparenze del carrello P36, le sedute e il passaggio con le tre borse vicino alle cabine.
+
+
+## 01/01/2027 · Fototessera Q09 · Da approvare
+
+Spostate la cabina e la coppia da Sound Avenue al piazzale della Public School (17,85 · −7,50). Vista Q09 aggiornata, metro e accessi invariati. Build locale 08.7, 400 ingombri, 610 tragitti riusciti incluso l’avvicinamento frontale e laterale, undici percorsi mobili liberi. Preview Fototessera-Scuola-2x.jpg. Verificare su iPad dopo la prossima pubblicazione con cache aggiornata di props.js.
