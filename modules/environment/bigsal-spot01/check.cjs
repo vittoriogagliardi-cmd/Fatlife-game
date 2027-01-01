@@ -9,6 +9,21 @@ function load(){
 }
 process.chdir('dist')
 async function test(){
+ // Model browser load events independently of the native Canvas decoder.
+ const wait=vm.runInNewContext(code.split('const salSpot01=')[0]+';waitForGameImage',{EventTarget})
+ const cached=Object.assign(new EventTarget(),{complete:true,naturalWidth:960,naturalHeight:540})
+ await wait(cached)
+ const pending=Object.assign(new EventTarget(),{complete:false,src:'wall.webp'})
+ const ready=wait(pending)
+ Object.assign(pending,{complete:true,naturalWidth:960,naturalHeight:540})
+ pending.dispatchEvent(new Event('load'))
+ await ready
+ const missing=Object.assign(new EventTarget(),{complete:false,src:'missing.webp'})
+ const failed=wait(missing)
+ missing.dispatchEvent(new Event('error'))
+ await assert.rejects(failed,/missing\.webp/)
+ missing.complete=true
+ await assert.rejects(wait(missing),/missing\.webp/)
  const spot=load()
  await spot.ready
  assert.equal(spot.saved,null)

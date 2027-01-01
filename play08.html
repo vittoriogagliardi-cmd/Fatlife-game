@@ -1,5 +1,5 @@
 <!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>FAT LIFE · PLAY 08.33 · Mott Haven · 2×</title>
+<title>FAT LIFE · PLAY 08.34 · Mott Haven · 2×</title>
 <style>:root{--fl-system-font:Helvetica, "Helvetica Neue", Arial, sans-serif}button,select,input,textarea{font-family:var(--fl-system-font)}*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#100c1e;color:#ffe4ad;font:700 14px Helvetica, "Helvetica Neue", Arial, sans-serif;text-align:center}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}main{position:fixed;transform-origin:center}canvas{width:100%;height:100%;display:block;cursor:pointer}aside{position:fixed;top:76%;left:5%;width:90%;pointer-events:none;line-height:1.6}
 #screen1{position:relative;z-index:2;-webkit-touch-callout:none}
 #district05{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict;background:#1a1626}
@@ -245,7 +245,7 @@ const dafIntro=(()=>{
 <script src="modules/characters/clothing/play08.js?v=087"></script>
 <script src="modules/ui/spray24/reserve.js?v=0814"></script>
 <script src="modules/ui/spray24/counter.js?v=0814"></script>
-<script src="modules/environment/bigsal-spot01/spot.js?v=0830"></script><script src="modules/environment/rivera-spot02/spot.js?v=0816"></script>
+<script src="modules/environment/bigsal-spot01/spot.js?v=0834"></script><script src="modules/environment/rivera-spot02/spot.js?v=0816"></script>
 <script src="modules/environment/nino-spot03/spot.js?v=0817"></script>
 <script src="modules/environment/freight-spot04/spot.js?v=0819"></script>
 <script src="modules/environment/ramos-spot05/spot.js?v=0819"></script>
@@ -3847,5 +3847,14 @@ function pilotStreet(){return scene04.render()}
 function move85(dt){scene04.move(dt)}
 function target85(a,b){scene04.target(a,b)}
 
-Promise.all([salSpot01.ready,riveraSpot02.ready,ninoSpot03.ready,freight04.ready,ramos05.ready,school06.ready,tony07.ready,rosa08.ready,handball09.ready,cypress10.ready,bakery11.ready,keys12.ready,plumbing13.ready,loading14.ready,boiler15.ready,willow16.ready,leon17.ready,sound18.ready,van19.ready,clothing.ready,flBags.ready,markerAtlas.decode(),sprayFront.decode(),sprayTop.decode(),salBack.decode(),salStand.decode(),scene04.prepareWriter(),...art.filter(Boolean).concat(scene04.sources).map(i=>i.decode())]).then(()=>dafIntro.loaded(start85)).catch(dafIntro.fail)
+// Keep the full set of assets, including direct entry to any editor.
+// Only the writer and the initial inventory need eager decoding.
+const backgrounds85=[salSpot01,riveraSpot02,ninoSpot03,freight04,ramos05,school06,
+ tony07,rosa08,handball09,cypress10,bakery11,keys12,plumbing13,loading14,
+ boiler15,willow16,leon17,sound18,van19]
+const images85=[markerAtlas,sprayFront,sprayTop,salBack,salStand,...art.filter(Boolean),...scene04.sources]
+Promise.all([
+ ...backgrounds85.map(spot=>spot.ready),clothing.ready,flBags.ready,scene04.prepareWriter(),
+ ...images85.map(waitForGameImage)
+]).then(()=>dafIntro.loaded(start85)).catch(dafIntro.fail)
 </script></html>

@@ -1,3 +1,20 @@
+// Wait for the file without forcing the browser to decode every bitmap
+// simultaneously. drawImage can decode the background on first use.
+function waitForGameImage(image){
+ if(typeof EventTarget==='undefined'||!(image instanceof EventTarget))return image.decode()
+ return new Promise((resolve,reject)=>{
+  const finish=()=>{
+   image.removeEventListener('load',finish)
+   image.removeEventListener('error',finish)
+   if(image.naturalWidth&&image.naturalHeight)resolve()
+   else reject(new Error('Immagine non disponibile: '+image.src.slice(0,120)))
+  }
+  if(image.complete)return finish()
+  image.addEventListener('load',finish)
+  image.addEventListener('error',finish)
+ })
+}
+
 // The slope selects a front (+1/2) or side (-1/2) facade. The editor and
 // hit-test use the same union of rectangles in local ink coordinates.
 function createPaintSpot({key,background,editor,face,regions,cm,slope=.5,holes=[],coverBase=false}){
@@ -12,11 +29,11 @@ function createPaintSpot({key,background,editor,face,regions,cm,slope=.5,holes=[
    if(!src?.startsWith('data:image/png;base64,'))return
    const image=new Image()
    image.src=src
-   await image.decode()
+   await waitForGameImage(image)
    if(image.naturalWidth===editor.w&&image.naturalHeight===editor.h)saved=image
   }catch{ /* Storage unavailable or an invalid image. Keep the rest of the game playable. */ }
  }
- const ready=Promise.all([art.decode(),restore()])
+ const ready=Promise.all([waitForGameImage(art),restore()])
  function hit(x,y){
   const u=(x-face.x)/face.w,v=(y-face.y-slope*(x-face.x))/face.h
   return u>=0&&u<1&&v>=0&&v<1&&inside(u*editor.w,v*editor.h)

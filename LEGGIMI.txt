@@ -1,4 +1,4 @@
-FAT LIFE   /   PLAY 08.33   /   MOTT HAVEN   /   1 GENNAIO 2027
+FAT LIFE   /   PLAY 08.34   /   MOTT HAVEN   /   1 GENNAIO 2027
 
 Estrai tutta la cartella e apri play08.html in orizzontale. Alcuni browser
 limitano le risorse locali. In tal caso, dalla cartella estratta esegui
@@ -7,6 +7,8 @@ limitano le risorse locali. In tal caso, dalla cartella estratta esegui
 
 Partita     http://127.0.0.1:8080/play08.html
 Big Sal     http://127.0.0.1:8080/play08.html?shop=sal
+Clothing    http://127.0.0.1:8080/play08.html?clothing=06g
+Fototessera http://127.0.0.1:8080/play08.html?zona=Q09
 Spot 01     http://127.0.0.1:8080/play08.html?spot=sal
 Spot 02     http://127.0.0.1:8080/play08.html?spot=rivera
 Spot 03     http://127.0.0.1:8080/play08.html?spot=nino
@@ -197,11 +199,13 @@ Il borsone conserva le scelte. Tocca lo strumento attivo per riporlo.
 La build include i file di gioco e le dipendenze grafiche, insieme al
 codice sorgente necessario a rigenerare dist con node build.mjs.
 Il test node modules/characters/clothing/check.cjs richiede @napi-rs/canvas.
-Base eb9f5f4. Big Sal’s 06 e Consumo 01 approvati.
+Base a30ca68. Gioco completo con 19 spot e 49 superfici.
+Per verificare le vie di accesso dopo la build usa
+node --expose-gc modules/characters/clothing/check.cjs --routes
 Il comando node modules/ui/spray24/check-wall.cjs verifica i doppioni e le 192
 combinazioni di tinte e posti con la stessa dipendenza e con pngjs.
 
-PROVA DEI MARKER
+PROVA DEI MARKER NEL PACCHETTO LOCALE 08.33
 Apri marker.html, tocca uno dei quattro nomi e scegli Gioca con questo marker.
 Con il server locale apri http://127.0.0.1:8080/marker.html
 Il selettore del borsone mostra in anteprima i tre interni. Il borsone
@@ -228,7 +232,7 @@ Gli otto cerchi indicano i colori che hai nel borsone.
 Per scegliere un ugello, esci dal negozio e apri la tasca del borsone.
 
 CONSUMO 01
-Sulla serranda tieni premuto per spruzzare. Il tempo scorre anche quando
+In ogni spot tieni premuto per spruzzare. Il tempo scorre anche quando
 il dito è fermo. Rilascia per interrompere. Annulla rimuove il tratto
 senza restituire la vernice. Il selettore dei tappini è nella tasca anteriore.
 Skinny 90 s, Original 60 s, Soft New York 50 s, Fat Pink 40 s, Astro Fat 30 s.

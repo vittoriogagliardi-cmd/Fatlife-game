@@ -30,7 +30,7 @@ const wardrobe=[
 const fitting=readFileSync(new URL(clothingRoot+'play08.js',source),'utf8')
 if (!fitting.includes('fatlife.play08.wardrobe.v1') || /__[A-Z]+__/.test(fitting) ||
     !html.includes('clothing.restore(saved)') || !html.includes('clothing.up(e)') ||
-    html.includes('flCloset') || !html.includes('PLAY 08.33')) throw Error('Play 08.33: verificare integrazione 06G')
+    html.includes('flCloset') || !html.includes('PLAY 08.34')) throw Error('Play 08.34: verificare integrazione 06G')
 for(const [,body] of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(body)
 if (scripts.length !== required.length || !required.every((path, i) => scripts[i] === path)) {
   throw new Error('Play 08: controllare gli script e il loro ordine in play08.html')
@@ -61,19 +61,19 @@ const ids = [...residents.matchAll(/\["(S\d{3})",/g)].map(m => m[1].split('?')[0
 const views = [...residents.matchAll(/"id":"N(\d{2})","site":(\d+),/g)]
 if (ids.length !== 100 || ids.some((id, i) => id !== 'S' + String(i + 1).padStart(3, '0')) ||
     views.length !== 10 || views.some(([, id, site], i) => Number(id) !== i + 1 || Number(site) !== i)) {
-  throw new Error('Play 08.33: verificare gli NPC S001–S100 e le viste N01–N10')
+  throw new Error('Play 08.34: verificare gli NPC S001–S100 e le viste N01–N10')
 }
 const introRoot = 'modules/ui/uncle-daf/'
 const intro = readFileSync(new URL(introRoot + 'splash.html', source), 'utf8')
 const introAssets = ['haven.webp','title0.webp','title1.webp','title2.webp','start.png','train.webp','electric-yard.wav']
 if (!html.includes(intro.trim()) || !html.includes('dafIntro.loaded(start85)') ||
     !introAssets.every(file => intro.includes("'"+file+"'"))) {
-  throw new Error('Play 08.33: verificare Skyline 02 e Electric Yard')
+  throw new Error('Play 08.34: verificare Skyline 02 e Electric Yard')
 }
 const squares = ['metro','ice','news','phone','van','piragua','hotdog','fruit','photo','cargo','extras'].map(n=>'play084/'+n+'.webp')
 const lcdCase = 'modules/ui/lcd01/case.png'
 if (!html.includes("shell.src='"+lcdCase+"'") || !html.includes("const syncLCD=mountLCD()")) {
-  throw Error('Play 08.33: controllare scocca e avvio della minimappa')
+  throw Error('Play 08.34: controllare scocca e avvio della minimappa')
 }
 const paths = ['modules/environment/van-spot19/side.webp',...[...'ab'].map(n=>'modules/environment/sound-spot18/'+n+'.webp'),...[...'ab'].map(n=>'modules/environment/leon-spot17/'+n+'.webp'),...[...'abc'].map(n=>'modules/environment/willow-spot16/'+n+'.webp'),...[...'ab'].map(n=>'modules/environment/boiler-spot15/'+n+'.webp'),...[...'abc'].map(n=>'modules/environment/loading-spot14/'+n+'.webp'),...[...'ab'].map(n=>'modules/environment/plumbing-spot13/'+n+'.webp'),...[...'ab'].map(n=>'modules/environment/keys-spot12/'+n+'.webp'),...[...'abcd'].map(n=>'modules/environment/bakery-spot11/'+n+'.webp'),...[...'abcdef'].map(n=>'modules/environment/cypress-spot10/'+n+'.webp'),'modules/environment/handball-spot09/wall.webp',...[...'abcd'].map(n=>'modules/environment/rosa-spot08/'+n+'.webp'),'modules/environment/clothing-spot07/wall.webp',...[...'abcd'].map(n=>'modules/environment/school-spot06/'+n+'.webp'),...[...'abc'].map(n=>'modules/environment/ramos-spot05/'+n+'.webp'),...[...'abcdef'].map(n=>'modules/environment/freight-spot04/'+n+'.webp'),'modules/environment/nino-spot03/wall.webp','modules/environment/rivera-spot02/wall.webp','modules/environment/bigsal-spot01/wall.webp','modules/ui/marker/master.png',...['front','top','sal','stand'].map(n=>'modules/ui/spray24/'+n+'.png'),...closedBags, ...wardrobe, lcdCase, ...squares, ...scripts, ...images, ...propImages, castRoot + 'residents.webp', ...introAssets.map(name=>introRoot+'skyline/'+name)]
 for (const path of paths) {
@@ -86,4 +86,4 @@ for (const path of paths) {
   copyFileSync(new URL(path, source), target)
 }
 copyFileSync(source, new URL('index.html', output))
-console.log('Play 08.33 · dist/index.html ·', scripts.length, 'script ·', images.length, 'livelli HD ·', propImages.length, 'immagini Props V3 · 1 atlante NPC · 11 immagini piazzali · minimappa LCD · Skyline 02 + Electric Yard · Camerino 06G · 3 look · 17 risorse guardaroba · 3 borsoni frontali · 24 spray · otto posti · un marker · Big Sal’s 06 · consumo per tappino · Spot 01 Big Sal · Spot 02 Rivera · Spot 03 Nino’s A/B/C e Tutta · Spot 04 Freight Yard A–F · Spot 05 Ramos Auto A–C · Spot 06 Public School A–D · Spot 07 Clothing A/B e Tutta · Spot 08 Rosa’s A–D · Spot 09 Handball & Hoops A/B/C e Tutta · Spot 10 Cypress Court A–F · Spot 11 Mott Haven Bakery A–D · Spot 12 Keys A/B · Spot 13 Bronx Plumbing Supply A/B · Spot 14 Big Sal’s Loading Yard A/B/C · Spot 15 Rosa’s Boiler Room A/B · Spot 16 Willow Playground A/B/C · Spot 17 Leon’s Barber Shop A/B · Spot 18 Sound City Records A/B · Spot 19 Furgone di Ramos A/B e Tutta')
+console.log('Play 08.34 · dist/index.html ·', scripts.length, 'script ·', images.length, 'livelli HD ·', propImages.length, 'immagini Props V3 · 1 atlante NPC · 11 immagini piazzali · minimappa LCD · Skyline 02 + Electric Yard · Camerino 06G · 3 look · 17 risorse guardaroba · 3 borsoni frontali · 24 spray · otto posti · un marker · Big Sal’s 06 · consumo per tappino · Spot 01 Big Sal · Spot 02 Rivera · Spot 03 Nino’s A/B/C e Tutta · Spot 04 Freight Yard A–F · Spot 05 Ramos Auto A–C · Spot 06 Public School A–D · Spot 07 Clothing A/B e Tutta · Spot 08 Rosa’s A–D · Spot 09 Handball & Hoops A/B/C e Tutta · Spot 10 Cypress Court A–F · Spot 11 Mott Haven Bakery A–D · Spot 12 Keys A/B · Spot 13 Bronx Plumbing Supply A/B · Spot 14 Big Sal’s Loading Yard A/B/C · Spot 15 Rosa’s Boiler Room A/B · Spot 16 Willow Playground A/B/C · Spot 17 Leon’s Barber Shop A/B · Spot 18 Sound City Records A/B · Spot 19 Furgone di Ramos A/B e Tutta')
