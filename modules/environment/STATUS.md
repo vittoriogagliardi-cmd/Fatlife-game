@@ -180,3 +180,15 @@ Dopo node build.mjs eseguire node modules/environment/ramos-spot05/check.cjs e i
 Base 85b48e6, Design Bible v2.94. Su v8-1 si dipingono A sul fronte e B nel cortile. Su v8-0 si dipingono C a destra del portale e D sul fianco est. Il contorno di D segue il fogliame. Usare la stessa maschera per il tocco e la vernice. Ogni corpo ha una sola proiezione che conserva entrambi i lavori. Per la visibilità usare i 14 moduli effettivi del corpo principale.
 
 Dopo node build.mjs eseguire node modules/environment/school-spot06/check.cjs e i cinque controlli precedenti con @napi-rs/canvas. Verificati in simulazione i sei punti di arrivo, il tocco in strada, il disegno su Tutta, le proiezioni e il ripristino delle quattro tele. Restano da provare su iPad i margini vicino all’albero e il passaggio fra gli arredi del cortile.
+
+## 01/01/2027 · Spot 07 Clothing · Approvato · Play 08.21
+
+Base e5b062c, Design Bible v2.95. Livello v5-1. Sul fianco di Tony’s Shoe Repair, A corrisponde ai mattoni e B alla serranda chiusa. La tela condivisa segue la pendenza −½. La guida in ferro separa i materiali e lascia proseguire il gesto. Mascherare anche il lucchetto, il cassonetto e lo zoccolo. Il negozio, la serranda semiaperta e il suo contenuto restano liberi.
+
+Dopo node build.mjs eseguire node modules/environment/clothing-spot07/check.cjs e i sei test precedenti con @napi-rs/canvas. Verificati in simulazione gli accessi, il tratto da A a B, il salvataggio, il ritorno in strada e il ripristino. Provare su iPad la selezione delle lamelle accanto al passante seduto.
+
+## 01/01/2027 · Spot 08 Rosa’s Coin Laundry · Approvato · Play 08.22
+
+Base e5b062c, Design Bible v2.96. Integrazione congiunta di Clothing (v5-1) e Rosa’s (v5-0). Sulla lavanderia, A corrisponde alla serranda a sinistra e B ai mattoni a destra della vetrina. C e D occupano il vicolo ai due lati del primo pluviale. La maschera di A protegge il lucchetto. Riproiettare i quattro lavori sullo stesso livello con pendenza +½ sul fronte e −½ sul fianco. Conservare la sezione dinamica di Clothing lungo il vicolo.
+
+Dopo node build.mjs eseguire node modules/environment/rosa-spot08/check.cjs e i sette controlli precedenti con @napi-rs/canvas. Verificati in simulazione tutti i sei punti di arrivo di Rosa’s, il tocco sulle pareti, il passaggio da Clothing a D e il ritorno alla serranda di Tony’s, la visibilità del vicolo e il ripristino dei cinque PNG dei due edifici. Da provare su iPad la selezione di A accanto ai sacchi e il passaggio in sezione lungo D.

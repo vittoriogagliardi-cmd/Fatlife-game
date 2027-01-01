@@ -235,3 +235,15 @@ Accesso diretto con play08.html?spot=ramos&zona=c. Valori da a a c. Per il detta
 Design Bible v2.94. Toccare i mattoni per raggiungere il fronte A, il cortile B, il muro C a destra del portale o il fianco est D. B ha tre dettagli comunicanti con Alto e Basso. Tutta mostra lo stesso disegno in un’unica vista. Fine salva la tela trasparente e la mostra in strada. Chiavi da fatlife.test.play08.school.06.a a .d.
 
 Accesso diretto con play08.html?spot=school&zona=b dopo PRESS START. Valori da a a d. Per il dettaglio di B aggiungere &parte=1, &parte=2 o &parte=3. Accesso diretto alla seconda porzione, selezione in strada, riproiezione e ripristino verificati in simulazione Canvas. Prova fisica su iPad ancora aperta.
+
+## 01/01/2027 · Spot 07 Clothing · Approvato · Play 08.21
+
+Design Bible v2.95. La vetrina frontale continua ad aprire il camerino. Nel vicolo toccare il muro A o la serranda B per raggiungere il dettaglio. Alto e Basso spostano l’inquadratura. Tutta permette di disegnare sui due materiali con un unico gesto. Fine salva un PNG di 1416 × 822 in fatlife.test.play08.clothing.07 e riproietta il lavoro in strada.
+
+Dopo PRESS START, play08.html?spot=clothing apre Tutta. Aggiungere &zona=a o &zona=b per i dettagli. Verificati in simulazione Canvas i tocchi su entrambe le superfici, il cambio di vista, l’accesso diretto a Tutta e B e il ripristino. Da verificare su Safari per iPad.
+
+## 01/01/2027 · Spot 08 Rosa’s Coin Laundry · Approvato · Play 08.22
+
+Design Bible v2.96. A e B sul fronte, C e D nel vicolo. D apre tre dettagli comunicanti, con Alto e Basso e una vista Tutta per il tratto continuo. Fine salva e torna in strada. Quattro PNG distinti nelle chiavi da fatlife.test.play08.rosa.08.a a .d, separati dal disegno di Clothing e dal camerino.
+
+Dopo PRESS START, play08.html?spot=rosa&zona=d apre la parete lunga. Aggiungere &parte=1, &parte=2 o &parte=3 per il dettaglio. In simulazione Canvas verificati l’accesso diretto alla seconda porzione, il tratto continuo, la riapertura delle quattro tele e il ritorno da Clothing. Safari su iPad da provare.
