@@ -1,5 +1,5 @@
 <!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>FAT LIFE · PLAY 08.6 · Mott Haven · 2×</title>
+<title>FAT LIFE · PLAY 08.7 · Mott Haven · 2×</title>
 <style>:root{--fl-system-font:Helvetica, "Helvetica Neue", Arial, sans-serif}button,select,input,textarea{font-family:var(--fl-system-font)}*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#100c1e;color:#ffe4ad;font:700 14px Helvetica, "Helvetica Neue", Arial, sans-serif;text-align:center}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}main{position:fixed;transform-origin:center}canvas{width:100%;height:100%;display:block;cursor:pointer}aside{position:fixed;top:76%;left:5%;width:90%;pointer-events:none;line-height:1.6}
 #screen1{position:relative;z-index:2;-webkit-touch-callout:none}
 #district05{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict;background:#1a1626}
@@ -237,10 +237,12 @@ const dafIntro=(()=>{
 <script src="modules/props/v3/quartiere.js?v=084"></script>
 <script src="modules/props/v3/margini.js"></script>
 <script src="modules/props/v3/props.js?v=d48fd61"></script>
-<script src="modules/characters/clothing/catalog.js?v=086"></script>
-<script src="modules/characters/clothing/tailor.js?v=086"></script>
-<script src="modules/characters/clothing/motion.js?v=086"></script>
-<script src="modules/characters/clothing/shop.js?v=086"></script>
+<script src="modules/characters/clothing/writer-00/wardrobe.js?v=087"></script>
+<script src="modules/characters/clothing/writer-00/inventory.js?v=087"></script>
+<script src="modules/characters/clothing/camerino-06g/portrait.js?v=087"></script>
+<script src="modules/characters/clothing/rivet-01/art.js?v=087"></script>
+<script src="modules/characters/clothing/military-m65/art.js?v=087"></script>
+<script src="modules/characters/clothing/play08.js?v=087"></script>
 <script>
 
 const policeEnabled=false
@@ -968,37 +970,32 @@ let pilot=false,shutter=false,historyInk=[],shadeMap,priorLight
 // Play 08.5 · inventory skins. All coordinates in logical HUD pixels.
 const flBags=(()=>{
  const art=["modules/characters/clothing/bag0.webp","modules/characters/clothing/bag1.webp","modules/characters/clothing/bag2.webp","modules/characters/clothing/bag3.webp","modules/characters/clothing/bag4.webp","modules/characters/clothing/bag5.webp"].map(src=>{let i=new Image();i.src=src;return i})
- const names=['Sport','Workwear','Military'], prices=[0,5,5]
- const state={owned:[0],active:0}
- function restore(v){
-  state.owned=[0,1,2].filter(i=>!i||v?.owned?.includes?.(i))
-  state.active=state.owned.includes(v?.active)?v.active:0
-  if(Number.isFinite(v?.cash)&&v.cash>=0)data.cash=v.cash
- }
- const rows=[[59,84],[66,90],[54,77]]
+ const state={active:0}
+ const rows=[[70,95],[65,90],[54,79]]
+ const opened=[]
  function paint(x,y,w,h){
   const i=state.active
   if(!pouch.open){g.drawImage(art[i],x,y,w,h);return}
-  g.drawImage(art[i+3],x,y,w,h)
+  g.drawImage(opened[i]??=openBag00(art[i+3],i),x,y,w,h)
   const [a,b]=rows[i], ox=[54,56,55][i]
   for(let n=0;n<6;n++){
    const cx=x+ox+22*(n%3),cy=y+(n<3?a:b)-12
    g.fillStyle='#160f17';g.beginPath();g.arc(cx,cy,11,0,7);g.fill()
    if(data.slots.includes(n)&&!(data.tool==='spray'&&data.hue===n))g.drawImage(render(n,n,true),cx-10,cy-10,20,20)
   }
-  if(data.tool==='marker')box(x+113+data.nib*7.5,y+a-19,7.5,50,'#17121a')
-  if(radio.open)box(x+172,y+a-19,51,60,'#16121a')
+  if(data.tool==='marker')box(x+113+data.nib*7.5,y+a-27,7.5,52,'#17121a')
+  if(radio.open)box(x+172,y+a-24,51,53,'#16121a')
  }
  function hit(a,b){
   const [top,bottom]=rows[state.active]
   if(a>=42&&a<109&&b>=top-26&&b<bottom+1)
    return [52+31*Math.floor((a-42)/22.34),b<top+1?45:77]
-  if(a>=109&&a<136&&b>=top-22&&b<bottom+1)return [137+13*Math.floor((a-109)/9),55]
+  if(a>=109&&a<136&&b>=top-26&&b<bottom+2)return [137+13*Math.floor((a-109)/9),55]
   if(a>=136&&a<172&&b>=top-22&&b<bottom+1)return [48,111]
   if(a>=75&&a<175&&b>=bottom+1&&b<bottom+24)return [105,112]
   return [0,0]
  }
- return {state,restore,paint,hit,ready:Promise.all(art.map(i=>i.decode()))}
+ return {state,paint,hit,ready:Promise.all(art.map(i=>i.decode()))}
 })()
 
 const clothing=mountClothing(flBags)
@@ -1026,10 +1023,10 @@ function makePouch(){
 }
 function floating(){return !overview85&&!shop85&&pilot&&!stamp&&(mode==='pilot'||mode==='paint')}
 function pouchRect(){
- const w=pouch.open?262:184,h=pouch.open?145:120
+ const w=pouch.open?262:220,h=pouch.open?145:144
  const reserve=radio.open?167:2
  const left=radio.side<0?reserve:2,right=radio.side>0?reserve:2
- const y=clamp(pouch.y+(pouch.open?0:20),mode==="paint"?46:2,cv.height-h-2)
+ const y=clamp(pouch.y,mode==="paint"?46:2,cv.height-h-2)
  const guard=mode==='pilot'&&(radio.open||y+h>400)?136:0
  return {x:clamp(pouch.x-w/2,left,960-right-w-guard),y,w,h}
 }
@@ -1061,7 +1058,7 @@ function movePouch(e){
  if(Math.hypot(dx,dy)>5)t.moved=true
  if(t.moved){
   pouch.x=clamp(t.x+t.w/2+dx,2+t.w/2,958-t.w/2)
-  pouch.y=clamp(t.y+dy,2,cv.height-2-t.h)-(pouch.open?0:20)
+  pouch.y=clamp(t.y+dy,2,cv.height-2-t.h)
  }
 }
 function releasePouch(e){
@@ -1176,7 +1173,7 @@ function drawRadio(){
  g.save();g.resetTransform();g.imageSmoothingEnabled=false
  if(radio.open)g.drawImage(radioArt(),x,y,w,h)
  if(!radio.open){
- if(pouch.open&&!pouch.caps){const r=pouchRect();hit(r.x+172,r.y+29,54,67,radioToggle)}
+ if(pouch.open&&!pouch.caps){const r=pouchRect();hit(r.x+172,r.y+[40,36,26][flBags.state.active],54,60,radioToggle)}
  g.restore();return
  }
  // Match the real cassette window to the selected handwritten label.
@@ -1253,10 +1250,14 @@ function radioDown(id,a,b){
 const isoKey='fatlife.test.play08', hero85={x:680,y:582,row:2,flip:false,cycle:0},view85={x:0,y:0}
 let route85=[],job85='',shop85=false,guide85=true,notice85='',expiry85=0,grid85,tiles85,clock85=0
 function notify85(s){notice85=s;expiry85=time+3.4}
+// Keep 08.6 purchases and any future fields intact. Looks use a small separate save.
 function remember85(){
  if(clothing.fitting)return
- try{localStorage.setItem(isoKey,JSON.stringify({clothing:flCloset.state,bags:{...flBags.state,cash:data.cash},marks:data.marks,brands:data.brands,palette,cap:data.cap,hue:data.hue}))}
- catch{notify85('Memoria piena · disegno solo in sessione')}
+ try{
+  const prior=JSON.parse(localStorage.getItem(isoKey))||{}
+  const bags={...prior.bags,cash:data.cash}
+  localStorage.setItem(isoKey,JSON.stringify({...prior,bags,marks:data.marks,brands:data.brands,palette,cap:data.cap,hue:data.hue}))
+ }catch{notify85('Memoria piena · disegno solo in sessione')}
 }
 
 const colors85=['#ffbe07','#ff2786','#00cbbd','#bcbad1','#171024','#ff720f','#fcf8df','#ea2824','#6282fd','#8edd39','#ae59d4','#804632']
@@ -1288,15 +1289,24 @@ function tint85(i,c){
 let scale85=2.45,overview85=false
 function start85(){
  pilotStart()
- try{
- let saved=JSON.parse(localStorage.getItem(isoKey))
+ let saved
+ try{saved=JSON.parse(localStorage.getItem(isoKey))}catch{}
  if(saved){
- flBags.restore(saved.bags);clothing.restore(saved.clothing);data.brands=saved.brands;data.cap=saved.cap;data.hue=saved.hue
- saved.palette.forEach((c,i)=>tint85(i,c))
- data.marks=saved.marks;marks=saved.marks.map(m=>load(m.src))
+  const valid=(index,count)=>Number.isInteger(index)&&index>=0&&index<count
+  if(Number.isFinite(saved.bags?.cash)&&saved.bags.cash>=0)data.cash=saved.bags.cash
+  if(Array.isArray(saved.brands)&&saved.brands.length===6&&saved.brands.every(n=>valid(n,6)))data.brands=saved.brands
+  if(valid(saved.cap,5))data.cap=saved.cap
+  if(valid(saved.hue,6))data.hue=saved.hue
+  if(Array.isArray(saved.palette))saved.palette.slice(0,6).forEach((c,i)=>{
+   if(typeof c==='string'&&/^#[a-f\d]{6}$/i.test(c))tint85(i,c)
+  })
+  if(Array.isArray(saved.marks)){
+   data.marks=saved.marks.filter(m=>typeof m?.src==='string')
+   marks=data.marks.map(m=>load(m.src))
+  }
  }
- }catch{}
- pouch.x=103;pouch.y=390;pouch.open=false;data.tool="none";scene04.start();clothing.warmUp();document.querySelector("#boot").remove()
+ clothing.restore(saved)
+ pouch.x=119;pouch.y=390;pouch.open=false;data.tool="none";scene04.start();clothing.warmUp();document.querySelector("#boot").remove()
 
 
  previous=performance.now();requestAnimationFrame(frame)
@@ -1697,6 +1707,7 @@ function point(e){let r=pointerRect||(pointerRect=cv.getBoundingClientRect());le
 cv.addEventListener('touchstart',e=>{if(stamp&&e.cancelable)e.preventDefault()},{passive:false})
 cv.onpointerdown=e=>{pointerRect=null;
 e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch{};let [a,b]=point(e)
+if(shop85==='clothing'){clothing.down(e.pointerId,a,b);return}
 if(radioDown(e.pointerId,a,b)||pouchDown(e.pointerId,a,b))return
 if(mode==='pilot'&&!shop85){if(scene04.buttons(a,b))return
  if(!pointer85)pointer85={x:a,y:b,ox:a,oy:b,id:e.pointerId,at:time};return}
@@ -1717,7 +1728,7 @@ if(mode==='street'){auto=clamp(u,28,limit()-28);goal=null}}
 cv.onpointermove=e=>{if(grab?.id===e.pointerId){movePouch(e);return}
  if(stamp){const [a,b]=point(e);movePhoto(e.pointerId,a-area.x,b-area.y);return}
  if(mode==='paint'&&e.pointerId===pen){let samples=e.getCoalescedEvents?.();for(let pt of samples?.length?samples:[e])drawPoint(...point(pt),false)}}
-cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{if(grab?.id===e.pointerId){releasePouch(e);return}stamp?.fingers.delete(e.pointerId);delete held[e.pointerId];if(bagPress?.id===e.pointerId){const b=bagPress;bagPress=null;if(b.put&&mode==='bag'&&e.type==='pointerup'&&time-b.at<.42)b.put()}if(pen===e.pointerId)pen=null
+cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{if(clothing.up(e))return;if(grab?.id===e.pointerId){releasePouch(e);return}stamp?.fingers.delete(e.pointerId);delete held[e.pointerId];if(bagPress?.id===e.pointerId){const b=bagPress;bagPress=null;if(b.put&&mode==='bag'&&e.type==='pointerup'&&time-b.at<.42)b.put()}if(pen===e.pointerId)pen=null
  if(releaseAction?.id===e.pointerId){
  let a=releaseAction;releaseAction=null
  if(e.type==='pointerup'){a.fn();if(a.fn===start&&a.touch&&!full())expand()}
@@ -1727,7 +1738,7 @@ if(stamp){if(e.key==='Escape')endPhoto(false);else if(e.key==='Enter')endPhoto(t
 if(e.repeat)return;let k=e.key;keys[k]=true
 if(pilot&&mode==='paint'&&k==='Escape'){finish('done');return}
 if(pilot&&mode==='pilot'){
- if(shop85==='clothing'){e.preventDefault();clothing.key(k);return}
+ if(shop85==='clothing'){e.preventDefault();delete keys[k];clothing.key(k);return}
  if(scene04.key(k))return
  if(k==='Escape'){if(overview85)scene04.key('m');else if(radio.eject)radio.eject=false;else if(radio.open)radio.open=false;else if(pouch.open)pouch.open=pouch.caps=false;else shop85=false;}else if(!shop85&&overview85&&k==='Enter'){scene04.key('m')}else if(!shop85&&!overview85&&k==='b'){pouch.open=!pouch.open;if(!pouch.open)pouch.caps=radio.open=radio.eject=false}return}
 if(k.startsWith('Arrow')||k===' ')e.preventDefault()
@@ -2280,7 +2291,7 @@ function action(name){
    elapsed+=dt;tickPeople(dt)
    const pressed=(k,s)=>+(!!keys[k]||!!keys[s])
    let a=pressed('ArrowRight','d')-pressed('ArrowLeft','a'),b=pressed('ArrowDown','s')-pressed('ArrowUp','w')
-   let speed=keys.Shift?4.1:2.7,manual=!!(a||b)
+   const maxSpeed=8/3;let speed=maxSpeed,manual=!!(a||b)
    if(pointer85&&(pointer85.driving||time-pointer85.at>.16)){
     pointer85.driving=true;manual=true
     const [x,y]=screen(h.x,h.y)
@@ -2289,13 +2300,13 @@ function action(name){
     if(dist<34)a=b=0
     // Soften the walk/run threshold as the camera catches up to the feet.
     const blend=clamp((dist-322)/112)
-    speed=2.55+1.45*blend*blend*(3-2*blend)
+    speed=2.55+(maxSpeed-2.55)*blend*blend*(3-2*blend)
     b*=2
    }
    h.walking=false
    let u=a+b,v=b-a
    if(manual){trial08=null;if(wide)center();wide=false;if(path.length)path=[];task='';walkTo='';active=true}
-   else if(path.length){u=path[0][0]-h.x;v=path[0][1]-h.y;speed=3.08}
+   else if(path.length){u=path[0][0]-h.x;v=path[0][1]-h.y;speed=maxSpeed}
    else return
    const length=Math.hypot(u,v)
    let k=length<1e-6?1:Math.min(1,speed*dt/length)
@@ -2359,23 +2370,10 @@ function start(){
  else if(dressing.requested)focusProps(dressing.requested)
 }
 function writer(g){
- const [x,y]=screen(h.x,h.y),k=scale()*actorScale
- const index=[1,3,0,3,1,5,2,5][h.dir]*4+(h.walking?[1,2,3,0][Math.floor(h.cycle)%4]:0)
- const [l,t,w,b]=poses[index]
- const width=w*162/b
- shadow(g,x,y,3*k)
- g.save();g.translate(x,y);g.scale(k,k)
- try{clothing.draw(g,h);return}
- catch(err){if(!useIdle)console.warn('Clothing: fallback',err)}
- finally{g.restore()}
- g.save();g.translate(x,y);g.scale((h.dir>=3&&h.dir<=5)?-k:k,k)
- try{
-   if(useIdle||!okSprite(writerSheet))throw Error('writer missing')
-   g.drawImage(writerSheet,l,t,w,b,-width/2,-158,width,162)
- }catch(err){
-   if(okSprite(backupPose))g.drawImage(backupPose,-33.5,-158,67,162)
-   else throw err
- }finally{g.restore()}
+ const [x,y]=screen(h.x,h.y)
+ shadow(g,x,y,scale()*3*actorScale)
+ g.save();g.translate(x,y)
+ try{clothing.draw(g,h)}finally{g.restore()}
 }
  let pavement,road,curbstone
 function initTiles(){
@@ -2411,7 +2409,7 @@ function ground(g){
 // The local cutaway reuses these layers without changing facade opacity.
 const scenery=document.getElementById('buildings05'),viewport=document.getElementById('district05')
 const portable=navigator.maxTouchPoints>0
-const density=portable?.75:1
+const density=1
 cv.width=W*density;cv.height=H*density
 let savedKey='',revision=1,nightFactor=0,lightKey='',lightTime=-1,draws=0,ready=0,serial=0
 let selected=[],queue=[],loading=null,nextLayerAt=0,txWas=null,tyWas=null
@@ -2987,7 +2985,7 @@ function drawMoving(visible,inFront,M){
  }
  const list=[h]
  const [hx,hy]=screen(h.x,h.y)
- bounds(hx,hy,28*k,59*k,9*k)
+ bounds(hx,hy,88,215,36)
  for(const n of actors){
    const a=M[0]*96*(n.x-n.y)+M[4],z=M[0]*48*(n.x+n.y)+M[5]
    if(a< -250||a>2170||z< -32||z>1480)continue
@@ -3420,6 +3418,11 @@ const syncLCD=mountLCD()
    syncLCD()
    if(viewport.hidden)viewport.hidden=false
    if(overview85){controls=[];lastHUD=null;showMap();return true}
+   if(shop85==='clothing'){
+    if(lastHUD!==null){controls=[];lastHUD=null}
+    clothing.paint()
+    return false
+   }
    renderHD()
    if(!shop85){
     const lower=!path.length&&nearSal()&&!wide?(h.y< -5.05?1:h.x>8.6?2:Math.abs(h.x-4.5)<2&&h.y<2.6&&h.y>0?3:0):0
@@ -3430,8 +3433,8 @@ const syncLCD=mountLCD()
     if(lastHUD===next&&!grab)return false
     lastHUD=next
    }else lastHUD=null
-   controls=[];if(shop85!=='clothing')hud.clearRect(0,0,960,540);hudDraws++
-   if(shop85==='clothing')clothing.paint();else if(shop85)counter85()
+   controls=[];hud.clearRect(0,0,960,540);hudDraws++
+   if(shop85)counter85()
    return true
  }
  function nowNotice(){return performance.now()<noteEnds?displayNote:''}
