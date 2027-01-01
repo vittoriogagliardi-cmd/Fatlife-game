@@ -223,3 +223,9 @@ Accesso diretto con play08.html?spot=nino oppure con &parte=a, &parte=b, &parte=
 Design Bible v2.92. Il tocco conduce alla superficie. Quattro serrande e due pareti conservano sei PNG indipendenti nelle chiavi fatlife.test.play08.freight.04.a fino a .f. Su C e F le viste 1, 2, 3 e Tutta condividono la stessa tela della parete. Alto e Basso in dettaglio permettono di raggiungere tutti i margini. Strumenti, consumo, Annulla e Fine restano quelli della partita.
 
 Accesso diretto con play08.html?spot=freight&zona=f. Valori da a a f. Su c e f aggiungere &parte=1, &parte=2 o &parte=3 per il dettaglio. Verificati in simulazione l’accesso diretto, il percorso dal primo spot, le sei riaperture e i tre spot precedenti. Da provare su Safari per iPad. Nessuna pubblicazione.
+
+## 01/01/2027 · Spot 05 Ramos Auto · Approvato · Play 08.19
+
+Design Bible v2.93. Toccare BRAKES per A, i mattoni a destra per B e la porta dell’ufficio, la scala o il cartellone per C. B riusa le tre viste comunicanti, Alto, Basso e Tutta. C mantiene le proporzioni panoramiche. Fine salva e mostra il pezzo sulla passerella prima del rientro automatico. Esc inverte il tragitto durante la salita. Tre PNG indipendenti nelle chiavi fatlife.test.play08.ramos.05.a, .b e .c.
+
+Accesso diretto con play08.html?spot=ramos&zona=c. Valori da a a c. Per il dettaglio di B aggiungere &parte=1, &parte=2 o &parte=3. In simulazione Canvas verificati tap, viaggio, cambio di vista, disegno, proiezione e ripristino. Resta la prova su iPad. Pagina pubblica invariata.

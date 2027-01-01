@@ -1,5 +1,5 @@
 <!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>FAT LIFE · PLAY 08.18 · Mott Haven · 2×</title>
+<title>FAT LIFE · PLAY 08.19 · Mott Haven · 2×</title>
 <style>:root{--fl-system-font:Helvetica, "Helvetica Neue", Arial, sans-serif}button,select,input,textarea{font-family:var(--fl-system-font)}*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#100c1e;color:#ffe4ad;font:700 14px Helvetica, "Helvetica Neue", Arial, sans-serif;text-align:center}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}main{position:fixed;transform-origin:center}canvas{width:100%;height:100%;display:block;cursor:pointer}aside{position:fixed;top:76%;left:5%;width:90%;pointer-events:none;line-height:1.6}
 #screen1{position:relative;z-index:2;-webkit-touch-callout:none}
 #district05{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict;background:#1a1626}
@@ -247,7 +247,8 @@ const dafIntro=(()=>{
 <script src="modules/ui/spray24/counter.js?v=0814"></script>
 <script src="modules/environment/bigsal-spot01/spot.js?v=0817"></script><script src="modules/environment/rivera-spot02/spot.js?v=0816"></script>
 <script src="modules/environment/nino-spot03/spot.js?v=0817"></script>
-<script src="modules/environment/freight-spot04/spot.js?v=0818"></script>
+<script src="modules/environment/freight-spot04/spot.js?v=0819"></script>
+<script src="modules/environment/ramos-spot05/spot.js?v=0819"></script>
 <script>
 
 const policeEnabled=false
@@ -2020,7 +2021,7 @@ plane(270,-1008,250,0,335,9,(b)=>{b(0,0,335,9,D);b(0,0,335,2,'#917460');b(9,7,31
 
  const base=[0,0], camera=()=>[scale(),0,0,scale(),960-base[0]*scale(),704-base[1]*scale()]
  function screen(x,y){
-  const [m,,,,tx,ty]=camera(),[u,v]=project(x,y)
+  const [m,,,,tx,ty]=camera(),[u,v]=ramos05.pose&&x===h.x&&y===h.y?writerPoint():project(x,y)
   return [Math.round(tx+m*u),Math.round(ty+m*v)]
  }
  function resident(c,id,x,y,height){
@@ -2241,9 +2242,14 @@ function route(x,y,action=''){
  if(!path.length||!reached)task=''
 }
 function stop(){trial08=null;pointer85=null;path=[];task='';h.walking=false;walkTo=''}
-function center(){[base[0],base[1]]=project(h.x,h.y)}
+function writerPoint(){
+ const p=ramos05.pose
+ return p?[p.u,p.v]:project(h.x,h.y)
+}
+function center(){[base[0],base[1]]=writerPoint()}
 function closeUI(){salCanvas.style.display='none';radio.open=radio.eject=overview85=shop85=false;stop();if(wide)center();wide=false;notice85=''}
 function jump(i){
+ ramos05.reset()
  relocate=true;trial08=null
  closeUI();[h.x,h.y]=stops[i];h.dir=1;h.cycle=0;center()
  for(const n of people)if(n.way.length>1&&Math.hypot(n.x-h.x,n.y-h.y)<.72){
@@ -2256,6 +2262,8 @@ function action(name){
  closeUI()
  if(name==='clothing'){route(19.45,-21,'clothing');walkTo='Clothing'}
  if(name==='shop'){route(4.5,.51,'shop');walkTo='il negozio'}
+ const garage=ramos05.lookup(name)
+ if(garage){route(...garage.t.stops[garage.z],name);walkTo=garage.t===ramos05.sign?'il cartellone di Ramos':'Ramos Auto'}
  const dock=freight04.lookup(name)
  if(dock){route(...dock.t.stops[dock.z],name);walkTo='Freight Yard'}
  if(/^nino[012]$/.test(name)){route(...ninoSpot03.stops[Number(name[4])],name);walkTo='il fianco di Nino’s Pizza'}
@@ -2274,6 +2282,7 @@ function action(name){
    openPaint(type==='book'?type:data.tool,type==='brick'?salSpot01:type==='rivera'?riveraSpot02:type==='nino'?ninoSpot03:surface)
  }
  function restoreBag(){
+   ramos05.leave()
    if(currentBag){Object.assign(pouch,currentBag);currentBag=null}
    pouch.open=false;pouch.caps=false;radio.eject=radio.open=false
    if(shutter)notify85('Di nuovo in cortile')
@@ -2297,6 +2306,13 @@ function action(name){
  function move(dt){
    if(overview85)return
    elapsed+=dt;tickPeople(dt)
+   if(ramos05.pose){
+    const event=ramos05.tick(dt),p=ramos05.pose
+    if(p){h.walking=p.moving;h.dir=p.dir;if(p.moving)h.cycle+=dt*(p.ladder?6:9)}
+    if(event==='paint'){h.dir=7;center();preparePaint('ramos',ramos05.sign)}
+    if(event==='street'){h.walking=false;h.dir=3;center()}
+    return
+   }
    const pressed=(k,s)=>+(!!keys[k]||!!keys[s])
    let a=pressed('ArrowRight','d')-pressed('ArrowLeft','a'),b=pressed('ArrowDown','s')-pressed('ArrowUp','w')
    const maxSpeed=8/3;let speed=maxSpeed,manual=!!(a||b)
@@ -2337,6 +2353,15 @@ function action(name){
        const job=task;task='';walkTo=''
        if(job==='clothing'){h.dir=5;clothing.open()}
        if(job==='shop'){h.dir=5;openCounter85()}
+       const garage=ramos05.lookup(job)
+       if(garage){
+        const {t,z}=garage,[x,y]=t.stops[z]
+        if(Math.hypot(h.x-x,h.y-y)<.05){
+         h.dir=t.side?5:7;center();t.choose(z)
+         if(t===ramos05.sign)ramos05.begin()
+         else preparePaint('ramos',t)
+        }
+       }
        const dock=freight04.lookup(job)
        if(dock){
         const {t,z}=dock,[x,y]=t.stops[z]
@@ -2380,7 +2405,15 @@ function start(){
  const params=new URLSearchParams(location.search),tour=params.get('tour'),zone=params.get('zona')?.toUpperCase()
  const item=trials08.find(v=>v[0]===tour)
  const personView=[...residentViews,...piazze.views].find(z=>z.id===zone)
- if(params.get('spot')==='freight'){
+ if(params.get('spot')==='ramos'){
+  const t=ramos05.surfaces.find(t=>t.id===(params.get('zona')||'').toLowerCase())||ramos05.surfaces[0]
+  const part=Number(params.get('parte')),z=t.side&&[1,2,3].includes(part)?part-1:3
+  ;[h.x,h.y]=t.stops[z===3&&t.side?1:z===3?0:z]
+  h.dir=t.side?5:7;t.choose(z)
+  if(t===ramos05.sign)ramos05.begin(true)
+  center();preparePaint('ramos',t)
+ }
+ else if(params.get('spot')==='freight'){
   const t=freight04.surfaces.find(t=>t.id===(params.get('zona')||'').toLowerCase())||freight04.surfaces[0]
   const part=Number(params.get('parte')),z=t.side&&[1,2,3].includes(part)?part-1:3
   ;[h.x,h.y]=t.stops[z===3&&t.side?1:z===3?0:z]
@@ -2401,8 +2434,11 @@ function start(){
 }
 function writer(g){
  const [x,y]=screen(h.x,h.y)
- shadow(g,x,y,scale()*3*actorScale)
- g.save();g.translate(x,y)
+ g.save()
+ const roof=ramos05.pose
+ if(roof)g.globalAlpha*=roof.alpha
+ if(!roof?.ladder)shadow(g,x,y,scale()*3*actorScale)
+ g.translate(x,y)
  try{clothing.draw(g,h)}finally{g.restore()}
 }
  let pavement,road,curbstone
@@ -2724,7 +2760,7 @@ function attach(o,im,s,reset){
   xy(im,(o.l+o.ox)*s+originX,(o.t+o.oy)*s+originY,o.layer.w*s,o.layer.h*s)
  }
  if(o.i===0&&o.p===3)markOnWall(o,s)
- const spot=o.i===0&&o.p===0?salSpot01:o.i===1&&o.p===1?riveraSpot02:o.i===6&&o.p===2?ninoSpot03:o.i===9?freight04.overlays[o.p]:null
+ const spot=o.i===0&&o.p===0?salSpot01:o.i===1&&o.p===1?riveraSpot02:o.i===6&&o.p===2?ninoSpot03:o.i===9?freight04.overlays[o.p]:o.i===7&&o.p===0?ramos05.overlay:null
  if(spot){
   o.paintBox=spot.box
   if(reset&&o.tagged)o.inkBase=null
@@ -2789,7 +2825,9 @@ function sectionTarget(o,footX,footY,wasOpen){
  const f=fl08Bases[o.layer.tag]
  if(!f)return false
  const a=o.X-footX,b=o.Y-footY
- const end=Math.min(a+f.w,b+f.d),start=Math.max(a,b,0)
+ // Ramos has a 14-cell cutaway slab but only 13 cells of garage.
+ const extent=o.i===7&&o.p===0?13:f.w
+ const end=Math.min(a+extent,b+f.d),start=Math.max(a,b,0)
  const pad=wasOpen?1.98:1.55
  // Don't open across the street behind the next block.
  const reach=Math.min((o.z+130)/96,7.3)+(wasOpen?.50:0)
@@ -2976,7 +3014,7 @@ function streetLight(visible,M,tx,ty,reset){
 
 function renderHD(){
  const smooth=1-Math.exp(-clock85*13)
- const [u,v]=project(h.x,h.y)
+ const [u,v]=writerPoint()
  if(wide){
   const a=closest()
   base[0]=Math.max(u-1950,Math.min(u+1950,96*(a.x-a.y+16)))
@@ -3090,7 +3128,8 @@ function behind(o,x,y){
  let d=o.d
  if(o.i===7&&o.p===0)d=7
  if(o.i===8&&o.p===0)d=6
- return Math.max(a,b,0)<Math.min(a+o.w,b+d,(o.z+130)/96)
+ const width=o.i===7&&o.p===0?13:o.w
+ return Math.max(a,b,0)<Math.min(a+width,b+d,(o.z+130)/96)
 }
 // A single scratch surface isolates the actor from all previously drawn
 // people and street props. Only use it when the feet are behind a fixture.
@@ -3175,6 +3214,11 @@ function target(a,b){
   action('clothing');return
  }
  if(nearSal()&&h.y< -4.95&&u>=1330&&u<=1655&&v>u*.5-1307&&v<u*.5-1048){action('paint');return}
+ if(ramos05.pose)return
+ const garage=ramos05.target(u,v)
+ if(garage&&pieces.some(o=>o.i===7&&o.p===0&&o.el&&!(o.open>.5))){
+  action(garage);return
+ }
  const yard=freight04.target(u,v)
  if(yard){
   const pieceIndex=yard[4]<'d'?1:0
@@ -3386,7 +3430,7 @@ function trialMenu(){
   })
  }
 
- function mapToggle(){viewMenu=routeMenu=false;pointer85=null;overview85=!overview85;active=true;radio.open=radio.eject=pouch.open=pouch.caps=false;guide85=false}
+ function mapToggle(){if(ramos05.pose)return;viewMenu=routeMenu=false;pointer85=null;overview85=!overview85;active=true;radio.open=radio.eject=pouch.open=pouch.caps=false;guide85=false}
  const lcdInk='#212918',lcdDark='#364020',lcdPaper='#f3f5cb'
  function tag(x,y,w,b,s,fn,color=lcdInk,n=15,bg=lcdPaper){
    hud.save();box(x,y+3,w,b,'#414c2928')
@@ -3511,13 +3555,14 @@ const syncLCD=mountLCD()
  function key(k){
    if(k==='m'||k==='M'){if(!shop85)mapToggle();return true}
    if(overview85||shop85)return false
-   if(k==='Enter'&&hd){const yard=freight04.nearest(h.x,h.y);if(yard)action(yard);else if(h.x>=43&&h.x<45&&h.y<=-22&&h.y>=-35)action('nino'+Math.min(2,Math.floor((-22-h.y)*3/13)));else if(h.x>=-17.5&&h.x< -13.85&&h.y>=0&&h.y<2)action('rivera');else if(h.x>=7&&h.x<9&&h.y>=0&&h.y<1.6)action('brick');else if(nearSal())action(h.y< -5?'paint':'shop');return true}
+   if(ramos05.pose){if(k==='Escape')ramos05.reverse();return true}
+   if(k==='Enter'&&hd){const yard=freight04.nearest(h.x,h.y),garage=ramos05.nearest(h.x,h.y);if(garage)action(garage);else if(yard)action(yard);else if(h.x>=43&&h.x<45&&h.y<=-22&&h.y>=-35)action('nino'+Math.min(2,Math.floor((-22-h.y)*3/13)));else if(h.x>=-17.5&&h.x< -13.85&&h.y>=0&&h.y<2)action('rivera');else if(h.x>=7&&h.x<9&&h.y>=0&&h.y<1.6)action('brick');else if(nearSal())action(h.y< -5?'paint':'shop');return true}
    if(k==='Escape'&&hd&&path.length&&!radio.open&&!pouch.open){stop();return true}
    if(k==='Home'){front();return true}
    return false
  }
  function buttons(x,y){
-   if(pointer85)return true
+   if(pointer85||ramos05.pose&&!overview85)return true
    for(const [a,b,w,h,fn] of controls)if(x>=a&&x<=a+w&&y>=b&&y<=b+h){fn();return true}
    return overview85
  }
@@ -3528,5 +3573,5 @@ function pilotStreet(){return scene04.render()}
 function move85(dt){scene04.move(dt)}
 function target85(a,b){scene04.target(a,b)}
 
-Promise.all([salSpot01.ready,riveraSpot02.ready,ninoSpot03.ready,freight04.ready,clothing.ready,flBags.ready,markerAtlas.decode(),sprayFront.decode(),sprayTop.decode(),salBack.decode(),salStand.decode(),scene04.prepareWriter(),...art.filter(Boolean).concat(scene04.sources).map(i=>i.decode())]).then(()=>dafIntro.loaded(start85)).catch(dafIntro.fail)
+Promise.all([salSpot01.ready,riveraSpot02.ready,ninoSpot03.ready,freight04.ready,ramos05.ready,clothing.ready,flBags.ready,markerAtlas.decode(),sprayFront.decode(),sprayTop.decode(),salBack.decode(),salStand.decode(),scene04.prepareWriter(),...art.filter(Boolean).concat(scene04.sources).map(i=>i.decode())]).then(()=>dafIntro.loaded(start85)).catch(dafIntro.fail)
 </script></html>

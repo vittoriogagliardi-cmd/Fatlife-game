@@ -166,3 +166,11 @@ Dopo node build.mjs eseguire node modules/environment/nino-spot03/check.cjs e i 
 Base 57e4255, Design Bible v2.92. A e B sulle serrande 01 e 03 di v9-1, C sul fianco tra i pluviali. D ed E sulle serrande 04 e 06 di v9-0, F sui mattoni sopra il parapetto. Preservare i vani 02 e 05, l’ufficio, la ferramenta e le griglie. Accesso alla banchina da est con quota progressiva. Ciascun edificio riunisce i tre disegni nello stesso livello per seguire lo scorrimento e la trasparenza della facciata.
 
 Dopo node build.mjs eseguire node modules/environment/freight-spot04/check.cjs e i tre controlli precedenti con @napi-rs/canvas. Simulati i dieci punti di arrivo, il passaggio da un edificio all’altro, il tocco in strada, la riproiezione e la riapertura delle sei tele. Da verificare su iPad la visuale dietro la ferrovia, la banchina e il cambio di dettaglio. Pagina pubblica invariata.
+
+## 01/01/2027 · Spot 05 Ramos Auto · Approvato · Play 08.19
+
+Base c1d31e9, Design Bible v2.93. Livello v7-0. A sulle lamelle BRAKES, B sul fianco oltre il pluviale, C sulla carta del cartellone. Lasciare liberi lucchetto, griglia, cornice e OIL CHANGE. L’officina misura 13 celle, il basamento grafico ne misura 14. La visibilità e le occlusioni usano l’ingombro dell’officina. Il corpo di servizio conserva la propria sezione. Il disegno del cartellone occupa 864 × 272 px prima della proiezione.
+
+Accesso al tetto tramite l’ufficio, uscita dalla botola, traversata, scala e passerella. Percorso guidato in entrambi i sensi. La coordinata di navigazione a terra resta all’ufficio durante il tragitto. La camera segue il writer a 2×. Il modulo di Freight Yard espone le funzioni comuni di visualizzazione e composizione dei disegni di uno stesso edificio.
+
+Dopo node build.mjs eseguire node modules/environment/ramos-spot05/check.cjs e i quattro controlli precedenti con @napi-rs/canvas. Simulati i cinque accessi, il passaggio in quota, la discesa, il salvataggio, la riapertura e il ritorno nei dieci settori. Da verificare in Safari su iPad. Nessuna pubblicazione.
