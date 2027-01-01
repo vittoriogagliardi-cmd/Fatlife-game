@@ -1,5 +1,9 @@
 # NPC · Registro per Master Control
 
+**[Play 08.34](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f) · [Master Control](../../AGENTS.md) · Design Bible v2.108**
+
+Le indicazioni delle prove precedenti restano nello storico. Per riprendere il lavoro usare l’ultima voce di questo registro.
+
 ## 27/12/2026 · Coordinamento iniziale
 
 Ultimo obiettivo noto a Master Control — Sviluppo del cast secondo la tavola 01 e verifica delle otto direzioni. In attesa del primo resoconto del modulo. Aggiornare in autonomia secondo AGENTS.md.
@@ -97,3 +101,11 @@ Test su HTML develop ff57cdf · applicazione e sintassi, sei immagini decodifica
 Il [guardaroba di Clothing](clothing/STATUS.md) sostituisce la selezione a pagamento della 08.6. I tre look e i tre borsoni sono liberi. La scelta vale sul ritratto, nelle otto direzioni a quattro pose e nel borsone dell’interfaccia. Nessuna seconda build per le borse. Sono da valutare su iPad la presa delle mani, le inversioni e gli arresti.
 
 Popolazione invariata, 162 presenze. Il cast è composto da 39 personaggi di zona e 11 con percorso, oltre a 100 residenti statici e 12 figure dei piazzali. Verificati gli 11 percorsi e l’elenco delle 66 pose specchiate. Otto passanti usano ancora la grafica semplificata. Verificare appoggi e direzione degli sguardi a [Cypress N03](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&zona=N03), [Willow N05](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&zona=N05) e [Ramos N08](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&zona=N08).
+
+## 01/01/2027 · Play 08.34 pubblicata
+
+Codice [55c7e2b](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/55c7e2b8871676b2ba555c473bb422533a32942d) su `develop` · Pubblicazione [714110f](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/714110f7226999ba9daf4ca19da27a474edb87a7) su `main` · [GitHub Pages](https://github.com/vittoriogagliardi-cmd/Fatlife-game/actions/runs/53210818869) · Design Bible v2.108
+
+Il [camerino 06G](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&clothing=06g) è collegato alla strada e ai tre borsoni frontali. I 50 personaggi del cast comprendono 39 figure di zona e 11 su percorso. Con 100 residenti statici e 12 figure dei piazzali si arriva a 162 presenze. La coppia della fototessera è con la cabina nel piazzale della [Public School Q09](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&zona=Q09).
+
+Verificati gli 11 percorsi mobili e i 65 accessi alla pittura. Otto passanti conservano la grafica provvisoria, visibile anche a Q09. La sostituzione delle otto figure resta aperta. Su iPad controllare gli appoggi, i gruppi di N03, N05 e N08 e la presa sul borsone nelle inversioni.

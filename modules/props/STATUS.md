@@ -1,5 +1,9 @@
 # Props · Registro per Master Control
 
+**[Play 08.34](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f) · [Master Control](../../AGENTS.md) · Design Bible v2.108**
+
+Le indicazioni delle prove precedenti restano nello storico. Per riprendere il lavoro usare l’ultima voce di questo registro.
+
 ## 27/12/2026 · Coordinamento iniziale
 
 Ultimo obiettivo noto a Master Control — Idrante rosso variante 02 al bordo del marciapiede con writer a zoom 3×. In attesa del primo resoconto del modulo. Aggiornare in autonomia secondo AGENTS.md.
@@ -148,3 +152,11 @@ Il motore mantiene 294 elementi V3, 167 ingombri di Props e 400 volumi complessi
 ## 01/01/2027 · Fototessera Q09 · Da approvare
 
 Spostate la cabina e la coppia da Sound Avenue al piazzale della Public School (17,85 · −7,50). Vista Q09 aggiornata, metro e accessi invariati. Build locale 08.7, 400 ingombri, 610 tragitti riusciti incluso l’avvicinamento frontale e laterale, undici percorsi mobili liberi. Preview Fototessera-Scuola-2x.jpg. Verificare su iPad dopo la prossima pubblicazione con cache aggiornata di props.js.
+
+## 01/01/2027 · Play 08.34 pubblicata
+
+Codice [55c7e2b](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/55c7e2b8871676b2ba555c473bb422533a32942d) su `develop` · Pubblicazione [714110f](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/714110f7226999ba9daf4ca19da27a474edb87a7) su `main` · [GitHub Pages](https://github.com/vittoriogagliardi-cmd/Fatlife-game/actions/runs/53210818869) · Design Bible v2.108
+
+La [fototessera Q09](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&zona=Q09) e la coppia sono ora nel piazzale della Public School al centro locale (17,85 · −7,50). Confermata la posizione nell’immagine della build online. La valutazione artistica resta aperta. Al [furgone di Ramos Q05](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&zona=Q05) entrambe le parti della fiancata aprono lo [spot 19](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=van). Mantenere visibilità e collisione del veicolo. Le tre coppie di telefoni restano a muro in Q04, Q11 e Q12 senza ombra alla base.
+
+294 oggetti V3 e 167 ingombri di Props. Il gioco conta complessivamente 401 volumi di collisione. Verificati 1.300 tragitti dai dieci settori, 11 percorsi mobili e 65 accessi alla pittura. Da verificare su iPad passaggi presso la fototessera, le sedute e il carrello P36.

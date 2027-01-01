@@ -1,5 +1,9 @@
 # FAT LIFE · Interfaccia · Registro del modulo
 
+**[Play 08.34](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f) · [Master Control](../../AGENTS.md) · Design Bible v2.108**
+
+Le indicazioni delle prove precedenti restano nello storico. Per riprendere il lavoro usare l’ultima voce di questo registro.
+
 ## 30/12/2026 · Uncle DAF’s · Motion 02 approvata, integrazione da provare su iPad
 
 Vittorio ha approvato la splash V3 Motion 02. Parte dall’esplosione, senza la tag iniziale. Dopo il riflesso il titolo resta a schermo e lampeggia solo PRESS START. Il pulsante apre Play 08.1 al primo tocco, anche durante il lampeggio. Se le risorse sono ancora in caricamento l’avvio resta in attesa senza richiedere un secondo tocco.
@@ -253,3 +257,73 @@ Dopo PRESS START, play08.html?spot=rosa&zona=d apre la parete lunga. Aggiungere 
 Design Bible v2.97. Dal campo toccare MOTT per A, HAVEN per B o la stella e 1985 per C. Tutta permette un tratto senza interruzioni. A, B e C ingrandiscono la stessa tela. Fine conserva un PNG trasparente da 2984 × 353 px in fatlife.test.play08.handball.09 e torna al campo.
 
 Dopo PRESS START, play08.html?spot=handball apre Tutta. Aggiungere &zona=a, &zona=b o &zona=c per i dettagli. Verificati in simulazione Canvas l’accesso diretto a Tutta e C, il tocco sulle tre parti del muro, i cambi di vista e il ripristino. Resta la prova su Safari per iPad.
+
+## 01/01/2027 · Spot 10 Cypress Court · Approvato · Play 08.24
+
+Design Bible v2.98. Toccare i mattoni ai lati del primo portone (A e B), il fianco verso la corte (C), i due lati del portone di fondo (D ed E) e il fianco est (F). Si apre soltanto la parete raggiunta. Fine salva il singolo disegno e lo mostra in strada. Gli indicatori gialli restano nelle tavole di studio.
+
+Dopo PRESS START, play08.html?spot=cypress&zona=f apre il fianco est. Cambiare la lettera per le altre cinque pareti. Verificati in simulazione l’accesso diretto a F, i sei tocchi dalla strada e la riapertura di ogni disegno dopo ricarica. Da verificare il tocco vicino a chioma e telefoni su Safari per iPad.
+
+## 01/01/2027 · Spot 11 Mott Haven Bakery · Approvato · Play 08.25
+
+Design Bible v2.99. Toccare la serranda illuminata sul fronte (A), i mattoni sotto le griglie (B), il muro oltre il pluviale (C) o la serranda di carico (D). Fine riporta in strada. Lo stesso browser conserva i quattro disegni separatamente. Nessuna etichetta aggiuntiva in strada.
+
+Dopo PRESS START, play08.html?spot=bakery&zona=b apre la parete lunga. Cambiare la lettera per le altre aree. Provati i quattro tocchi, la riapertura di ogni parete e l’accesso diretto a D in simulazione. Resta la prova su iPad.
+
+## 01/01/2027 · Spot 12 Keys · Approvato · Play 08.26
+
+Design Bible v2.100. Toccare la serranda sotto la chiave a bandiera (A) o il fianco in mattoni nel vicolo (B). Il writer raggiunge la superficie e apre il close-up corrispondente. Fine riporta il disegno in strada. Non aggiungere pulsanti alla scena.
+
+Dopo PRESS START, play08.html?spot=keys&zona=b apre il fianco. Usare zona=a per la serranda. Provati i due tocchi, la riapertura dei disegni e l’accesso diretto a B in simulazione. Resta la prova su Safari per iPad.
+
+## 01/01/2027 · Spot 13 Bronx Plumbing Supply · Approvato · Play 08.27
+
+Design Bible v2.101. Toccare il muro sotto WILL CALL (A) o la fascia dietro le cabine (B). Il writer apre il close-up al termine del percorso. Fine salva il singolo disegno e lo mostra in strada. Solo pareti resta un comando della galleria di studio.
+
+Dopo PRESS START, play08.html?spot=plumbing&zona=b apre il muro dietro le cabine. Usare zona=a per la fascia lunga. Provati i due tocchi, la riapertura di entrambe le immagini e l’accesso diretto a B in simulazione. Resta la prova su Safari per iPad.
+
+## 01/01/2027 · Spot 14 Big Sal’s Loading Yard · Approvato · Play 08.28
+
+Design Bible v2.102. Toccare i mattoni sotto la doppia griglia (A), la serranda di carico (B) o i mattoni oltre STAFF ONLY (C). Fine salva la superficie scelta e riporta il writer in strada.
+
+Dopo PRESS START, play08.html?spot=loading&zona=b apre la serranda. Usare zona=a e zona=c per i mattoni. Verificati in simulazione l’accesso diretto a B, i tocchi, la persistenza e la compatibilità con il disegno precedente. Verificare su Safari per iPad la selezione di C con il deposito in primo piano.
+
+## 01/01/2027 · Spot 15 Rosa’s Boiler Room · Approvato · Play 08.29
+
+Design Bible v2.103. Toccare i mattoni imbiancati oltre la porta BOILER ROOM (A) o la fascia sotto la griglia (B). Il writer raggiunge la parete e apre il close-up. Fine salva il singolo disegno e lo mostra in strada.
+
+Dopo PRESS START, play08.html?spot=boiler&zona=a apre il muro imbiancato. Usare zona=b per il fianco. Provati i due tocchi e la riapertura di entrambe le immagini in simulazione. Su Safari per iPad verificare la selezione della fascia stretta.
+
+## 01/01/2027 · Spot 16 Willow Playground · Approvato · Play 08.30
+
+Design Bible v2.104. Toccare i mattoni attorno alla targa (A) o la fascia sotto la vetrata frontale (B) e laterale (C). Fine salva la singola tela e mostra il pezzo nel parco.
+
+Dopo PRESS START, play08.html?spot=willow&zona=a apre la parete della targa. Usare zona=b e zona=c per i basamenti. Provati i tre tocchi e la riapertura dei disegni in simulazione. Su Safari per iPad verificare la selezione delle fasce strette.
+
+## 01/01/2027 · Spot 17 Leon’s Barber Shop · Approvato · Play 08.31
+
+Design Bible v2.105. Toccare le piastrelle sotto CUTS (A) o SHAVES (B). Invio sceglie il più vicino dei due punti di arrivo. Fine salva la singola tela e mostra il pezzo su Sound Avenue.
+
+Dopo PRESS START, play08.html?spot=leon&zona=a apre il lato sinistro. Usare zona=b per il lato destro. Provati i due tocchi e la riapertura delle immagini in simulazione. Su Safari per iPad verificare la selezione delle fasce fra i personaggi e il distributore.
+
+## 01/01/2027 · Spot 18 Sound City Records · Approvato · Play 08.32
+
+Design Bible v2.106. Toccare il legno sotto le copertine (A) o sotto i vinili (B). Il borsone si può trascinare sopra le fasce. Fine salva la tela scelta e mostra il pezzo su Sound Avenue.
+
+Dopo PRESS START, play08.html?spot=sound&zona=a apre il pannello sinistro. Usare zona=b per il lato destro. Verificati i due tocchi e la riapertura delle immagini in simulazione. Su Safari per iPad controllare la precisione del tocco sui 19 px di altezza e la leggibilità delle tag.
+
+## 01/01/2027 · Play 08.33 · Spot 19 · Una tela per la fiancata
+
+Tocco su portiera o vano di carico per aprire A o B. Tutta permette un tratto continuo tra i due lati. Fine salva un PNG in fatlife.test.play08.van.19. Per la prova diretta dopo PRESS START usare play08.html?spot=van e aggiungere &zona=a oppure &zona=b per i dettagli.
+
+In simulazione Canvas verificati tocco, cambio di vista, tratto sulla giunzione, Annulla, riproiezione, ripristino alla riapertura e accesso diretto alle tre viste. Restano da verificare su Safari per iPad il tratto vicino ai passaruota e la fluidità con la tela piena.
+
+## 01/01/2027 · Play 08.34 pubblicata
+
+Codice [55c7e2b](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/55c7e2b8871676b2ba555c473bb422533a32942d) su `develop` · Pubblicazione [714110f](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/714110f7226999ba9daf4ca19da27a474edb87a7) su `main` · [GitHub Pages](https://github.com/vittoriogagliardi-cmd/Fatlife-game/actions/runs/53210818869) · Design Bible v2.108
+
+Registrate le viste e le interazioni degli spot dal 10 al 19. [Indice completo](../../AGENTS.md#spot-giocabili). Skyline 02 e Electric Yard precedono l’avvio a 2×. Il quadrante a destra mantiene il punto fisso e offre 45 viste. A sinistra il borsone trascinabile usa il modello scelto a Clothing. Sono disponibili otto bombolette, un marker, cinque tappini e il Walkman con cinque cassette tramite EJECT. Play apre NTS in una pagina esterna. Il Blackbook resta fuori dal borsone.
+
+Da [Big Sal’s 06](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&shop=sal) scegliere fra 12 Krylon e 12 Rust-Oleum, poi toccare uno degli otto posti. Ogni esemplare ha una riserva propria. Sono disponibili Pilot, Mini-Wide, Uni-Wide e Mop DIY. Lo spray si consuma finché si tiene premuto. Annulla non ricarica. Fine salva sul dispositivo e riporta in strada. Lo [spot 19](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&spot=van) usa una tela sola per A, B e Tutta.
+
+Sulla pagina pubblica in Chromium touch verificati avvio, mappa, borsone, cambio di tinta, abito e borsa, apertura di Q09, tratto sul furgone e recupero del disegno e della riserva. Da riprovare su iPad audio, precisione dei tocchi, trascinamento e prestazioni sulle tele ampie.

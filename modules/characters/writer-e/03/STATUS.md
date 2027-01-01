@@ -1,6 +1,6 @@
 ## 31 dicembre 2026 · Writer E · Prova 03
 
-**01/01/2027 · [Play 08.7](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79) · [Camerino 06G](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&clothing=06g)**. Questa prova è conservata per confronto. Per la partita, i salvataggi e i test attuali vedere il [registro di Clothing](../../clothing/STATUS.md). Le istruzioni qui sotto descrivono la prova autonoma al momento della sua pubblicazione.
+**01/01/2027 · Design Bible v2.108 · [Play 08.34](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f) · [Camerino 06G](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&clothing=06g)**. Questa prova è conservata per confronto. Per la partita, i salvataggi e i test attuali vedere il [registro di Clothing](../../clothing/STATUS.md). Le istruzioni qui sotto descrivono la prova autonoma al momento della sua pubblicazione.
 
 ## Storico della prova
 

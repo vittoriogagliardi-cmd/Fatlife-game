@@ -1,5 +1,9 @@
 # Environment · Registro per Master Control
 
+**[Play 08.34](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f) · [Master Control](../../AGENTS.md) · Design Bible v2.108**
+
+Le indicazioni delle prove precedenti restano nello storico. Per riprendere il lavoro usare l’ultima voce di questo registro.
+
 ## 27/12/2026 · Coordinamento iniziale
 
 Ultimo obiettivo noto a Master Control — Cortile posteriore e vicolo laterale di Big Sal a zoom 3×. In attesa del primo resoconto del modulo. Aggiornare in autonomia secondo AGENTS.md.
@@ -198,3 +202,71 @@ Dopo node build.mjs eseguire node modules/environment/rosa-spot08/check.cjs e i 
 Base d884f91, Design Bible v2.97. Livello v3-0. Un solo fondale continuo per MOTT, HAVEN e stella con 1985. Le porzioni misurano 593, 654 e 742 px a 2× con altezza utile di 235 px. L’area dipingibile esclude i montanti, la copertina e lo zoccolo. Il parametro coverBase del motore di pittura permette di coprire la vecchia scritta conservando le ombre dei giunti. Solo il muro del campo attiva questa opzione.
 
 Dopo node build.mjs eseguire node modules/environment/handball-spot09/check.cjs e gli otto test precedenti con @napi-rs/canvas. Verificati in simulazione i tre accessi dal campo, le coordinate di confine, la copertura opaca, il disegno su Tutta, la riproiezione e la riapertura. Da provare su iPad la selezione delle estremità e la fluidità a tela piena.
+
+## 01/01/2027 · Spot 10 Cypress Court · Approvato · Play 08.24
+
+Base f54575c, Design Bible v2.98. Le superfici A, B, C seguono il livello v2-0 e D, E, F il livello v2-1. Le due facciate hanno pendenza +1/2 e i fianchi C e F −1/2. Le sei tele hanno fondali propri e salvataggi separati. Gli elementi della corte su v2--1 e gli attori restano davanti alla pittura dove si sovrappongono. Il percorso verso D passa a lato dell’ingresso.
+
+Dopo node build.mjs eseguire node modules/environment/cypress-spot10/check.cjs e i nove test precedenti con @napi-rs/canvas. Superati i dieci test. In simulazione Canvas verificati i sei arrivi, il tocco sulle pareti, la pittura, il rientro e il ripristino delle sei immagini. Controllate le sovrapposizioni di chioma e telefoni. Da riprovare su iPad. Nessuna pubblicazione.
+
+## 01/01/2027 · Spot 11 Mott Haven Bakery · Approvato · Play 08.25
+
+Base 6b04a0f, Design Bible v2.99. Sul livello v1-0, A è la serranda del fronte e B, C e D seguono il vicolo tra la Bakery e Rivera. I quattro fondali hanno tele indipendenti. La pittura esclude guide, maniglie, pluviali, griglie e basamento. Il passaggio accanto a Rivera mantiene la sezione dinamica della scena.
+
+Dopo node build.mjs eseguire node modules/environment/bakery-spot11/check.cjs e i dieci test precedenti con @napi-rs/canvas. Superati tutti gli undici test. In simulazione Canvas verificati l’arrivo sui quattro punti, il tocco sulle aree, la riproiezione sulle due facce e il ripristino separato. Da verificare su Safari per iPad.
+
+## 01/01/2027 · Spot 12 Keys · Approvato · Play 08.26
+
+Base e19f518, Design Bible v2.100. Livello v0-2. A comprende solo le doghe della serranda semiaperta. B segue la sagoma dei mattoni sotto la lampada e la griglia, con un risvolto sullo spigolo in pietra. La fascia orizzontale è continua. La stessa maschera delimita le aree di tocco e il disegno. Le due superfici hanno salvataggi indipendenti.
+
+Dopo node build.mjs eseguire node modules/environment/keys-spot12/check.cjs e gli undici test precedenti con @napi-rs/canvas. Superati i dodici test. In simulazione Canvas verificati i due arrivi, il tocco, il tratto sulla fascia continua, il ritorno alle due facce e la riapertura di entrambi i disegni. Da controllare su iPad.
+
+## 01/01/2027 · Spot 13 Bronx Plumbing Supply · Approvato · Play 08.27
+
+Base 4de9eba, Design Bible v2.101. Sul livello v0-1 la fascia sotto WILL CALL (A) e il muro sotto la griglia (B) seguono la stessa pendenza di −1/2. Le due sagome seguono i gradini del basamento. Le cabine restano nella posizione approvata. Il disegno prosegue sul muro dietro entrambe.
+
+Dopo node build.mjs eseguire node modules/environment/plumbing-spot13/check.cjs e i dodici test precedenti con @napi-rs/canvas. Superati tutti i tredici test. In simulazione Canvas verificati i punti di arrivo, il tocco sulle due aree, il ritorno in strada, la visibilità tra le cabine e il ripristino dei due disegni. Da controllare su iPad.
+
+## 01/01/2027 · Spot 14 Big Sal’s Loading Yard · Approvato · Play 08.28
+
+Base 00e1dc3, Design Bible v2.102. Sul livello v0-3 le nuove pareti A e C e la serranda B condividono il livello di proiezione con pendenza +1/2. Le due pareti conservano PNG separati. La serranda mantiene il formato della 08.27 e il disegno già presente. La facciata, la porta e gli ingombri del cortile restano invariati.
+
+Dopo node build.mjs eseguire node modules/environment/loading-spot14/check.cjs e i tredici test precedenti con @napi-rs/canvas. Superati tutti i quattordici test. In simulazione Canvas verificati anche la riapertura di un salvataggio della 08.27, i nuovi tratti, i tre accessi, il rientro e il ripristino. Resta la prova su iPad.
+
+## 01/01/2027 · Spot 15 Rosa’s Boiler Room · Approvato · Play 08.29
+
+Base 38247fa, Design Bible v2.103. Sul livello v5-2 il muro imbiancato (A) e la fascia di mattoni rossi sotto la griglia (B) seguono le pendenze +1/2 e −1/2. Le due tele sono indipendenti. Restano liberi pluviale, griglia, manometro, valvola e zoccolo.
+
+Dopo node build.mjs eseguire node modules/environment/boiler-spot15/check.cjs e i quattordici test precedenti con @napi-rs/canvas. Superati tutti i quindici test. In simulazione Canvas verificati anche i due percorsi, il tocco sulle pareti, il tratto, il ritorno in strada, il ripristino e l’accesso diretto a B. Da verificare su iPad.
+
+## 01/01/2027 · Spot 16 Willow Playground · Approvato · Play 08.30
+
+Base af57165, Design Bible v2.104. Il livello v4-0 ospita il muro della targa A e le fasce sotto le finestre B e C. I due contorni della targa e della lampada determinano la corrispondenza tra le coordinate di A e i mattoni in strada. Il metodo project comune accetta anche una copia del disegno adattata alla facciata. Il telaio dell’altalena resta in primo piano e il PNG di C conserva anche il tratto nascosto.
+
+Dopo node build.mjs eseguire node modules/environment/willow-spot16/check.cjs e i quindici test precedenti con @napi-rs/canvas. Superati tutti i sedici test. In simulazione Canvas verificati anche i tre percorsi, il tocco sulle pareti, il tratto, il ritorno al parco, il ripristino e l’accesso diretto a C. Da verificare su iPad.
+
+## 01/01/2027 · Spot 17 Leon’s Barber Shop · Approvato · Play 08.31
+
+Base 810d146, Design Bible v2.105. Due fasce di piastrelle blu su v6-0, sotto CUTS e SHAVES. Ciascuna usa un fondale da 1024 × 512 px, una tela da 1005 × 213 px e pendenza +1/2. Le due proiezioni restano dietro personaggi e arredi. Vetrine, porta e marciapiede sono esclusi.
+
+Dopo node build.mjs eseguire node modules/environment/leon-spot17/check.cjs e i sedici test precedenti con @napi-rs/canvas. Superati tutti i diciassette test. In simulazione Canvas verificati anche i due percorsi, il tocco sulle fasce, il tratto, il ritorno in strada, il ripristino e l’accesso diretto a B. Da verificare su iPad.
+
+## 01/01/2027 · Spot 18 Sound City Records · Approvato · Play 08.32
+
+Base 9f9ca2f, Design Bible v2.106. Due pannelli in legno sotto le vetrine di v6-1. Le fasce rettificate misurano 368 × 19 e 374 × 19 px nella vista a 2×. Le proiezioni seguono la pendenza +1/2. Vetrine, telai, soglia e marciapiede restano liberi.
+
+Dopo node build.mjs eseguire node modules/environment/sound-spot18/check.cjs e i diciassette test precedenti con @napi-rs/canvas. Superati i diciotto test. Verificati in simulazione anche i due percorsi, il tocco sulle fasce, il tratto, il ritorno in strada, il ripristino delle tele e l’accesso diretto a B. Da verificare su iPad.
+
+## 01/01/2027 · Play 08.33 · Spot 19 · Furgone di Ramos Auto
+
+Base f9edba7, Design Bible v2.107. A Q05 portiera e vano di carico condividono una tela da 1494 × 625 px. La proiezione viene applicata sul veicolo prima delle maschere di visibilità. Lo spot 05 sulle serrande rimane separato.
+
+Dopo node build.mjs eseguire node modules/environment/van-spot19/check.cjs e i diciotto test precedenti con @napi-rs/canvas. Superati tutti i test. In simulazione Canvas verificati i percorsi a entrambi i punti, la sfumatura al passaggio dietro il mezzo e il ritorno alla fiancata. Collisioni invariate.
+
+## 01/01/2027 · Play 08.34 pubblicata
+
+Codice [55c7e2b](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/55c7e2b8871676b2ba555c473bb422533a32942d) su `develop` · Pubblicazione [714110f](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/714110f7226999ba9daf4ca19da27a474edb87a7) su `main` · [GitHub Pages](https://github.com/vittoriogagliardi-cmd/Fatlife-game/actions/runs/53210818869) · Design Bible v2.108
+
+Ripristinate in questo registro le schede degli spot dal 10 al 19 incluse nella Play 08.33. La [lista dei 19 spot](../../AGENTS.md#spot-giocabili) permette di aprire ogni luogo direttamente. Il muro di Big Sal’s è lo spot 01. La serranda originale conserva i disegni nello spot 14B. Il cartellone di Ramos resta nel 05, la fiancata del furgone è il 19. A [Q09](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&zona=Q09) la fototessera si trova nel piazzale della Public School.
+
+Il gioco usa 26 livelli HD e 49 fondali per il disegno. Le immagini vengono controllate al caricamento senza forzare la decodifica simultanea. I test dei 19 spot e `node --expose-gc modules/characters/clothing/check.cjs --routes` hanno coperto 65 accessi, 1.300 percorsi e 9.886 segmenti senza errori. Su iPad verificare le pareti lunghe, le maschere sul cartellone e la fiancata del camioncino. Restano aperte le valutazioni artistiche già annotate.

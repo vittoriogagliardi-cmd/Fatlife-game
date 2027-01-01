@@ -1,5 +1,15 @@
 # Clothing · Registro condiviso
 
+## 01/01/2027 · Play 08.34 pubblicata
+
+Codice [55c7e2b](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/55c7e2b8871676b2ba555c473bb422533a32942d) su `develop` · Pubblicazione [714110f](https://github.com/vittoriogagliardi-cmd/Fatlife-game/commit/714110f7226999ba9daf4ca19da27a474edb87a7) su `main` · [GitHub Pages](https://github.com/vittoriogagliardi-cmd/Fatlife-game/actions/runs/53210818869) · Design Bible v2.108
+
+[Play 08.34](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f) · [Camerino 06G](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=714110f&clothing=06g) · [Master Control](../../../AGENTS.md) · [Guida tecnica](README.md)
+
+Writer 00, Rivet 01 e Military M-65 offrono 192 combinazioni gratuite ciascuno. I capi sono indipendenti per look. Sport, Workwear e Military condividono l’inventario. Il borsone scelto segue il writer dal ritratto alla strada e cambia anche sullo schermo. La vista frontale chiusa mantiene il 95% della larghezza di quella aperta. Il contenuto include gli otto spray con riserve separate e un marker a scelta da Big Sal’s.
+
+Verificati 576 abbinamenti e 18.432 fotogrammi nelle otto direzioni con quattro pose ciascuna. In Chromium sulla pagina ufficiale verificati l’ingresso al 06G, il cambio di look e borsone, il ritorno in strada e il ripristino alla riapertura. Da provare su iPad i tocchi sui campioni, le svolte e le prese delle mani.
+
 ## 01/01/2027 · Play 08.7 pubblicata
 
 [Play 08.7](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79) · [Camerino 06G](https://vittoriogagliardi-cmd.github.io/Fatlife-game/play08.html?build=be14b79&clothing=06g) · [Master Control](../../../AGENTS.md) · [Guida tecnica](README.md) · Design Bible v2.79
