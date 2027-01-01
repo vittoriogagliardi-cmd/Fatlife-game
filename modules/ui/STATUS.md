@@ -199,3 +199,21 @@ Prove locali dalla radice con Node e le dipendenze @napi-rs/canvas e pngjs
     node modules/characters/clothing/check.cjs
 
 Restano i controlli tattili su iPad. La pagina pubblica è invariata.
+
+## 01/01/2027 · Spot 01 Big Sal’s · Approvato · Play 08.15
+
+Base 22060d4, Design Bible v2.89. Il tocco sui mattoni a destra della vetrina conduce al close-up. Il borsone conserva le otto riserve, i cinque tappini e il marker. Annulla non ricarica la bomboletta. Fine salva il livello trasparente nella chiave fatlife.test.play08.bigsal.front.01 e riporta il writer davanti al pezzo. Toccare di nuovo il muro per continuare. La serranda resta separata. Nessun caricamento di immagini.
+
+Prova diretta con play08.html?spot=sal. Simulati tocco, cambio tappino, marker, annullamento, bordi protetti, rientro e ripristino in una nuova sessione. Controllare in Safari sul dispositivo la precisione del tocco e il salvataggio. Pagina pubblica invariata.
+
+## 01/01/2027 · Spot 02 Rivera Grocery · Approvato · Play 08.16
+
+Base 87cb86e, Design Bible v2.90. Tocco su lamelle o mattoni a destra, percorso fino a Rivera, editor unico con borsone, Annulla e Fine. Accesso diretto con play08.html?spot=rivera. Il PNG trasparente nella chiave fatlife.test.play08.rivera.front.02 consente di riprendere il lavoro senza toccare la parete o la serranda di Big Sal. Nessuna importazione di immagini.
+
+Simulati tocco sulle due superfici, spray, marker, cambio tappino, consumo, Annulla e ripresa in una nuova sessione. Resta la prova su Safari per iPad. Pagina pubblica invariata.
+
+## 01/01/2027 · Spot 03 Nino’s Pizza · Approvato · Play 08.17
+
+Design Bible v2.91. Tocco sul fianco, avvicinamento e primo piano nella zona corrispondente. A, B, C e Tutta condividono disegno, Annulla e Fine. Il PNG trasparente viene salvato in fatlife.test.play08.nino.side.03, separato da Rivera e Big Sal. Nessuna importazione di immagini.
+
+Accesso diretto con play08.html?spot=nino oppure con &parte=a, &parte=b, &parte=c in coda. Verificati in simulazione cambio di zona, tratto continuo, consumo, salvataggio e ripresa. Safari su iPad da provare. Pagina pubblica invariata.

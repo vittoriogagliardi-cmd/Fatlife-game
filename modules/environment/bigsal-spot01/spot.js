@@ -1,13 +1,10 @@
-// Big Sal V4 / v0-0. One transparent paint plane, two material passes.
-// The facade follows the +1/2 axis. Coordinates below are independent of the camera.
-const salSpot01=(()=>{
- const key='fatlife.test.play08.bigsal.front.01'
+// The slope selects a front (+1/2) or side (-1/2) facade. The editor and
+// hit-test use the same union of rectangles in local ink coordinates.
+function createPaintSpot({key,background,editor,face,regions,cm,slope=.5,holes=[]}){
  const art=new Image()
- art.src='modules/environment/bigsal-spot01/wall.webp'
- const editor={x:132,y:0,w:809,h:461}
- const face={x:669,y:143,w:193,h:155}
- const box={...face,h:face.h+face.w/2}
- const footX=753,footY=405
+ art.src=background
+ const rise=Math.min(0,slope*face.w)
+ const box={...face,y:face.y+rise,h:face.h+Math.abs(slope)*face.w}
  let saved=null
  async function restore(){
   try{
@@ -21,19 +18,19 @@ const salSpot01=(()=>{
  }
  const ready=Promise.all([art.decode(),restore()])
  function hit(x,y){
-  const u=(x-face.x)/face.w,v=(y-face.y-(x-face.x)/2)/face.h
+  const u=(x-face.x)/face.w,v=(y-face.y-slope*(x-face.x))/face.h
   return u>=0&&u<1&&v>=0&&v<1&&inside(u*editor.w,v*editor.h)
  }
  function inside(u,v){
-  return u>=0&&v>=0&&u<editor.w&&v<editor.h&&(u<footX||v<footY)
+  return regions.some(([x,y,w,h])=>u>=x&&v>=y&&u<x+w&&v<y+h)&&!holes.some(([a,b,r,d])=>u>=a&&u<r&&v>=b&&v<d)
  }
  function open(bg,pen){
-  bg.drawImage(art,0,0,960,540)
+  bg.drawImage(art,0,0,bg.canvas.width,bg.canvas.height)
   // Clip broad caps, drips and marker tips too, even when the pointer leaves the brick.
   pen.beginPath()
-  pen.rect(0,0,editor.w,footY)
-  pen.rect(0,footY,footX,editor.h-footY)
-  pen.clip()
+  for(const region of regions)pen.rect(...region)
+  for(const [x,y,r,d] of holes)pen.rect(x,y,r-x,d-y)
+  pen.clip('evenodd')
   if(saved)pen.drawImage(saved,0,0)
  }
  function save(layer){
@@ -65,7 +62,7 @@ const salSpot01=(()=>{
   const relief=shading(bg,0,0,W,H,make)
   q.clearRect(0,0,W,H)
   q.save()
-  q.scale(sx,sy);q.transform(1,.5,0,1,0,0)
+  q.scale(sx,sy);q.transform(1,slope,0,1,0,-rise)
   q.imageSmoothingEnabled=true;q.imageSmoothingQuality='high'
   q.globalAlpha=.91
   q.drawImage(saved,0,0,face.w,face.h)
@@ -73,5 +70,13 @@ const salSpot01=(()=>{
   q.save();q.globalCompositeOperation='source-atop'
   q.drawImage(relief,0,0);q.restore()
  }
- return {ready,editor,box,inside,hit,open,save,shading,project,get saved(){return saved}}
-})()
+ return {ready,art,editor,box,cm,inside,hit,open,save,shading,project,get saved(){return saved}}
+}
+
+const salSpot01=createPaintSpot({
+ key:'fatlife.test.play08.bigsal.front.01',
+ background:'modules/environment/bigsal-spot01/wall.webp',
+ editor:{x:132,y:0,w:809,h:461},cm:{x:0,y:0,w:283,h:161},
+ face:{x:669,y:143,w:193,h:155},
+ regions:[[0,0,809,405],[0,405,753,56]]
+})

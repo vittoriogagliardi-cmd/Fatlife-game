@@ -1,5 +1,5 @@
 <!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>FAT LIFE · PLAY 08.15 · Mott Haven · 2×</title>
+<title>FAT LIFE · PLAY 08.17 · Mott Haven · 2×</title>
 <style>:root{--fl-system-font:Helvetica, "Helvetica Neue", Arial, sans-serif}button,select,input,textarea{font-family:var(--fl-system-font)}*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#100c1e;color:#ffe4ad;font:700 14px Helvetica, "Helvetica Neue", Arial, sans-serif;text-align:center}body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}main{position:fixed;transform-origin:center}canvas{width:100%;height:100%;display:block;cursor:pointer}aside{position:fixed;top:76%;left:5%;width:90%;pointer-events:none;line-height:1.6}
 #screen1{position:relative;z-index:2;-webkit-touch-callout:none}
 #district05{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict;background:#1a1626}
@@ -245,7 +245,8 @@ const dafIntro=(()=>{
 <script src="modules/characters/clothing/play08.js?v=087"></script>
 <script src="modules/ui/spray24/reserve.js?v=0814"></script>
 <script src="modules/ui/spray24/counter.js?v=0814"></script>
-<script src="modules/environment/bigsal-spot01/spot.js?v=0815"></script>
+<script src="modules/environment/bigsal-spot01/spot.js?v=0817"></script><script src="modules/environment/rivera-spot02/spot.js?v=0816"></script>
+<script src="modules/environment/nino-spot03/spot.js?v=0817"></script>
 <script>
 
 const policeEnabled=false
@@ -938,7 +939,7 @@ let svg=document.createElementNS('http://www.w3.org/2000/svg','path')
 
 // The saved transparent ink uses the same UV domain as the metal curtain.
 const shutterRect={x:519,y:201,w:333,h:220}
-let brick=false,brickWarning=0
+let brick=null,brickWarning=0
 let pilot=false,shutter=false,historyInk=[],shadeMap,priorLight
 // Play 08.5 · inventory skins. All coordinates in logical HUD pixels.
 const flBags=(()=>{
@@ -1492,7 +1493,7 @@ function shutterControls(){
   txt(brush==='marker'?nib[data.nib]+'  /  '+Math.max(0,Math.floor(level()-usage))+'%':hues[data.hue]+'  /  '+tips[data.cap],490,y,16,paper)
  }
 }
-function openPaint(type,frontWall=false){brick=frontWall;labSample=false;resetMist();
+function openPaint(type,frontWall=null){brick=frontWall;labSample=false;resetMist();
 kit();practice=type==='book';shutter=!brick&&!practice&&zone===0&&sel===3;brush=type
 if(!pilot&&type==='marker'&&level()<4){say('Ricarica gratis da Big Sal');return}
 if((type==='piece'&&data.cans<2)||(type==='spray'&&!data.cans)){say('Compra spray da Big Sal, a destra');return}
@@ -1508,14 +1509,14 @@ area={x:Math.round((960-W)/2),y:Math.round((532-H)/2),w:W,h:H}
 if(practice&&pilot)area.y=12;
 if(shutter){W=900;H=522;area={x:29,y:10,w:W,h:H}}
 if(brick){
- area={...salSpot01.editor};W=area.w;H=area.h
- rect={x:0,y:0,w:283,h:161}
+ area={...brick.editor};W=area.w;H=area.h
+ rect={...brick.cm}
 }
 layer=canvas(W,H);ctx=layer.getContext('2d',{willReadFrequently:true})
-board=canvas(960,540);let bg=board.getContext('2d')
+board=canvas(brick===ninoSpot03?2400:960,540);let bg=board.getContext('2d')
 if(brick){
- salSpot01.open(bg,ctx)
- shadeMap=salSpot01.shading(bg,area.x,area.y,W,H,canvas)
+ brick.open(bg,ctx)
+ shadeMap=brick.shading(bg,area.x,brick===ninoSpot03?34:area.y,W,H,canvas)
  historyInk=[];print03=canvas(W,H);dirty03=true
  return
 }
@@ -1561,7 +1562,10 @@ function cycleTip(dir){
 }
 
 function drawPoint(px,py,down){
-if(brick&&!salSpot01.inside(px-area.x,py-area.y)){endStroke85();return}
+if(brick===ninoSpot03){
+ // Clip under the metalwork without interrupting an ongoing stroke.
+ if(px<0||py<0||px>=area.w||py>=area.h){endStroke85();return}
+}else if(brick&&!brick.inside(px-area.x,py-area.y)){endStroke85();return}
 let u=clamp(px-area.x,0,area.w),v=clamp(py-area.y,0,area.h)
 if(!begun){begun=performance.now();deadline=policeEnabled?begun+duration*1000:Infinity}
 if(down){if(labSample){ctx.clearRect(0,0,layer.width,layer.height);resetMist();labSample=false}last=[u,v]}
@@ -1588,6 +1592,7 @@ function drawBar02(){
  touch(863,-44,97,44,()=>finish('done'))
 }
 function paintUI(){aerosolFrame();
+if(brick===ninoSpot03)return brick.paint(g,ink03(),touch,txt,box,drawBar02)
 g.drawImage(board,0,0)
 let {x:a,y:b,w,h}=area
 if(!shutter&&!pilot){for(let r of [[0,0,960,b],[0,b,a,h],[a+w,b,a,h],[0,b+h,960,540-b-h]])box(...r,'#110e23ad')
@@ -1616,8 +1621,8 @@ if(msg&&until>time)label(msg,385,490,red)
 function finish(how){
  endStroke85()
  if(pilot&&brick){
-  if(how==='done'&&begun&&!salSpot01.save(layer))brickWarning=time+4
-  brick=false;historyInk=[];resetMist();go('pilot');scene04.restoreBag();return
+  if(how==='done'&&begun&&!brick.save(layer))brickWarning=time+4
+  brick=null;historyInk=[];resetMist();go('pilot');scene04.restoreBag();return
  }
  if(pilot&&practice){book02=layer;pen=null;historyInk=[];go('pilot');scene04.restoreBag();return}
  if(shutter&&pilot){pen=null;if(how==='done')storeShutter();historyInk=[];go('pilot');scene04.restoreBag();return}
@@ -1698,7 +1703,8 @@ if(button){if(mode==='bag'&&button.inspect){bagPress={id:e.pointerId,at:time,put
  releaseAction={id:e.pointerId,fn:button.fn,touch:e.pointerType==='touch'};return}
  if(button.hold)held[e.pointerId]=button.hold;else button.fn();return}
 if(stamp){if(b>=0&&stamp.fingers.size<2)stamp.fingers.set(e.pointerId,[a-area.x,b-area.y]);return}
-if(mode==='paint'&&brick&&!salSpot01.inside(a-area.x,b-area.y))return
+if(mode==='paint'&&brick===ninoSpot03)[a,b]=brick.point(a,b)
+if(mode==='paint'&&brick&&!brick.inside(a-area.x,b-area.y))return
 if(mode==='paint'&&pen==null&&!grab&&a>=area.x&&a<=area.x+area.w&&b>=area.y&&b<=area.y+area.h){if(data.tool==='none'){say('Scegli uno strumento nel borsone');if(pilot)pouch.open=true;return}captureStroke()
  if(pilot&&(shutter||brick)&&!practice&&data.tool==='spray'&&!reserve85.begin(data.hue,data.cap)){
   historyInk.pop();data.tool=brush='none';pouch.open=true;return
@@ -1714,7 +1720,7 @@ if(mode==='street'){auto=clamp(u,28,limit()-28);goal=null}}
 }
 cv.onpointermove=e=>{if(grab?.id===e.pointerId){movePouch(e);return}
  if(stamp){const [a,b]=point(e);movePhoto(e.pointerId,a-area.x,b-area.y);return}
- if(mode==='paint'&&e.pointerId===pen&&pollSpray85()){let samples=e.getCoalescedEvents?.();for(let pt of samples?.length?samples:[e])drawPoint(...point(pt),false)}}
+ if(mode==='paint'&&e.pointerId===pen&&pollSpray85()){let samples=e.getCoalescedEvents?.();for(let pt of samples?.length?samples:[e]){if(pen==null)break;const p=point(pt);drawPoint(...(brick===ninoSpot03?brick.point(...p):p),false)}}}
 cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{if(shop85===true){const [x,y]=point(e);counter85.up(e.pointerId,x,y,e.type!=='pointerup');return}if(clothing.up(e))return;if(grab?.id===e.pointerId){releasePouch(e);return}stamp?.fingers.delete(e.pointerId);delete held[e.pointerId];if(bagPress?.id===e.pointerId){const b=bagPress;bagPress=null;if(b.put&&mode==='bag'&&e.type==='pointerup'&&time-b.at<.42)b.put()}if(pen===e.pointerId)endStroke85()
  if(releaseAction?.id===e.pointerId){
  let a=releaseAction;releaseAction=null
@@ -2241,6 +2247,8 @@ function action(name){
  closeUI()
  if(name==='clothing'){route(19.45,-21,'clothing');walkTo='Clothing'}
  if(name==='shop'){route(4.5,.51,'shop');walkTo='il negozio'}
+ if(/^nino[012]$/.test(name)){route(...ninoSpot03.stops[Number(name[4])],name);walkTo='il fianco di Nino’s Pizza'}
+ if(name==='rivera'){route(-16.2,1.56,'rivera');walkTo='la serranda di Rivera Grocery'}
  if(name==='brick'){route(7.85,.87,'brick');walkTo='il muro di Big Sal’s'}
  if(name==='paint'){route(4.55,-9.6,'paint');walkTo='la serranda'}
  if(name==='front')visit(0)
@@ -2252,7 +2260,7 @@ function action(name){
    pouch.x=106;pouch.y=437
    pouch.open=false;pouch.caps=false;radio.eject=radio.open=false
    if(data.tool==='none')data.tool=data.cans?'spray':'marker'
-   openPaint(type==='book'?type:data.tool,type==='brick')
+   openPaint(type==='book'?type:data.tool,type==='brick'?salSpot01:type==='rivera'?riveraSpot02:type==='nino'?ninoSpot03:null)
  }
  function restoreBag(){
    if(currentBag){Object.assign(pouch,currentBag);currentBag=null}
@@ -2318,7 +2326,8 @@ function action(name){
        const job=task;task='';walkTo=''
        if(job==='clothing'){h.dir=5;clothing.open()}
        if(job==='shop'){h.dir=5;openCounter85()}
-       if(job==='brick'){h.dir=7;center();preparePaint('brick')}
+       if(/^nino[012]$/.test(job)){h.dir=5;center();ninoSpot03.choose(Number(job[4]));preparePaint('nino')}
+       if(job==='brick'||job==='rivera'){h.dir=7;center();preparePaint(job)}
        if(job==='paint'){h.dir=7;preparePaint('spray')}
      }
    }
@@ -2353,7 +2362,13 @@ function start(){
  const params=new URLSearchParams(location.search),tour=params.get('tour'),zone=params.get('zona')?.toUpperCase()
  const item=trials08.find(v=>v[0]===tour)
  const personView=[...residentViews,...piazze.views].find(z=>z.id===zone)
- if(params.get('spot')==='sal'){h.x=7.85;h.y=.87;h.dir=7;center();preparePaint('brick')}
+ if(params.get('spot')==='nino'){
+  const i=({a:0,b:1,c:2,tutta:3})[(params.get('parte')||'').toLowerCase()]
+  const z=Number.isInteger(i)?i:3
+  ;[h.x,h.y]=ninoSpot03.stops[z===3?1:z];h.dir=5;center();ninoSpot03.choose(z);preparePaint('nino')
+ }
+ else if(params.get('spot')==='rivera'){h.x=-16.2;h.y=1.56;h.dir=7;center();preparePaint('rivera')}
+ else if(params.get('spot')==='sal'){h.x=7.85;h.y=.87;h.dir=7;center();preparePaint('brick')}
  else if(params.has('clothing')){
   jump(5);h.x=19.45;h.y=-21;h.dir=5;center();clothing.open()
  }else if(params.get('shop')==='sal'){h.x=4.5;h.y=.51;h.dir=5;center();openCounter85()}else if(item)try08(item)
@@ -2655,20 +2670,20 @@ function markOnWall(o,s){
  }
  show(o.tagged,true)
 }
-function markOnBrick(o,s){
- const art=salSpot01.saved
+function markOnBrick(o,s,spot){
+ const art=spot.saved
  if(!art)return
  if(!o.tagged){
-  o.tagged=layer(258,336);o.tagged.className='surface';o.tagged.style.zIndex=o.depthIndex
+  o.tagged=layer(Math.ceil(spot.box.w*4/3),Math.ceil(spot.box.h*4/3));o.tagged.className='surface';o.tagged.style.zIndex=o.depthIndex
   o.tagged.addEventListener('contextrestored',invalidate)
  }
  if(o.ink!==art||o.inkBase!==o.el||o.rev!==revision){
-  salSpot01.project(o.tagged,o,layer)
+  spot.project(o.tagged,o,layer)
   o.ink=art;o.rev=revision;o.inkBase=o.el
   // Same z-index, after each swap from the base layer to the HD image.
   walls05.append(o.tagged)
  }
- const b=salSpot01.box
+ const b=spot.box
  if(o.tagScale!==s||o.tagX!==originX||o.tagY!==originY){
   xy(o.tagged,b.x*s+originX,b.y*s+originY,b.w*s,b.h*s)
   o.tagScale=s;o.tagX=originX;o.tagY=originY
@@ -2685,9 +2700,11 @@ function attach(o,im,s,reset){
   xy(im,(o.l+o.ox)*s+originX,(o.t+o.oy)*s+originY,o.layer.w*s,o.layer.h*s)
  }
  if(o.i===0&&o.p===3)markOnWall(o,s)
- if(o.i===0&&o.p===0){
+ const spot=o.i===0&&o.p===0?salSpot01:o.i===1&&o.p===1?riveraSpot02:o.i===6&&o.p===2?ninoSpot03:null
+ if(spot){
+  o.paintBox=spot.box
   if(reset&&o.tagged)o.inkBase=null
-  markOnBrick(o,s)
+  markOnBrick(o,s,spot)
  }
 }
 function renderPiece(o,q){
@@ -2870,7 +2887,7 @@ function drawAura(visible,inFront,M,tx,ty,reset){
    const draw=dst=>{
     copy(dst,o.el,dx,dy,a.w*s,a.h*s)
     if(o.tagged&&!o.tagged.hidden){
-     const b=o.p===0?salSpot01.box:{x:1345,y:-579.5,w:292,h:332}
+     const b=o.paintBox||{x:1345,y:-579.5,w:292,h:332}
      copy(dst,o.tagged,b.x*s+M[4],b.y*s+M[5],b.w*s,b.h*s)
     }
    }
@@ -3134,6 +3151,9 @@ function target(a,b){
   action('clothing');return
  }
  if(nearSal()&&h.y< -4.95&&u>=1330&&u<=1655&&v>u*.5-1307&&v<u*.5-1048){action('paint');return}
+ const ninoZone=ninoSpot03.section(u,v)
+ if(ninoZone>=0&&h.x>=41&&h.x<51){action('nino'+ninoZone);return}
+ if(h.y>=-.2&&riveraSpot02.hit(u,v)){action('rivera');return}
  if(h.y>=-.2&&salSpot01.hit(u,v)){action('brick');return}
  if(h.y>-5&&u>362&&u<505&&v<u*.5&&v>u*.5-244){action('shop');return}
  let x=(2*v+u)/192,y=(2*v-u)/192,shift=curb(x,y)/96
@@ -3462,7 +3482,7 @@ const syncLCD=mountLCD()
  function key(k){
    if(k==='m'||k==='M'){if(!shop85)mapToggle();return true}
    if(overview85||shop85)return false
-   if(k==='Enter'&&hd){if(h.x>=7&&h.x<9&&h.y>=0&&h.y<1.6)action('brick');else if(nearSal())action(h.y< -5?'paint':'shop');return true}
+   if(k==='Enter'&&hd){if(h.x>=43&&h.x<45&&h.y<=-22&&h.y>=-35)action('nino'+Math.min(2,Math.floor((-22-h.y)*3/13)));else if(h.x>=-17.5&&h.x< -13.85&&h.y>=0&&h.y<2)action('rivera');else if(h.x>=7&&h.x<9&&h.y>=0&&h.y<1.6)action('brick');else if(nearSal())action(h.y< -5?'paint':'shop');return true}
    if(k==='Escape'&&hd&&path.length&&!radio.open&&!pouch.open){stop();return true}
    if(k==='Home'){front();return true}
    return false
@@ -3479,5 +3499,5 @@ function pilotStreet(){return scene04.render()}
 function move85(dt){scene04.move(dt)}
 function target85(a,b){scene04.target(a,b)}
 
-Promise.all([salSpot01.ready,clothing.ready,flBags.ready,markerAtlas.decode(),sprayFront.decode(),sprayTop.decode(),salBack.decode(),salStand.decode(),scene04.prepareWriter(),...art.filter(Boolean).concat(scene04.sources).map(i=>i.decode())]).then(()=>dafIntro.loaded(start85)).catch(dafIntro.fail)
+Promise.all([salSpot01.ready,riveraSpot02.ready,ninoSpot03.ready,clothing.ready,flBags.ready,markerAtlas.decode(),sprayFront.decode(),sprayTop.decode(),salBack.decode(),salStand.decode(),scene04.prepareWriter(),...art.filter(Boolean).concat(scene04.sources).map(i=>i.decode())]).then(()=>dafIntro.loaded(start85)).catch(dafIntro.fail)
 </script></html>

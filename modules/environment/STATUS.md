@@ -142,3 +142,21 @@ Prova integrata da develop c80d40a in play08.html, MAPPA → VISTE → PIAZZALI.
 Le 26 facciate e gli altri livelli HD restano sul tracciato D2 Organic, con dieci settori su nove isolati, strade di quattro moduli e marciapiedi di due. Camera 2×, luce 18:30. Il fronte di Clothing nel settore 06 e il comando sulla mappa conducono allo stesso ingresso (19,45 · −21). Uscendo dal 06G il writer rimane lì e si volta verso la strada.
 
 Controllati il tragitto da Big Sal’s su Pages e l’accesso da tutti i dieci settori in simulazione. Da verificare su iPad i passaggi davanti, dietro e ai lati delle quattro panchine, la metro Q01, la sosta B Q02 e il container Q10. Restano aperte le valutazioni degli esterni di Willow e Handball & Hoops, di Clothing V2 con Tony’s e di Sound City V1.1. Il giudizio sul padiglione di Willow è separato.
+
+## 01/01/2027 · Spot 01 Big Sal’s · Approvato · Play 08.15
+
+Vittorio ha approvato lo studio DAF in primo piano e in strada. Base 22060d4, Design Bible v2.89. Il tratto del livello v0-0 tra vetrina utensili e spigolo parte pulito. La parete dipingibile è in bigsal-spot01/spot.js, con fondale dedicato wall.webp. La maschera lascia fuori la vetrina e il basamento. Il piano segue la facciata, la camera a 2× e la sezione del cortile. Il disegno di esempio resta un riferimento.
+
+Dalla radice eseguire node build.mjs e node modules/environment/bigsal-spot01/check.cjs. Per la prova toccare il muro nella partita normale oppure aprire play08.html?spot=sal. Controllati con Canvas il percorso, la proiezione, il cambio di dettaglio, il ritorno dal cortile e i dieci settori nei due sensi. Resta la prova su iPad fisico. Nessuna modifica alle collisioni o alla pagina pubblica.
+
+## 01/01/2027 · Spot 02 Rivera Grocery · Approvato · Play 08.16
+
+Base 87cb86e, Design Bible v2.90. Sul fronte v1-1 la serranda, la guida di destra e i mattoni fino alla vetrina formano un solo spot. La tenda, il lucchetto e la bottega rimangono esclusi. La funzione createPaintSpot gestisce i due primi piani e la proiezione sulla rispettiva facciata. Il disegno DAF è un riferimento. Il fondo iniziale è libero. Nessuna modifica alle collisioni.
+
+Dopo node build.mjs eseguire node modules/environment/rivera-spot02/check.cjs e node modules/environment/bigsal-spot01/check.cjs. Controllati in simulazione il percorso da Big Sal, i limiti, la continuità sulla guida, la riproiezione a 2× e il ritorno nei dieci settori. Da controllare su iPad la resa durante lo scorrimento. Pubblicazione sospesa in attesa degli altri spot.
+
+## 01/01/2027 · Spot 03 Nino’s Pizza · Approvato · Play 08.17
+
+Base 87cb86e, Design Bible v2.91. Integra anche lo spot 02 di Rivera della 08.16. Sul fianco di Nino’s (v6-2) tre punti di arrivo conducono a una sola superficie di 2400 × 440 px. La trasformazione ha pendenza −1/2. Le maschere escludono griglie, protezioni e pluviale. Il disegno segue l’edificio e conserva il rilievo dei mattoni. Nessun cambiamento alle collisioni.
+
+Dopo node build.mjs eseguire node modules/environment/nino-spot03/check.cjs e i controlli di Big Sal e Rivera. Simulati percorso dal negozio, ingresso nelle tre zone, riproiezione, ritorno e ripristino. Resta la prova su iPad. Freight Yard è in valutazione e resta fuori da questa integrazione. Nessuna pubblicazione.
