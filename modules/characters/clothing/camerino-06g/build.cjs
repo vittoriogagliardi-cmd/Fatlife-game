@@ -1,0 +1,25 @@
+// Derive a standalone trial in dist. No tracked gameplay page is overwritten.
+const fs=require('node:fs'),path=require('node:path')
+const read=(p,encoding='utf8')=>fs.readFileSync(path.resolve(__dirname,p),encoding)
+require('../writer-00/build.cjs')
+let html=read('../../../../dist/play-writer-00.html')
+function edit(a,b){
+ if(!a||html.split(a).length!==2)throw Error('Recheck upstream '+a.slice(0,55))
+ html=html.replace(a,()=>b)
+}
+const start=html.indexOf('function mountClothing(inventory){'),end=html.indexOf('const previewMemory=')
+if(start<0||end<=start)throw Error('Missing isolated fitting room')
+const src=read('portrait.js')+'\n'+read('fitting.js')
+ .replace('__ROOM__','data:image/webp;base64,'+read('../writer-00/room.webp','base64'))
+ .replace('__BOOK__','data:image/png;base64,'+read('book.png','base64'))
+ .replace('__PARTS__','data:image/png;base64,'+read('parts.png','base64'))
+edit(html.slice(start,end),src+'\n')
+edit('Writer 00 · Prova guardaroba','Camerino 06G · Writer 00')
+edit('WRITER 00 · CARICAMENTO','06G · CARICAMENTO')
+edit('if(radioDown(e.pointerId,a,b)',"if(shop85==='clothing'){clothing.down(e.pointerId,a,b);return}\nif(radioDown(e.pointerId,a,b)")
+const up='cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{'
+edit(up,up+'if(clothing.up(e))return;')
+if(/preview1|localStorage.*play08|sessionStorage|__ROOM__|__BOOK__|__PARTS__/.test(html))throw Error('Check isolation or missing files')
+for(const [,body] of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(body)
+fs.writeFileSync(path.resolve(__dirname,'../../../../dist/play-camerino-06g.html'),html)
+console.log('Writer 00 · dist/play-camerino-06g.html')
